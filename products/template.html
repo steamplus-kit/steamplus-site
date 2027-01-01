@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/assets/site.css?v=20270101">
-<link rel="stylesheet" href="/assets/products.css?v=20270101">
+<link rel="stylesheet" href="/assets/site.css?v=20270102">
+<link rel="stylesheet" href="/assets/products.css?v=20270102">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -161,7 +161,7 @@
       <div class="section-head">
         <div class="section-kicker">CATALOG · 全部公开仓库</div>
         <h2 id="catalogTitle">探索每一个开源仓库</h2>
-        <p>以下收录 <code>steamplus-kit</code> 组织当前全部公开仓库（不含私有仓）。支持按方向筛选、关键词搜索，或直接通过 <code>?cat=ai&amp;q=mcp</code> 分享筛选结果。每张卡片拥有固定锚点（如 <code>/products/#steam-sdk</code>），可直接从 GitHub 仓库主页跳回。</p>
+        <p>以下收录 <code>steamplus-kit</code> 组织当前全部公开仓库（不含私有仓）。支持按方向筛选、关键词搜索与卡片 / 列表视图切换（<code>?view=list</code> 可分享列表视图），或直接通过 <code>?cat=ai&amp;q=mcp</code> 分享筛选结果。每张卡片拥有固定锚点（如 <code>/products/#steam-sdk</code>），可直接从 GitHub 仓库主页跳回。</p>
       </div>
 
       <div class="catalog-toolbar" id="catalogToolbar">
@@ -178,8 +178,20 @@
             <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索框" hidden>×</button>
           </div>
           <button type="button" class="reset-btn" id="resetFilters" hidden>重置筛选</button>
-          <p class="search-hint" id="searchHint">支持中英文模糊匹配 · 按 Esc 清空搜索</p>
-          <p class="result-status" id="filterStatus" role="status" aria-live="polite">正在显示全部 {{TOTAL_COUNT}} 个公开仓库</p>
+          <p class="search-hint" id="searchHint">支持中英文模糊匹配 · 按 Esc 清空</p>
+          <div class="search-end">
+            <p class="result-status" id="filterStatus" role="status" aria-live="polite">正在显示全部 {{TOTAL_COUNT}} 个公开仓库</p>
+            <div class="view-switch" role="group" aria-label="视图切换">
+              <button type="button" class="view-btn on" data-view-mode="card" aria-pressed="true" title="卡片视图（网格）">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>卡片</span>
+              </button>
+              <button type="button" class="view-btn" data-view-mode="list" aria-pressed="false" title="列表视图（紧凑横排）">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>
+                <span>列表</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -187,7 +199,7 @@
         <div class="noscript-note">当前浏览器未启用 JavaScript，已直接为你展示全部公开仓库完整列表；如需筛选请访问 GitHub 组织页面。</div>
       </noscript>
 
-      <div class="product-grid" id="productGrid">
+      <div class="product-grid" id="productGrid" data-view="card">
 {{CARDS_HTML}}
       </div>
 
@@ -243,6 +255,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/site-config.js"></script>
 <script src="/assets/site.js"></script>
-<script src="/assets/products.js?v=20270101"></script>
+<script src="/assets/products.js?v=20270102"></script>
 </body>
 </html>

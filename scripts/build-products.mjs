@@ -196,6 +196,22 @@ await Promise.all([
 const catLabels = new Map(catalog.categories.map(c => [c.id, c.label]));
 let totalStars = 0;
 
+const shortCatLabels = {
+  core: '核心扩展', scripts: '脚本数据', deals: '促销推送', ai: 'AI 基建',
+  replay: '回顾工具', desktop: '桌面应用', community: '分发社区',
+};
+const shortDemoLabels = {
+  '安装与使用指南': '安装指南', 'GitHub Pages': '在线体验', '查看源码': '源码仓库',
+};
+
+function shortDemoLabel(label) {
+  if (shortDemoLabels[label]) return shortDemoLabels[label];
+  return String(label || '在线体验').replace(/↗\s*$/, '').trim();
+}
+
+const repoIconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+const githubMarkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>';
+
 function renderCard({ api, cur, fallback, name }, idx) {
   const repoName = api ? api.name : name;
   const htmlUrl = (api && api.html_url) || `https://github.com/${ORG}/${repoName}`;
@@ -205,54 +221,71 @@ function renderCard({ api, cur, fallback, name }, idx) {
 
   const category = catLabels.has(cur.category) ? cur.category : 'community';
   const catLabel = catLabels.get(category) || '分发与社区';
-  const tags = (cur.tags && cur.tags.length ? cur.tags : [language || '开源', '社区项目']).slice(0, 6);
+  const shortCat = shortCatLabels[category] || catLabel;
+  const rawTags = (cur.tags && cur.tags.length ? cur.tags : []);
+  const nonLangTags = rawTags.filter(t => t && t !== language);
+  const tags = (nonLangTags.length ? nonLangTags : (language ? [language] : ['开源'])).slice(0, 4);
 
   let licenseTag = '';
   const apiLicense = api && api.license && api.license.spdx_id;
   if (apiLicense === 'MIT') licenseTag = 'MIT';
   else if (cur.tags && cur.tags.includes('MITNC-1.0')) licenseTag = 'MITNC-1.0';
 
-  const badges = [];
-  if (cur.isNew) badges.push('<span class="badge badge-new">NEW 新基建</span>');
-  if (cur.milestone === 'P0') badges.push('<span class="badge badge-p0">P0</span>');
-  else if (cur.milestone === 'P1' && cur.isNew) badges.push('<span class="badge badge-p1">P1</span>');
-  badges.push(`<span class="badge badge-cat">${esc(catLabel)}</span>`);
+  const metaBadges = [];
+  if (cur.isNew) metaBadges.push('<span class="badge badge-new" title="新基建项目">NEW</span>');
+  if (cur.milestone === 'P0') metaBadges.push('<span class="badge badge-p0" title="P0 优先里程碑">P0</span>');
+  else if (cur.milestone === 'P1' && cur.isNew) metaBadges.push('<span class="badge badge-p1" title="P1 里程碑">P1</span>');
 
   const dotColor = langColors[language] || '#8ba5c4';
   const metaLeft = language
     ? `<span class="pc-lang"><span class="lang-dot" style="background:${dotColor}" aria-hidden="true"></span>${esc(language)}</span>`
-    : `<span class="pc-lang"><span class="lang-dot" style="background:${dotColor}" aria-hidden="true"></span>文档 / 多语言</span>`;
+    : `<span class="pc-lang"><span class="lang-dot" style="background:${dotColor}" aria-hidden="true"></span>多语言</span>`;
 
-  const links = [`<a class="pc-btn-main" href="${esc(htmlUrl)}" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>`];
+  const secondaryLinks = [];
   const demoUrl = (cur.demoUrl && (cur.demoCheck !== 'http' || demoAvailability.get(cur.demoUrl))) ? cur.demoUrl : null;
   if (demoUrl && !demoUrl.startsWith(htmlUrl)) {
-    links.push(`<a class="pc-btn-sub" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer">${esc(cur.demoLabel || '在线体验')} ↗</a>`);
+    const lbl = shortDemoLabel(cur.demoLabel || '在线体验');
+    secondaryLinks.push(`<a class="pc-btn-sub" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(cur.demoLabel || '在线体验')}">${esc(lbl)}</a>`);
   }
-  if (cur.rssUrl) {
-    links.push(`<a class="pc-btn-sub" href="${esc(cur.rssUrl)}" target="_blank" rel="noopener noreferrer">RSS 订阅 ↗</a>`);
+  if (cur.rssUrl && secondaryLinks.length < 2) {
+    secondaryLinks.push(`<a class="pc-btn-sub" href="${esc(cur.rssUrl)}" target="_blank" rel="noopener noreferrer" title="RSS 订阅源">RSS</a>`);
   }
-  if (cur.npmPackage && npmAvailability.get(cur.npmPackage)) {
-    links.push(`<a class="pc-btn-sub" href="https://www.npmjs.com/package/${encodeURIComponent(cur.npmPackage)}" target="_blank" rel="noopener noreferrer">npm 包主页 ↗</a>`);
+  if (cur.npmPackage && npmAvailability.get(cur.npmPackage) && secondaryLinks.length < 2) {
+    secondaryLinks.push(`<a class="pc-btn-sub" href="https://www.npmjs.com/package/${encodeURIComponent(cur.npmPackage)}" target="_blank" rel="noopener noreferrer" title="npm 包主页">npm</a>`);
   }
 
+  const links = [
+    `<a class="pc-btn-main" href="${esc(htmlUrl)}" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：${esc(repoName)}">${githubMarkSvg}<span>源码仓库</span></a>`,
+    ...secondaryLinks.slice(0, 2),
+  ];
+  if (cur.command) {
+    links.push(`<button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="${esc(cur.command)}" title="复制命令：${esc(cur.command)}" aria-label="复制安装命令">复制命令</button>`);
+  }
+
+  const fullTip = cur.desc && cur.desc !== cur.tagline ? `${cur.tagline}\n\n${cur.desc}` : (cur.tagline || '');
+  const cmdTip = cur.command ? `${cur.command}${cur.commandNote ? `\n\n说明：${cur.commandNote}` : ''}` : '';
+
   const cmdHtml = cur.command
-    ? `<div class="pc-cmd-wrap"><div class="pc-cmd"><code tabindex="0">${esc(cur.command)}</code><button type="button" class="pc-copy" data-copy-text="${esc(cur.command)}" aria-label="复制命令：${esc(cur.command)}">复制</button></div>${cur.commandNote ? `<p class="pc-cmd-note">${esc(cur.commandNote)}</p>` : ''}</div>`
+    ? `<div class="pc-cmd-wrap"><div class="pc-cmd" title="${esc(cmdTip)}"><span class="pc-prompt" aria-hidden="true">$</span><code>${esc(cur.command)}</code><button type="button" class="pc-copy" data-copy-text="${esc(cur.command)}" aria-label="复制命令">复制</button></div></div>`
     : '';
 
   const searchHay = [
-    repoName, cur.tagline, cur.desc, cur.keywords || '', language || '', tags.join(' '), catLabel, licenseTag,
+    repoName, cur.tagline, cur.desc, cur.keywords || '', cur.commandNote || '', language || '', rawTags.join(' '), catLabel, licenseTag,
   ].join(' ').toLowerCase();
 
   const licenseHtml = licenseTag ? `<span class="pc-license">${esc(licenseTag)}</span>` : '';
 
   return [
     `      <article class="product-card" id="${esc(repoName)}" data-category="${esc(category)}" data-search="${esc(searchHay)}">`,
-    `        <div class="pc-top"><h3 class="pc-name"><a href="${esc(htmlUrl)}" target="_blank" rel="noopener noreferrer">${esc(repoName)}</a></h3><div class="pc-badges">${badges.join('')}</div></div>`,
-    `        <div class="pc-meta">${metaLeft}<span class="pc-stars" aria-label="${stars} 个 GitHub Stars">★ ${stars}</span>${licenseHtml}</div>`,
-    `        <p class="pc-tagline">${esc(cur.tagline)}</p>`,
-    `        <p class="pc-desc">${esc(cur.desc)}</p>`,
-    `        <div class="pc-tags">${tags.map(t => `<span class="pc-tag">${esc(t)}</span>`).join('')}</div>`,
-    cmdHtml ? '        ' + cmdHtml.trim() : '',
+    `        <div class="pc-head">`,
+    `          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true">${repoIconSvg}</span><h3 class="pc-name"><a href="${esc(htmlUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(repoName)}">${esc(repoName)}</a></h3><span class="badge badge-cat" title="${esc(catLabel)}">${esc(shortCat)}</span></div>`,
+    `          <div class="pc-meta">${metaLeft}<span class="pc-stars" aria-label="${stars} 个 GitHub Stars">★ ${stars}</span>${licenseHtml}${metaBadges.length ? `<div class="pc-badges-inline">${metaBadges.join('')}</div>` : ''}</div>`,
+    `        </div>`,
+    `        <div class="pc-body">`,
+    `          <p class="pc-tagline" title="${esc(fullTip)}">${esc(cur.tagline)}</p>`,
+    tags.length ? `          <div class="pc-tags">${tags.map(t => `<span class="pc-tag">${esc(t)}</span>`).join('')}</div>` : '',
+    cmdHtml ? `          ${cmdHtml}` : '',
+    `        </div>`,
     `        <div class="pc-actions">${links.join('')}</div>`,
     `      </article>`,
   ].filter(Boolean).join('\n');

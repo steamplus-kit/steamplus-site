@@ -1,10 +1,11 @@
-/* SteamPlus /products/ filtering, search, URL sync & copy feedback. Cards are pre-rendered in HTML. */
+/* SteamPlus /products/ filtering, search, card/list view switch, URL sync & copy feedback. */
 (() => {
   'use strict';
 
   const grid = document.getElementById('productGrid');
   const cards = grid ? Array.from(grid.querySelectorAll('.product-card')) : [];
   const catButtons = Array.from(document.querySelectorAll('.cat-btn[data-cat]'));
+  const viewButtons = Array.from(document.querySelectorAll('.view-btn[data-view-mode]'));
   const searchInput = document.getElementById('productSearch');
   const clearBtn = document.getElementById('searchClear');
   const resetBtn = document.getElementById('resetFilters');
@@ -12,9 +13,24 @@
   const emptyResetBtn = document.getElementById('emptyResetBtn');
   const statusEl = document.getElementById('filterStatus');
   const validCats = new Set(catButtons.map(b => b.dataset.cat));
+  const VIEW_STORAGE_KEY = 'sp.products.view';
 
   let activeCat = 'all';
   let query = '';
+  let viewMode = 'card';
+
+  function readStoredView() {
+    try {
+      const v = window.localStorage.getItem(VIEW_STORAGE_KEY);
+      return v === 'list' || v === 'card' ? v : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function storeView(v) {
+    try { window.localStorage.setItem(VIEW_STORAGE_KEY, v); } catch (_) { /* 隐私模式忽略 */ }
+  }
 
   function readUrl() {
     const params = new URLSearchParams(window.location.search);
@@ -22,6 +38,10 @@
     activeCat = cat && validCats.has(cat) ? cat : 'all';
     query = (params.get('q') || '').slice(0, 120);
     if (searchInput) searchInput.value = query;
+
+    const urlView = params.get('view');
+    if (urlView === 'list' || urlView === 'card') viewMode = urlView;
+    else viewMode = readStoredView() || 'card';
   }
 
   function syncUrl() {
@@ -31,9 +51,27 @@
     else params.delete('cat');
     if (query) params.set('q', query);
     else params.delete('q');
+    if (viewMode === 'list') params.set('view', 'list');
+    else params.delete('view');
     const qs = params.toString();
     const url = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
     window.history.replaceState(null, '', url);
+  }
+
+  function applyView() {
+    if (grid) grid.dataset.view = viewMode;
+    viewButtons.forEach(btn => {
+      const on = btn.dataset.viewMode === viewMode;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    storeView(viewMode);
+  }
+
+  function setView(next, updateUrl = true) {
+    viewMode = next === 'list' ? 'list' : 'card';
+    applyView();
+    if (updateUrl) syncUrl();
   }
 
   function applyFilter(updateUrl = true) {
@@ -56,8 +94,8 @@
     if (emptyState) emptyState.hidden = visible !== 0;
     if (statusEl) {
       statusEl.textContent = (activeCat === 'all' && !q)
-        ? `正在显示全部 ${cards.length} 个公开仓库`
-        : `已筛选出 ${visible} / ${cards.length} 个仓库`;
+        ? `共 ${cards.length} 个公开仓库`
+        : `筛选出 ${visible} / ${cards.length} 个仓库`;
     }
     if (updateUrl) syncUrl();
   }
@@ -76,6 +114,12 @@
     btn.addEventListener('click', () => {
       activeCat = btn.dataset.cat || 'all';
       applyFilter();
+    });
+  });
+
+  viewButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setView(btn.dataset.viewMode);
     });
   });
 
@@ -111,7 +155,7 @@
   if (resetBtn) resetBtn.addEventListener('click', resetAll);
   if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
 
-  // Copy buttons: site.js handles clipboard + toast via data-copy-text; here update button label feedback.
+  // Copy feedback（site.js 负责写剪贴板与 toast，此处只短暂更新按钮文字）
   document.querySelectorAll('.pc-copy').forEach(btn => {
     btn.addEventListener('click', () => {
       const original = btn.dataset.originalLabel || btn.textContent;
@@ -121,8 +165,9 @@
     });
   });
 
-  window.addEventListener('popstate', () => { readUrl(); applyFilter(false); });
+  window.addEventListener('popstate', () => { readUrl(); applyView(); applyFilter(false); });
   readUrl();
+  applyView();
   applyFilter(false);
 
   // Highlight deep-linked card gently without overriding native anchor jump
