@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; padding: 0 var(--edge);
   pointer-events: none;
 }
-.topbar, .hero-copy, .pipeline, .core-zone, .footer-zone, .orbit-node, .core-button { pointer-events: auto; }
+.topbar, .hero-copy, .core-zone, .footer-zone, .orbit-node, .core-button { pointer-events: auto; }
 body:not(.ui-ready) .topbar,
 body:not(.ui-ready) .hero-copy,
 body:not(.ui-ready) .core-zone,
@@ -287,38 +287,9 @@ body:not(.ui-ready) .footer-zone { pointer-events: none; }
 .oldsite-meta { gap: 14px; }
 .oldsite-meta a { white-space: nowrap; }
 .oldsite-meta .sep { color: rgba(139, 165, 196, .4); }
-.pl-foot { margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(102,192,244,.09); font-size: 12px; color: #9cc8ea; display: flex; justify-content: space-between; align-items: center; }
-.pl-foot a { color: #9fdcff; }
-.pl-foot a:hover { color: #fff; text-decoration: underline; }
-
 .oldsite-meta { font-size: 12px; color: var(--ink-dim); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .oldsite-meta a { color: #a8d8f8; border-bottom: 1px dashed rgba(168,216,248,.4); }
 .oldsite-meta a:hover { color: #fff; }
-
-.pipeline {
-  margin-top: 22px; max-width: 600px; border-radius: 14px;
-  border: 1px solid rgba(102, 192, 244, 0.15);
-  background: linear-gradient(145deg, rgba(13, 27, 47, 0.72), rgba(8, 17, 30, 0.6));
-  padding: 14px 18px 13px;
-  box-shadow: 0 20px 50px -26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.04);
-}
-.pipeline-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; color: var(--ink-dim); }
-.pipeline-head strong { color: #bfe6ff; font-weight: 500; }
-.pl-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
-.pl-step { min-width: 0; }
-.pl-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 7px; }
-.pl-num { font-family: var(--font-mono); font-size: 10px; color: var(--ink-dim); }
-.pl-state { font-size: 10px; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
-.pl-state.done { color: #8ef2dc; background: rgba(94,234,212,.12); }
-.pl-state.doing { color: #8cd4ff; background: rgba(102,192,244,.13); }
-.pl-state.todo { color: #b9cbe0; background: rgba(165,184,206,.1); }
-.pl-bar { height: 4px; border-radius: 4px; background: rgba(102,192,244,.1); overflow: hidden; margin-bottom: 7px; }
-.pl-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--mint), var(--cyan)); transition: width 1.4s cubic-bezier(.22,1,.36,1); }
-body.ui-ready .pl-bar i { width: var(--p); }
-body.ui-ready .pl-step:nth-child(2) .pl-bar i { transition-delay: .25s; }
-body.ui-ready .pl-step:nth-child(3) .pl-bar i { transition-delay: .4s; }
-body.ui-ready .pl-step:nth-child(4) .pl-bar i { transition-delay: .55s; }
-.pl-name { font-size: 12px; color: #d8e9f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- 右侧主星与行星轨道 ---------- */
 .core-zone { position: relative; min-height: 500px; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 6; }
@@ -472,8 +443,6 @@ body.calm .orbit-slow, body.calm .ticker { animation-play-state: paused; }
   .hero-desc { font-size: 14.5px; margin: 16px 0 18px; }
   .cta-row { gap: 10px; }
   .btn-primary, .btn-secondary { flex: 1 1 100%; justify-content: center; min-height: 46px; }
-  .pl-steps { grid-template-columns: repeat(2, 1fr); row-gap: 13px; }
-  .pipeline { padding: 13px 14px; }
   .core-stage { width: 100%; max-width: 370px; }
   .hud-card { padding: 7px 9px; }
   .hud-card .k { font-size: 8px; }
@@ -641,49 +610,12 @@ body.calm .orbit-slow, body.calm .ticker { animation-play-state: paused; }
           <svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="edgeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37c6f4"/><stop offset="1" stop-color="#0c7de6"/></linearGradient></defs><path d="M21 12.2c0-5.2-4.1-8.7-9.1-8.7C6.3 3.5 3 7.2 3 11.6c1.5-2 4.2-3.1 7-3.1 3.5 0 5.5 1.6 5.5 3.6 0 1.4-1.2 2.4-2.7 2.4-.8 0-1.5-.2-2.1-.6.5 2.6 2.6 4.1 5.1 4.1 3.2 0 5.2-2.4 5.2-5.8z" fill="url(#edgeG)"/><path d="M3.1 12.3C3.1 16.4 6.5 20 11.3 20c3.1 0 5.5-1.5 6.6-3.4-1.2.8-2.6 1.2-4.1 1.2-3.6 0-6.1-2.5-6.1-5.6 0-.6.1-1.2.3-1.7-2.5.3-4.9 1-4.9 1.8z" fill="#1b9ce4" opacity=".85"/></svg>
           Edge 扩展<span class="soon-tag">敬请期待</span>
         </button>
-        <button class="btn-secondary" id="igniteBtn" type="button" title="触发主星能量脉冲">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-          星核脉冲
-        </button>
       </div>
       <div class="oldsite-meta rev" data-t="6.84">
         <span class="dl-meta" id="dlMeta">当前版本 v3.2.0 · 约 6.2 MB</span>
         <span class="sep">|</span>
         <a href="help/">安装教程</a>
         <a href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a>
-      </div>
-
-      <div class="pipeline rev" data-t="7.05" aria-label="本地包安装与更新流程">
-        <div class="pipeline-head">
-          <span><strong>LOCAL PACKAGE</strong> · 本地包安装流程</span>
-          <span>AUTO UPDATE READY</span>
-        </div>
-        <div class="pl-steps">
-          <div class="pl-step">
-            <div class="pl-top"><span class="pl-num">01</span><span class="pl-state done">已开放</span></div>
-            <div class="pl-bar"><i style="--p:100%"></i></div>
-            <div class="pl-name">下载并解压本地包</div>
-          </div>
-          <div class="pl-step">
-            <div class="pl-top"><span class="pl-num">02</span><span class="pl-state done">手动安装</span></div>
-            <div class="pl-bar"><i style="--p:100%"></i></div>
-            <div class="pl-name">开发者模式加载</div>
-          </div>
-          <div class="pl-step">
-            <div class="pl-top"><span class="pl-num">03</span><span class="pl-state done">113 项</span></div>
-            <div class="pl-bar"><i style="--p:100%"></i></div>
-            <div class="pl-name">按需开启功能开关</div>
-          </div>
-          <div class="pl-step">
-            <div class="pl-top"><span class="pl-num">04</span><span class="pl-state done">自动检查</span></div>
-            <div class="pl-bar"><i style="--p:100%"></i></div>
-            <div class="pl-name">定时检查新版本</div>
-          </div>
-        </div>
-        <div class="pl-foot">
-          <a href="help/">查看完整安装图文与自动更新说明 →</a>
-          <span class="mono" style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-dim);">MIT / GPL-3.0 上游许可保留</span>
-        </div>
       </div>
     </section>
 
@@ -2477,11 +2409,10 @@ body.calm .orbit-slow, body.calm .ticker { animation-play-state: paused; }
     if (pulses % 2 === 1) showToast(`主星脉冲 #${String(pulses).padStart(3, '0')} · 6 大行星轨道模块响应正常`);
   }
   coreBtn.addEventListener('click', e => { e.stopPropagation(); triggerPulse(); });
-  document.getElementById('igniteBtn').addEventListener('click', e => { e.stopPropagation(); triggerPulse(); });
 
   // 点击空白深空背景：激起一圈星环涟漪（不会拦截按钮/链接点击）
   window.addEventListener('pointerdown', e => {
-    if (e.target.closest('button, a, .pipeline, .hud-card, .topbar')) return;
+    if (e.target.closest('button, a, .hud-card, .topbar')) return;
     const t = currentTimelineT(performance.now());
     if (t < 6.5) return;
     shockwaves.push({ x: e.clientX, y: e.clientY, r: 12, speed: 320, alpha: 0.5, col: [102, 210, 255] });
