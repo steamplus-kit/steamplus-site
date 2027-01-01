@@ -49,3 +49,8 @@ done
 
 - 扩展源码：https://github.com/steamplus-kit/SteamPlus-Crx
 - 问题反馈：https://github.com/steamplus-kit/SteamPlus-Crx/issues
+
+## 贡献者（Contributors）
+
+- [SmallRob（何秀奇）](https://github.com/SmallRob)：项目作者与核心维护者（含历史提交，已通过 `.mailmap` 归并归属）。
+- **Kimi（Moonshot AI）**：AI 协助贡献（界面视觉改造方案、CSS 质感实现与代码辅助，提交中通过 `Co-authored-by: Kimi` 标记）。
