@@ -1,0 +1,6 @@
+assets/site-config.js
+.DS_Store
+Thumbs.db
+*.log
+_tmp/
+node_modules/
