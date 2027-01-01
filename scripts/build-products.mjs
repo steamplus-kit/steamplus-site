@@ -1,0 +1,293 @@
+#!/usr/bin/env node
+/**
+ * build-products.mjs — zero-dependency catalog generator for /products/
+ *
+ * Pulls all public repos from GitHub org `steamplus-kit` (never includes private repos),
+ * merges curated Chinese copy from products/catalog.json, optionally checks live
+ * npm packages & GitHub Pages demos, and statically renders products/index.html.
+ *
+ * Usage:
+ *   node scripts/build-products.mjs
+ *   node scripts/build-products.mjs --strict-public --wait-minutes 10
+ *   node scripts/build-products.mjs --drop-missing
+ *
+ * Options:
+ *   --strict-public      Fail if any of the 7 roadmap repos is not yet public on GitHub.
+ *   --drop-missing       Omit roadmap repos that are not public on GitHub (no 404 links).
+ *   --wait-minutes <n>   Poll GitHub API up to n minutes for missing roadmap repos first.
+ *   GITHUB_TOKEN env     Optional token for higher GitHub API rate limits.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const ORG = 'steamplus-kit';
+const API_BASE = 'https://api.github.com';
+const NEW_REPO_NAMES = [
+  'steam-price-alert', 'steam-mcp-server', 'steam-sdk', 'steamplus',
+  'steamplus-price-action', 'homebrew-tap', 'steam-replay',
+];
+
+const args = process.argv.slice(2);
+const flag = (name) => args.includes(name);
+const optVal = (name, def) => {
+  const i = args.indexOf(name);
+  return i >= 0 && args[i + 1] ? args[i + 1] : def;
+};
+const STRICT_PUBLIC = flag('--strict-public');
+const DROP_MISSING = flag('--drop-missing');
+const WAIT_MINUTES = Number(optVal('--wait-minutes', '0')) || 0;
+
+const headers = {
+  'User-Agent': 'steamplus-site-catalog-builder',
+  Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
+};
+if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+
+async function fetchJson(url, timeoutMs = 15000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { headers, signal: ctrl.signal });
+    if (!res.ok) {
+      const text = await res.text().catch(() => '');
+      throw new Error(`HTTP ${res.status} for ${url}: ${text.slice(0, 160)}`);
+    }
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function isUrlOk(url) {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': headers['User-Agent'] } });
+    clearTimeout(timer);
+    return res.status === 200;
+  } catch {
+    return false;
+  }
+}
+
+async function fetchAllPublicRepos() {
+  const out = [];
+  for (let page = 1; page <= 10; page++) {
+    const list = await fetchJson(`${API_BASE}/orgs/${ORG}/repos?per_page=100&type=public&page=${page}`);
+    if (!Array.isArray(list)) throw new Error('Unexpected GitHub API response: ' + JSON.stringify(list).slice(0, 200));
+    out.push(...list.filter(r => r && r.private === false));
+    if (list.length < 100) break;
+  }
+  return out;
+}
+
+function findMissingNew(repos) {
+  const names = new Set(repos.map(r => r.name));
+  return NEW_REPO_NAMES.filter(n => !names.has(n));
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'products/catalog.json'), 'utf8'));
+const template = fs.readFileSync(path.join(ROOT, 'products/template.html'), 'utf8');
+
+let apiRepos = await fetchAllPublicRepos();
+let missingNew = findMissingNew(apiRepos);
+
+if (missingNew.length && WAIT_MINUTES > 0) {
+  const deadline = Date.now() + WAIT_MINUTES * 60_000;
+  while (missingNew.length && Date.now() < deadline) {
+    console.log(`[wait] ${missingNew.length} roadmap repos not yet public: ${missingNew.join(', ')} — retrying in 25s...`);
+    await sleep(25_000);
+    try {
+      apiRepos = await fetchAllPublicRepos();
+      missingNew = findMissingNew(apiRepos);
+    } catch (err) {
+      console.warn('[wait] GitHub API poll failed:', err.message);
+    }
+  }
+  if (!missingNew.length) console.log('[wait] All 7 roadmap repos are now public on GitHub!');
+}
+
+if (missingNew.length && STRICT_PUBLIC) {
+  console.error(`[error] Roadmap repos missing from public org repos: ${missingNew.join(', ')}`);
+  process.exit(1);
+}
+
+// Build merged repo map keyed by exact GitHub name (case-sensitive preserved from API)
+const apiByName = new Map(apiRepos.map(r => [r.name, r]));
+const apiByLower = new Map(apiRepos.map(r => [r.name.toLowerCase(), r]));
+
+const merged = [];
+const seenNames = new Set();
+
+// 1. Curated catalog order (iterate catalog.repos entries sorted by order)
+const curatedEntries = Object.entries(catalog.repos).sort((a, b) => (a[1].order || 999) - (b[1].order || 999));
+for (const [curatedKey, cur] of curatedEntries) {
+  const api = apiByName.get(curatedKey) || apiByLower.get(curatedKey.toLowerCase());
+  if (api) {
+    if (api.private) continue;
+    if (seenNames.has(api.name)) continue;
+    seenNames.add(api.name);
+    merged.push({ api, cur });
+  } else if (cur.isNew && NEW_REPO_NAMES.includes(curatedKey)) {
+    if (DROP_MISSING || STRICT_PUBLIC) {
+      console.warn(`[skip] Omitting non-public roadmap repo ${curatedKey} to avoid dead links`);
+      continue;
+    }
+    if (missingNew.includes(curatedKey)) {
+      const fallback = { ...cur, language: (catalog.newRepos[curatedKey] || {}).language || 'TypeScript', stars: 0, license: 'MIT', description: '' };
+      console.warn(`[warn] Roadmap repo not yet public on GitHub, using preview card: ${curatedKey}`);
+      seenNames.add(curatedKey);
+      merged.push({ api: null, cur, fallback, name: curatedKey });
+    }
+  } else {
+    console.warn(`[warn] Curated repo ${curatedKey} not found in public org repos; omitted.`);
+  }
+}
+
+// 2. Any other public org repos not yet in catalog.json — never omit public repos!
+for (const api of apiRepos) {
+  if (seenNames.has(api.name) || seenNames.has(api.name.toLowerCase())) continue;
+  const cur = {
+    category: 'community', order: 900,
+    tagline: api.description || `${api.name} — steamplus-kit 开源仓库`,
+    desc: api.description || '该公开仓库由 steamplus-kit 组织开源维护，点击源码仓库查看 README、代码与发布版本。',
+    tags: [],
+  };
+  console.warn(`[auto] Adding public repo not in catalog.json to community category: ${api.name}`);
+  merged.push({ api, cur });
+  seenNames.add(api.name);
+}
+
+const langColors = {
+  JavaScript: '#f1e05a', TypeScript: '#58a6ff', Go: '#38bdf8', Python: '#60a5fa',
+  Rust: '#f59e0b', HTML: '#fb7185', Ruby: '#f43f5e', CSS: '#a78bfa', Shell: '#5eead4',
+};
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Pre-resolve npm package & demo URLs
+const npmNames = new Set();
+const demoChecks = new Set();
+for (const item of merged) {
+  if (item.cur.npmPackage) npmNames.add(item.cur.npmPackage);
+  if (item.cur.demoUrl && item.cur.demoCheck === 'http') demoChecks.add(item.cur.demoUrl);
+}
+const npmAvailability = new Map();
+const demoAvailability = new Map();
+await Promise.all([
+  ...[...npmNames].map(async pkg => {
+    npmAvailability.set(pkg, await isUrlOk(`https://registry.npmjs.org/${encodeURIComponent(pkg)}`));
+  }),
+  ...[...demoChecks].map(async url => {
+    demoAvailability.set(url, await isUrlOk(url));
+  }),
+]);
+
+const catLabels = new Map(catalog.categories.map(c => [c.id, c.label]));
+let totalStars = 0;
+
+function renderCard({ api, cur, fallback, name }, idx) {
+  const repoName = api ? api.name : name;
+  const htmlUrl = (api && api.html_url) || `https://github.com/${ORG}/${repoName}`;
+  const language = (api && api.language) || (fallback && fallback.language) || null;
+  const stars = api ? (api.stargazers_count || 0) : (fallback ? fallback.stars : 0);
+  totalStars += stars;
+
+  const category = catLabels.has(cur.category) ? cur.category : 'community';
+  const catLabel = catLabels.get(category) || '分发与社区';
+  const tags = (cur.tags && cur.tags.length ? cur.tags : [language || '开源', '社区项目']).slice(0, 6);
+
+  let licenseTag = '';
+  const apiLicense = api && api.license && api.license.spdx_id;
+  if (apiLicense === 'MIT') licenseTag = 'MIT';
+  else if (cur.tags && cur.tags.includes('MITNC-1.0')) licenseTag = 'MITNC-1.0';
+
+  const badges = [];
+  if (cur.isNew) badges.push('<span class="badge badge-new">NEW 新基建</span>');
+  if (cur.milestone === 'P0') badges.push('<span class="badge badge-p0">P0</span>');
+  else if (cur.milestone === 'P1' && cur.isNew) badges.push('<span class="badge badge-p1">P1</span>');
+  badges.push(`<span class="badge badge-cat">${esc(catLabel)}</span>`);
+
+  const dotColor = langColors[language] || '#8ba5c4';
+  const metaLeft = language
+    ? `<span class="pc-lang"><span class="lang-dot" style="background:${dotColor}" aria-hidden="true"></span>${esc(language)}</span>`
+    : `<span class="pc-lang"><span class="lang-dot" style="background:${dotColor}" aria-hidden="true"></span>文档 / 多语言</span>`;
+
+  const links = [`<a class="pc-btn-main" href="${esc(htmlUrl)}" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>`];
+  const demoUrl = (cur.demoUrl && (cur.demoCheck !== 'http' || demoAvailability.get(cur.demoUrl))) ? cur.demoUrl : null;
+  if (demoUrl && !demoUrl.startsWith(htmlUrl)) {
+    links.push(`<a class="pc-btn-sub" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer">${esc(cur.demoLabel || '在线体验')} ↗</a>`);
+  }
+  if (cur.npmPackage && npmAvailability.get(cur.npmPackage)) {
+    links.push(`<a class="pc-btn-sub" href="https://www.npmjs.com/package/${encodeURIComponent(cur.npmPackage)}" target="_blank" rel="noopener noreferrer">npm 包主页 ↗</a>`);
+  }
+
+  const cmdHtml = cur.command
+    ? `<div class="pc-cmd"><code tabindex="0">${esc(cur.command)}</code><button type="button" class="pc-copy" data-copy-text="${esc(cur.command)}" aria-label="复制命令：${esc(cur.command)}">复制</button></div>`
+    : '';
+
+  const searchHay = [
+    repoName, cur.tagline, cur.desc, cur.keywords || '', language || '', tags.join(' '), catLabel, licenseTag,
+  ].join(' ').toLowerCase();
+
+  const licenseHtml = licenseTag ? `<span class="pc-license">${esc(licenseTag)}</span>` : '';
+
+  return [
+    `      <article class="product-card" id="${esc(repoName)}" data-category="${esc(category)}" data-search="${esc(searchHay)}">`,
+    `        <div class="pc-top"><h3 class="pc-name"><a href="${esc(htmlUrl)}" target="_blank" rel="noopener noreferrer">${esc(repoName)}</a></h3><div class="pc-badges">${badges.join('')}</div></div>`,
+    `        <div class="pc-meta">${metaLeft}<span class="pc-stars" aria-label="${stars} 个 GitHub Stars">★ ${stars}</span>${licenseHtml}</div>`,
+    `        <p class="pc-tagline">${esc(cur.tagline)}</p>`,
+    `        <p class="pc-desc">${esc(cur.desc)}</p>`,
+    `        <div class="pc-tags">${tags.map(t => `<span class="pc-tag">${esc(t)}</span>`).join('')}</div>`,
+    cmdHtml ? '        ' + cmdHtml.trim() : '',
+    `        <div class="pc-actions">${links.join('')}</div>`,
+    `      </article>`,
+  ].filter(Boolean).join('\n');
+}
+
+const cardsHtml = merged.map(renderCard).join('\n');
+const nonAllCats = catalog.categories.filter(c => c.id !== 'all');
+const categoryButtons = catalog.categories.map((c, idx) => {
+  const count = c.id === 'all' ? merged.length : merged.filter(x => (x.cur.category || 'community') === c.id).length;
+  return `<button type="button" class="cat-btn" data-cat="${esc(c.id)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${esc(c.label)}<span class="cat-count" aria-hidden="true">${count}</span></button>`;
+}).join('\n            ');
+
+const dateStr = new Date().toISOString().slice(0, 10);
+const html = template
+  .replaceAll('{{CARDS_HTML}}', cardsHtml)
+  .replaceAll('{{CATEGORY_BUTTONS}}', categoryButtons)
+  .replaceAll('{{TOTAL_COUNT}}', String(merged.length))
+  .replaceAll('{{CATEGORY_COUNT}}', String(nonAllCats.length))
+  .replaceAll('{{TOTAL_STARS}}', totalStars.toLocaleString('en-US'))
+  .replaceAll('{{BUILD_DATE}}', dateStr);
+
+fs.writeFileSync(path.join(ROOT, 'products/index.html'), html, 'utf8');
+
+const metaOut = {
+  generatedAt: new Date().toISOString(),
+  org: ORG,
+  totalRepos: merged.length,
+  totalStars,
+  categoryCount: nonAllCats.length,
+  missingNewRepos: missingNew,
+  publicRepoNames: merged.map(m => (m.api ? m.api.name : m.name)),
+};
+fs.writeFileSync(path.join(ROOT, 'products/catalog-data.json'), JSON.stringify(metaOut, null, 2) + '\n', 'utf8');
+
+console.log(`Built products/index.html: ${merged.length} public repos, ${nonAllCats.length} categories, total stars ${totalStars}.`);
+if (npmAvailability.size) {
+  console.log('npm availability:', Object.fromEntries(npmAvailability));
+}
+if (demoAvailability.size) {
+  console.log('demo HTTP check:', Object.fromEntries(demoAvailability));
+}
