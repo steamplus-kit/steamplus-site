@@ -260,12 +260,12 @@ a.arch-chip:hover { background: rgba(102,192,244,.18); border-color: rgba(102,19
   transition: background .2s ease, border-color .2s ease;
 }
 .pc-copy:hover { background: rgba(102,192,244,.24); border-color: rgba(102,192,244,.6); color: #fff; }
-.pc-quick-cmd { display: none; }
 
-.pc-actions { margin-top: auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding-top: 2px; min-width: 0; }
+#productGrid .pc-quick-cmd { display: none; }
+.pc-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; min-width: 0; }
 .pc-cmd-wrap + .pc-actions { margin-top: 0; }
 .pc-btn-main {
-  flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 40px; padding: 8px 13px; border-radius: 9px; white-space: nowrap;
   background: rgba(102,192,244,.14); border: 1px solid rgba(102,192,244,.42);
   color: #daf1ff !important; font-weight: 700; font-size: 13px;
@@ -278,7 +278,7 @@ a.arch-chip:hover { background: rgba(102,192,244,.18); border-color: rgba(102,19
   color: #041220 !important; border-color: transparent;
 }
 .pc-btn-sub {
-  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   min-height: 40px; padding: 8px 12px; border-radius: 9px; white-space: nowrap;
   border: 1px solid rgba(102,192,244,.24); background: rgba(10, 24, 48, 0.72);
   color: #cfe8ff !important; font-size: 12.5px; font-weight: 600;
@@ -384,12 +384,12 @@ a.arch-chip:hover { background: rgba(102,192,244,.18); border-color: rgba(102,19
 }
 .product-grid[data-view="list"] .pc-tags,
 .product-grid[data-view="list"] .pc-cmd-wrap { display: none; }
-.product-grid[data-view="list"] .pc-actions {
-  margin-top: 0; padding-top: 0; justify-content: flex-end; flex-wrap: nowrap; gap: 7px;
+#productGrid[data-view="list"] .pc-actions {
+  margin-top: 0; padding-top: 0; justify-content: flex-end; flex-wrap: wrap; gap: 8px;
 }
 .product-grid[data-view="list"] .pc-btn-main { flex: 0 0 auto; min-height: 38px; padding: 7px 12px; font-size: 12.5px; }
 .product-grid[data-view="list"] .pc-btn-sub { min-height: 38px; padding: 7px 10px; font-size: 12px; }
-.product-grid[data-view="list"] .pc-quick-cmd { display: inline-flex; }
+#productGrid[data-view="list"] .pc-quick-cmd { display: inline-flex; }
 .product-grid[data-view="list"] .pc-quick-cmd.pc-copy:hover { background: rgba(102,192,244,.24); }
 
 @media (max-width: 1080px) {

@@ -254,13 +254,15 @@ function renderCard({ api, cur, fallback, name }, idx) {
     secondaryLinks.push(`<a class="pc-btn-sub" href="https://www.npmjs.com/package/${encodeURIComponent(cur.npmPackage)}" target="_blank" rel="noopener noreferrer" title="npm 包主页">npm</a>`);
   }
 
+  const quickCmdBtn = cur.command
+    ? `<button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="${esc(cur.command)}" title="复制命令：${esc(cur.command)}" aria-label="复制安装命令">复制命令</button>`
+    : '';
+  // 操作区硬上限 3 项：卡片视图隐藏 pc-quick-cmd（上方命令条已有复制按钮），列表视图显示 pc-quick-cmd 后总数仍 ≤3
   const links = [
     `<a class="pc-btn-main" href="${esc(htmlUrl)}" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：${esc(repoName)}">${githubMarkSvg}<span>源码仓库</span></a>`,
-    ...secondaryLinks.slice(0, 2),
-  ];
-  if (cur.command) {
-    links.push(`<button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="${esc(cur.command)}" title="复制命令：${esc(cur.command)}" aria-label="复制安装命令">复制命令</button>`);
-  }
+    ...(quickCmdBtn ? [quickCmdBtn] : []),
+    ...secondaryLinks,
+  ].slice(0, 3);
 
   const fullTip = cur.desc && cur.desc !== cur.tagline ? `${cur.tagline}\n\n${cur.desc}` : (cur.tagline || '');
   const cmdTip = cur.command ? `${cur.command}${cur.commandNote ? `\n\n说明：${cur.commandNote}` : ''}` : '';
