@@ -12,6 +12,8 @@ assets/site.css                    帮助/反馈子页共享样式
 assets/site.js                     子页星空闪烁背景、下载按钮绑定、反馈模板构建脚本
 assets/site-config.example.js      部署期配置文件模板（公开清单与下载地址）
 assets/site-config.js              实际部署配置文件（已被 .gitignore 忽略，不入库）
+favicon.ico                        网站浏览器图标（16/32/48/64 多尺寸合一）
+assets/favicon-32.png              32×32 PNG 标签页图标（另有 favicon-192.png、apple-touch-icon.png）
 ```
 
 ## 部署时配置注入

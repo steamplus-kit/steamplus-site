@@ -6,7 +6,10 @@
 <meta name="theme-color" content="#050a13">
 <title>SteamPlus — Steam 商店与社区增强扩展</title>
 <meta name="description" content="SteamPlus 浏览器扩展：35 个功能模块、113 项独立开关，覆盖 Steam 商店、社区市场、家庭库、好友社交与 AI 助手。本地安装包现已开放下载，支持自动检查更新。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b223b'/%3E%3Cpath d='M120 160h170a75 75 0 0 1 0 150H210' fill='none' stroke='%233b9ae8' stroke-width='64' stroke-linecap='round'/%3E%3Ccircle cx='365' cy='225' r='55' fill='%23fff'/%3E%3Ccircle cx='195' cy='365' r='48' fill='%23fff'/%3E%3Cpath d='M195 365 365 225' stroke='%23fff' stroke-width='60' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
@@ -231,7 +234,7 @@ body:not(.ui-ready) .footer-zone { pointer-events: none; }
   align-items: center; gap: clamp(20px, 3.2vw, 56px);
   padding: clamp(18px, 3.2vh, 38px) 0 20px; position: relative;
 }
-.hero-copy { position: relative; z-index: 12; max-width: 650px; }
+.hero-copy { position: relative; z-index: 12; max-width: 670px; }
 .rev { opacity: 0; will-change: opacity, transform; }
 
 .eyebrow {
@@ -264,18 +267,21 @@ body:not(.ui-ready) .footer-zone { pointer-events: none; }
 
 .cap-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .cap-chip {
-  font-size: 12px; color: #c9def2; padding: 5px 11px; border-radius: 6px;
-  background: rgba(15, 31, 53, 0.62); border: 1px solid rgba(102, 192, 244, 0.14);
-  transition: transform .25s ease, border-color .25s ease, color .25s ease;
+  font-size: 12px; color: #cfe3f7; padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(24, 52, 92, .46), rgba(11, 25, 48, .62));
+  border: 1px solid rgba(102, 192, 244, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+  transition: transform .25s ease, border-color .25s ease, color .25s ease, background .25s ease;
 }
-.cap-chip:hover { transform: translateY(-2px); border-color: rgba(102,192,244,.42); color: #fff; }
+.cap-chip:hover { transform: translateY(-2px); border-color: rgba(102,192,244,.5); background: rgba(102,192,244,.12); color: #fff; }
 .cap-chip b { font-family: var(--font-mono); color: var(--mint); font-weight: 600; margin-right: 4px; }
 
-.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.cta-row .store-btn { padding-left: 13px; padding-right: 13px; gap: 8px; }
 .btn-primary {
   position: relative; isolation: isolate; overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 52px;
-  padding: 14px 26px; border-radius: 12px; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px;
+  padding: 14px 23px; border-radius: 12px; border: 1px solid transparent;
   background: linear-gradient(115deg, #a6ebff 0%, #6ecdfb 24%, #4ab6f2 46%, #8b8cf8 74%, #66c0f4 100%);
   background-size: 240% 100%;
   color: #041220; font-weight: 800; font-size: 15px; letter-spacing: .01em;
@@ -420,7 +426,7 @@ body:not(.ui-ready) .footer-zone { pointer-events: none; }
 .hud-card .v { font-size: 12.5px; font-weight: 600; color: #e3f4ff; letter-spacing: .04em; }
 .hud-card .v span { color: var(--mint); }
 .hud-tl { top: -2%; left: -2%; }
-.hud-br { bottom: -2%; right: -2%; text-align: right; }
+.hud-br { bottom: 3%; right: 2%; text-align: right; }
 
 .orbit-node {
   position: absolute; left: 0; top: 0; z-index: 10;
@@ -648,7 +654,6 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       <div class="status-pill"><span class="pulse-dot"></span>本地包已上线 · 自动检查更新</div>
       <a class="ghost-btn" href="help/">帮助中心</a>
       <a class="ghost-btn" href="feedback/">问题反馈</a>
-      <a class="ghost-btn" href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <button class="ghost-btn" id="replayBtn" type="button" title="重新播放 Logo 拼合、破晓与入夜轨道演化动画">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         <span class="hide-sm">重播开场</span>
@@ -678,7 +683,6 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
         <span class="cap-chip">市场与消费分析</span>
         <span class="cap-chip">家庭库与好友社交</span>
         <span class="cap-chip">Steam AI 助手</span>
-        <span class="cap-chip">本地运行 · 零上传</span>
       </div>
 
       <div class="cta-row rev" data-t="6.68">
