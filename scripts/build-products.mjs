@@ -228,12 +228,15 @@ function renderCard({ api, cur, fallback, name }, idx) {
   if (demoUrl && !demoUrl.startsWith(htmlUrl)) {
     links.push(`<a class="pc-btn-sub" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer">${esc(cur.demoLabel || '在线体验')} ↗</a>`);
   }
+  if (cur.rssUrl) {
+    links.push(`<a class="pc-btn-sub" href="${esc(cur.rssUrl)}" target="_blank" rel="noopener noreferrer">RSS 订阅 ↗</a>`);
+  }
   if (cur.npmPackage && npmAvailability.get(cur.npmPackage)) {
     links.push(`<a class="pc-btn-sub" href="https://www.npmjs.com/package/${encodeURIComponent(cur.npmPackage)}" target="_blank" rel="noopener noreferrer">npm 包主页 ↗</a>`);
   }
 
   const cmdHtml = cur.command
-    ? `<div class="pc-cmd"><code tabindex="0">${esc(cur.command)}</code><button type="button" class="pc-copy" data-copy-text="${esc(cur.command)}" aria-label="复制命令：${esc(cur.command)}">复制</button></div>`
+    ? `<div class="pc-cmd-wrap"><div class="pc-cmd"><code tabindex="0">${esc(cur.command)}</code><button type="button" class="pc-copy" data-copy-text="${esc(cur.command)}" aria-label="复制命令：${esc(cur.command)}">复制</button></div>${cur.commandNote ? `<p class="pc-cmd-note">${esc(cur.commandNote)}</p>` : ''}</div>`
     : '';
 
   const searchHay = [
