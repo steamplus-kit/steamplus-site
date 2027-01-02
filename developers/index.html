@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a13">
+<title>开发者门户 — SteamPlus</title>
+<meta name="description" content="SteamPlus 开发者门户：开源仓库分层总览、主扩展 SteamPlus-Crx 构建指引、共享库与脚本开发指南、开发最佳实践与贡献流程。">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20270101">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="plusGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe49a"/><stop offset="1" stop-color="#f6b93b"/></linearGradient>
+    <path id="sh-top" d="M27.6,194.4Q25.5,186.5 26.0,174.5Q26.5,162.5 30.1,151.1Q33.8,139.8 39.8,129.2Q45.8,118.8 56.8,106.2Q67.8,93.8 79.8,84.2Q91.8,74.8 109.2,65.2Q126.8,55.8 143.1,50.1Q159.5,44.5 175.0,41.5Q190.5,38.5 218.0,37.5Q245.5,36.5 260.5,38.0Q275.5,39.5 299.5,44.5Q323.5,49.5 346.9,57.6Q370.2,65.8 372.8,68.8Q375.2,71.8 375.4,74.1Q375.5,76.5 361.4,106.4Q347.2,136.2 342.9,136.9Q338.5,137.5 326.9,132.6Q315.2,127.8 294.4,121.6Q273.5,115.5 249.0,112.5Q224.5,109.5 197.0,112.0Q169.5,114.5 156.6,118.1Q143.8,121.8 135.0,126.5Q126.2,131.2 120.5,136.5Q114.8,141.8 112.6,146.6Q110.5,151.5 111.1,158.4Q111.8,165.2 117.8,172.2Q123.8,179.2 141.6,187.4Q159.5,195.5 194.0,204.5Q228.5,213.5 247.9,220.1Q267.2,226.8 281.8,234.8Q296.2,242.8 306.2,251.8Q316.2,260.8 302.8,273.5Q289.2,286.2 255.8,312.8Q222.2,339.2 217.5,338.8Q212.8,338.2 216.5,334.2Q220.2,330.2 222.9,323.4Q225.5,316.5 224.4,309.1Q223.2,301.8 218.2,295.8Q213.2,289.8 200.4,283.6Q187.5,277.5 146.5,267.5Q105.5,257.5 85.6,249.4Q65.8,241.2 57.2,235.2Q48.8,229.2 43.2,223.2Q37.8,217.2 33.8,209.8Q29.8,202.2 27.6,194.4Z"/>
+    <path id="sh-tail" d="M283.1,394.9Q275.8,395.2 294.8,377.5Q313.8,359.8 338.1,339.6Q362.5,319.5 362.0,324.5Q361.5,329.5 362.6,333.4Q363.8,337.2 370.8,347.8Q377.8,358.2 417.2,393.8Q456.8,429.2 473.5,444.0Q490.2,458.8 490.2,462.5Q490.2,466.2 487.8,468.8Q485.2,471.2 428.4,471.4Q371.5,471.5 367.1,468.9Q362.8,466.2 334.0,434.5Q305.2,402.8 297.9,398.6Q290.5,394.5 283.1,394.9Z"/>
+    <path id="sh-crank" d="M23.0,412.0Q19.5,408.5 20.1,404.1Q20.8,399.8 39.2,376.8Q57.8,353.8 61.6,353.6Q65.5,353.5 102.0,362.5Q138.5,371.5 145.1,363.1Q151.8,354.8 162.2,348.2Q172.8,341.8 180.6,339.6Q188.5,337.5 197.5,337.5Q206.5,337.5 212.5,339.0Q218.5,340.5 222.9,338.4Q227.2,336.2 258.2,311.2Q289.2,286.2 312.2,265.8Q335.2,245.2 335.9,232.4Q336.5,219.5 340.1,206.6Q343.8,193.8 348.8,185.8Q353.8,177.8 359.2,172.2Q364.8,166.8 373.8,161.2Q382.8,155.8 394.1,152.6Q405.5,149.5 414.0,149.5Q422.5,149.5 433.9,152.6Q445.2,155.8 453.8,160.8Q462.2,165.8 469.2,172.8Q476.2,179.8 481.9,190.6Q487.5,201.5 489.5,209.5Q491.5,217.5 491.5,228.0Q491.5,238.5 488.4,248.9Q485.2,259.2 479.8,268.2Q474.2,277.2 463.8,286.2Q453.2,295.2 442.9,299.4Q432.5,303.5 420.0,304.5Q407.5,305.5 397.0,303.5Q386.5,301.5 382.6,303.6Q378.8,305.8 349.8,329.8Q320.8,353.8 295.8,376.2Q270.8,398.8 268.6,403.1Q266.5,407.5 264.4,418.4Q262.2,429.2 259.2,435.2Q256.2,441.2 248.2,450.2Q240.2,459.2 232.8,463.8Q225.2,468.2 216.4,470.9Q207.5,473.5 197.5,473.5Q187.5,473.5 183.5,472.5Q179.5,471.5 170.1,467.4Q160.8,463.2 156.8,460.2Q152.8,457.2 143.5,445.5Q134.2,433.8 80.4,424.6Q26.5,415.5 23.0,412.0Z"/>
+  </defs>
+</svg>
+
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="orbit-bg" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="285" stroke="rgba(102,192,244,.16)" stroke-dasharray="3 12"/><circle cx="300" cy="300" r="215" stroke="rgba(94,234,212,.13)"/><ellipse cx="300" cy="300" rx="285" ry="110" stroke="rgba(139,92,246,.16)" transform="rotate(-24 300 300)"/></svg></div>
+
+<div class="page-shell">
+  <header class="topbar">
+    <a class="brand-lockup" href="/">
+      <div class="brand-badge"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#sh-top" fill="#3b9ae8"/><use href="#sh-tail" fill="#2b82d9"/><use href="#sh-crank" fill="#ffffff"/></svg></div>
+      <div>
+        <div class="brand-name">STEAM<em>PLUS</em></div>
+        <div class="brand-sub">DEVELOPERS · 开发者门户</div>
+      </div>
+    </a>
+    <nav class="top-actions" aria-label="页面导航">
+      <a class="ghost-btn" href="/">返回首页</a>
+      <a class="ghost-btn" href="/products/">开源生态</a>
+      <a class="ghost-btn" href="/help/">帮助中心</a>
+      <a class="ghost-btn is-current" href="/developers/">开发者门户</a>
+      <a class="ghost-btn" href="/feedback/">问题反馈</a>
+      <a class="ghost-btn" href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">DEVELOPERS · BUILD WITH STEAMPLUS</div>
+    <h1>开发者门户 · <span class="grad">构建 Steam 生态</span></h1>
+    <p>这里是 SteamPlus 开源生态的开发者入口：总览 21 个公开仓库的分层结构，快速上手主扩展与共享库的构建流程，并遵循统一的质量门禁与隐私红线。所有仓库均为 MIT / GPL-3.0 双协议开源。</p>
+    <div class="btn-row">
+      <a class="btn-primary" href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">主扩展仓库 SteamPlus-Crx ↗</a>
+      <a class="btn-secondary" href="https://github.com/steamplus-kit/.github/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">生态路线图 ROADMAP</a>
+    </div>
+  </section>
+
+  <div class="doc-layout">
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-k">CONTENTS · 目录</div>
+      <a href="#repos">01 仓库分层总览</a>
+      <a href="#crx">02 主扩展构建指引</a>
+      <a href="#namespace">03 共享库 steam-namespace</a>
+      <a href="#userscripts">04 用户脚本开发</a>
+      <a href="#apps">05 桌面应用与工具</a>
+      <a href="#practices">06 开发最佳实践</a>
+      <a href="#contribute">07 贡献流程与路线图</a>
+    </aside>
+
+    <main>
+      <section class="card" id="repos">
+        <h2><span class="idx">01</span>仓库分层总览</h2>
+        <p>steamplus-kit 组织的 21 个公开仓库按「核心 → 依赖 → 应用 → 基建」四层组织，上层仓库依赖下层产物，改共享层时请同步检查上层。</p>
+        <div class="grid-2">
+          <div class="mini-card"><h4>核心扩展层</h4><p><a href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">SteamPlus-Crx</a>（Chrome / Edge MV3 主扩展，TypeScript + Bun）、<a href="https://github.com/steamplus-kit/steamplus-site" target="_blank" rel="noopener noreferrer">steamplus-site</a>（本官网源码）。</p></div>
+          <div class="mini-card"><h4>依赖底座</h4><p><a href="https://github.com/steamplus-kit/steam-namespace" target="_blank" rel="noopener noreferrer">steam-namespace</a>：用户脚本共享库与数据分发（<code>@require</code> / <code>@resource</code>），是脚本与扩展共同的依赖源。</p></div>
+          <div class="mini-card"><h4>脚本矩阵</h4><p><a href="https://github.com/steamplus-kit/steam-scriptcat-scripts" target="_blank" rel="noopener noreferrer">steam-scriptcat-scripts</a>、<a href="https://github.com/steamplus-kit/steam-tidy" target="_blank" rel="noopener noreferrer">steam-tidy</a>、<a href="https://github.com/steamplus-kit/steam-keyscan-dumper" target="_blank" rel="noopener noreferrer">steam-keyscan-dumper</a>、<a href="https://github.com/steamplus-kit/steam-psplus-overlay" target="_blank" rel="noopener noreferrer">steam-psplus-overlay</a>、<a href="https://github.com/steamplus-kit/steam-market-enhancer" target="_blank" rel="noopener noreferrer">steam-market-enhancer</a>、<a href="https://github.com/steamplus-kit/steam-ai-agent" target="_blank" rel="noopener noreferrer">steam-ai-agent</a>、<a href="https://github.com/steamplus-kit/steam-social-nexus" target="_blank" rel="noopener noreferrer">steam-social-nexus</a>、<a href="https://github.com/steamplus-kit/steam-badge-atlas" target="_blank" rel="noopener noreferrer">steam-badge-atlas</a>。</p></div>
+          <div class="mini-card"><h4>桌面应用与工具</h4><p><a href="https://github.com/steamplus-kit/steam-game-hub" target="_blank" rel="noopener noreferrer">steam-game-hub</a>（Tauri 2 + React 19）、<a href="https://github.com/steamplus-kit/steamfolio" target="_blank" rel="noopener noreferrer">steamfolio</a>（Rust GPUI + MCP Server）、<a href="https://github.com/steamplus-kit/steam-insight" target="_blank" rel="noopener noreferrer">steam-insight</a>（Go + NSGo）、<a href="https://github.com/steamplus-kit/steam-python-tools" target="_blank" rel="noopener noreferrer">steam-python-tools</a>（Python CLI）、<a href="https://github.com/steamplus-kit/steamlive-site" target="_blank" rel="noopener noreferrer">steamlive-site</a>、<a href="https://github.com/steamplus-kit/steam-web-tools" target="_blank" rel="noopener noreferrer">steam-web-tools</a>。</p></div>
+          <div class="mini-card"><h4>客户端二创</h4><p><a href="https://github.com/steamplus-kit/gamevault-millennium-plugins" target="_blank" rel="noopener noreferrer">gamevault-millennium-plugins</a>（Millennium 插件）、<a href="https://github.com/steamplus-kit/gamevault-decky-plugins" target="_blank" rel="noopener noreferrer">gamevault-decky-plugins</a>（Steam Deck Decky 插件）、<a href="https://github.com/steamplus-kit/gamevault-nsgo-client" target="_blank" rel="noopener noreferrer">gamevault-nsgo-client</a>（Go 客户端）。</p></div>
+          <div class="mini-card"><h4>组织基建</h4><p><a href="https://github.com/steamplus-kit/.github" target="_blank" rel="noopener noreferrer">.github</a>：组织主页、CI 校验工作流与 <a href="https://github.com/steamplus-kit/.github/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP 路线图</a>。</p></div>
+        </div>
+      </section>
+
+      <section class="card" id="crx">
+        <h2><span class="idx">02</span>主扩展 SteamPlus-Crx 构建指引</h2>
+        <p>需要 <a href="https://bun.sh" target="_blank" rel="noopener noreferrer">Bun</a> 1.4 或更高版本。所有命令在仓库根目录执行：</p>
+        <div class="code-box"><span>bun install</span><button type="button" class="btn-secondary" data-copy-text="bun install">复制</button></div>
+        <div class="code-box"><span>bun run dev</span><button type="button" class="btn-secondary" data-copy-text="bun run dev">复制</button></div>
+        <div class="code-box"><span>bun run build</span><button type="button" class="btn-secondary" data-copy-text="bun run build">复制</button></div>
+        <div class="code-box"><span>bun run typecheck && bun test</span><button type="button" class="btn-secondary" data-copy-text="bun run typecheck && bun test">复制</button></div>
+        <p>构建产物：<code>apps/extension/.output/chrome-mv3</code>（开发加载目录）。打包本地安装包（含自动更新配置）：</p>
+        <div class="code-box"><span>SP_UPDATE_FEED_URL=&lt;https feed&gt; bun run pack:local</span><button type="button" class="btn-secondary" data-copy-text="bun run pack:local">复制</button></div>
+        <ul>
+          <li><strong>三仓库并列布局：</strong>把 <code>steam-scriptcat-scripts</code>、<code>steam-namespace</code>、<code>SteamKit-Crx</code> 克隆到与主仓库同级目录，构建系统会自动读取（可用 <code>SP_UPSTREAM_DIR</code> / <code>SP_NAMESPACE_DIR</code> / <code>SP_LEGACY_EXT_DIR</code> 覆盖路径）。</li>
+          <li><strong>更新渠道注入：</strong><code>local-update.json</code> 由 <code>SP_UPDATE_FEED_URL</code>、<code>SP_UPDATE_DOWNLOAD_URL</code>、<code>SP_UPDATE_HELP_URL</code>、<code>SP_UPDATE_SITE_URL</code> 环境变量注入，源码中不硬编码任何 feed 地址。</li>
+          <li><strong>商店包与本地包同源：</strong><code>bun run pack:store</code> 构建不含更新检查的商店版本；<code>bun run debug</code> 可在 Chrome 与 Edge 中自动完成构建与冒烟测试。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="namespace">
+        <h2><span class="idx">03</span>共享库 steam-namespace</h2>
+        <p><code>steam-namespace</code> 是所有用户脚本与扩展的共享依赖源（<code>@require</code> / <code>@resource</code>）。修改共享库属于<strong>跨仓库影响</strong>，请遵循：</p>
+        <ul>
+          <li>修改前先跑上层仓库的门禁：<code>steam-market-enhancer</code> 仓库使用 <code>npm test</code> 全量门禁（语法检查 + node:test 用例 + 静态守卫）。</li>
+          <li>内联块与 <code>shared/</code> canonical 源必须逐字节一致，提交前执行 <code>node scripts/sync-inline-libs.js --check</code> 校验。</li>
+          <li>共享库遵循语义化版本；脚本引用请锁定版本号，避免上游变更直接波及已发布脚本。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="userscripts">
+        <h2><span class="idx">04</span>用户脚本开发（ScriptCat / Tampermonkey）</h2>
+        <ul>
+          <li>脚本同时面向 <strong>ScriptCat / Tampermonkey / GreasyFork</strong> 发布；元数据使用 <code>@require</code> 引用 steam-namespace 共享库，不要内联复制共享代码。</li>
+          <li><strong>不要与 SteamPlus 扩展同功能同时启用</strong>：同一页面重复注入会导致面板叠加、数据错乱。发布说明中必须包含这条提示。</li>
+          <li>涉及账户写入或市场交易的功能（挂单、批量激活、免费入库等）必须提供独立开关，并在说明中标注风险。</li>
+          <li>新脚本先在 <code>steam-scriptcat-scripts</code> 开分支开发，走 PR 合入后由扩展构建流程自动纳管。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="apps">
+        <h2><span class="idx">05</span>桌面应用与工具栈</h2>
+        <div class="grid-2">
+          <div class="mini-card"><h4>steam-game-hub · Tauri 2 + React 19</h4><p>游戏库与消费分析桌面应用。前端 React 19 + TypeScript，桌面壳 Tauri 2；数据层复用 Steam Web API 与本地缓存。</p></div>
+          <div class="mini-card"><h4>steamfolio · Rust GPUI</h4><p>原生 GPU 加速桌面应用与 MCP Server，用于游戏库整理。依赖 Rust 工具链，遵循 cargo fmt / clippy 门禁。</p></div>
+          <div class="mini-card"><h4>steam-insight · Go + NSGo</h4><p>游戏数据分析与时长跟踪客户端（Windows / macOS / Linux）。Steam 只保存累计时长，本端在本机补出会话明细并对账；数据只存本机。</p></div>
+          <div class="mini-card"><h4>steam-python-tools · Python CLI</h4><p>价格分析（ITAD）、SteamDB HTML 解析、合集同步与封面下载等命令行工具，是 SDK 层的 Python 参考实现。</p></div>
+        </div>
+        <p>桌面应用共同约定：数据本地优先、不上传用户数据；打包产物通过 GitHub Releases 分发；升版前跑齐各自测试门禁。</p>
+      </section>
+
+      <section class="card" id="practices">
+        <h2><span class="idx">06</span>开发最佳实践</h2>
+        <ul>
+          <li><strong>分支 + PR 合流：</strong>不直接 push 主分支；提交走功能分支，PR 触发 CI（类型检查 / 测试 / SVG 与文档完整性校验）通过后再合并。提交信息使用 <code>feat: / fix: / docs: / ci:</code> 前缀。</li>
+          <li><strong>质量门禁前置：</strong>本地先跑 <code>bun run typecheck && bun test</code>（扩展）或 <code>npm test</code> + <code>sync-inline-libs.js --check</code>（脚本仓库），CI 只是复核，不要依赖 CI 兜底。</li>
+          <li><strong>隐私红线：</strong>一切功能本地运行、数据 0 上传；不得在代码或构建产物中写入任何账户凭据、令牌或第三方上报地址。</li>
+          <li><strong>账户操作默认可见：</strong>涉及账户写入或交易的功能默认开启但必须可一键关闭，且在帮助文档中明示风险（Steam 令牌确认、冷却时间与平台规则）。</li>
+          <li><strong>按需注入：</strong>关闭的功能不注入对应页面；新增功能必须接入三层开关（模块级 / 单项 / 页面类型匹配），避免全局性能开销。</li>
+          <li><strong>兼容基线：</strong>Chrome / Edge 111+；不得使用超出基线的 API 而不做降级。涉及 Steam Cookie 的请求遵循浏览器默认行为，不额外复制或存储 Cookie。</li>
+          <li><strong>上游署名：</strong>打包保留各用户脚本原作者信息与许可证（MIT / GPL-3.0）；引入第三方代码必须先核对许可兼容性。</li>
+          <li><strong>发布纪律：</strong>语义化版本；本地包升级覆盖同一解压目录以保留配置；每个版本只发送一次更新通知（内置 6 小时节流）。</li>
+          <li><strong>仓库元数据：</strong>每个仓库维护准确的 description / homepage / topics，README 提供 en + zh-CN 双语入口。</li>
+        </ul>
+        <div class="callout mint">
+          <p><strong>一句话原则：</strong>本地优先、开关粒度最小化、门禁前置、对上游保持署名与许可诚实。</p>
+        </div>
+      </section>
+
+      <section class="card" id="contribute">
+        <h2><span class="idx">07</span>贡献流程与路线图</h2>
+        <ol>
+          <li>在 <a href="https://github.com/steamplus-kit/SteamPlus-Crx/issues" target="_blank" rel="noopener noreferrer">Issues</a> 或官网 <a href="/feedback/">反馈页</a> 提出想法，重大方向先在 <a href="https://github.com/steamplus-kit/.github/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP</a> 对齐优先级。</li>
+          <li>Fork 或在组织内开功能分支（命名 <code>feat/xxx</code>、<code>fix/xxx</code>），完成开发并通过本地门禁。</li>
+          <li>提交 PR：关联 Issue、描述变更与影响面，CI 绿灯后由维护者 review 合并。</li>
+          <li>扩展类变更合并后随下一次 <code>pack:local</code> 发布进入本地安装包自动更新链路。</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">开始贡献 ↗</a>
+          <a class="btn-secondary" href="https://github.com/steamplus-kit/.github/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">查看 ROADMAP</a>
+          <a class="btn-secondary" href="/feedback/">提交反馈</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer class="footer-zone">
+  <div class="footbar">
+    <div>© <strong>SteamPlus</strong> 开源社区 · 开发者门户</div>
+    <div><a href="/">返回首页</a> · <a href="/products/">开源生态</a> · <a href="/help/">帮助中心</a> · <a href="/feedback/">问题反馈</a> · <a href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/site-config.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
