@@ -31,40 +31,33 @@
     {
       cmd: 'spx init deal-helper --template userscript --agent cursor',
       lines: [
-        '◇ 加载模板 userscript（版本规约 v1.0）',
-        '◇ 生成 spec 引用：steam-dom-spa / api-rate-limit / userscript-security',
-        '✓ 项目已创建 deal-helper/，已写入 .cursor/skills/steamplus-userscript-creator',
-        '',
-        '下一步：在 Cursor 中对 AI 说「用 userscript-creator 实现购物车内跨区史低对比」'
+        '◇ 内置模板 userscript（也可 --from-github 拉取模板仓 tarball）',
+        '✓ 工程与 tests/ 已生成，配套 Skill 安装到 .cursor/skills/',
+        '➜ 下一步：对编码 Agent 说「用 Skill 实现跨区史低对比」'
       ]
     },
     {
-      cmd: 'spx dev',
+      cmd: 'spx dev --once',
       lines: [
-        '◇ 启动本地预览与 Steam 接口 Mock（零外网暴力请求）',
-        '  ➜ 预览地址: http://localhost:5180/preview',
-        '  ➜ Mock 场景: 已登录商店 / 未登录 / 429 限流降级 / 多货币',
-        '✓ 热重载已就绪，修改 src/*.js 即时刷新预览'
+        '◇ 按工程类型启动预览（默认端口 4173，--port 可指定）',
+        '  webtool 静态预览 / userscript 预览壳+SSE / MCP stdio 握手自检',
+        '✓ --once 单次自检通过退出（常驻热刷新去掉 --once）'
       ]
     },
     {
       cmd: 'spx test',
       lines: [
-        '◇ Playwright E2E：挂载 SPA 路由切换与核心交互 ........ PASS',
-        '◇ 控制台检查：0 pageerror / 0 未捕获异常 ............... PASS',
-        '◇ 网络审计：外联域名 [store.steampowered.com] ⊆ @connect 声明  PASS',
-        '◇ 权限最小化：@grant 3 项均实际使用，无冗余权限 ....... PASS',
-        '✓ 已生成详情页实拍截图 6 张与权限说明表（test-report/）'
+        '◇ 权限最小化 + @connect 外联覆盖 + 契约静态检查',
+        '◇ 运行项目单元测试：node --test tests/',
+        '✓ 检查通过，输出 test-report/ 报告与权限说明表'
       ]
     },
     {
-      cmd: 'spx publish --github --market steamkit.cn',
+      cmd: 'spx publish --github --market steamkit.cn --dry-run',
       lines: [
-        '◇ 打包 deal-helper-1.0.0.zip + deal-helper.user.js（sha256 已生成）',
-        '✓ 已推送 GitHub tag v1.0.0 并创建不可变 Release',
-        '✓ 已提交 steamkit.cn 同步接口（绑定仓库 deal-helper）',
-        '➜ 审核策略：只读权限且 @connect 未扩大 → 进入自动审核通道',
-        '★ 提交完成（耗时 38 秒）· 目标自动审核时效 < 10 分钟'
+        '◇ 门禁：lint → test → 版本一致性 → 确定性 build',
+        '✓ 已产出 SHA256SUMS.txt 与构建清单（dry-run 未推远端）',
+        '✓ 已生成市场投稿草稿 market-submission.json（draft）'
       ]
     }
   ];
@@ -110,11 +103,12 @@
     if (!agentSel || !skillSel || !aiPreview) return '';
     const a = agentMap[agentSel.value] || agentMap.cursor;
     const sk = skillSel.value;
+    const zipUrl = 'https://github.com/steamplus-kit/steamplus-skills/releases/download/v0.1.0/' + sk + '.zip';
     const text = [
-      '请帮我安装 SteamPlus 开发技能 `' + sk + '`（规划中示例 v1.0.0），目标环境是 ' + a.label + '。',
+      '请帮我安装 SteamPlus 开发技能 `' + sk + '`（steamplus-skills v0.1.0 正式版），目标环境是 ' + a.label + '。',
       '1) 如果本机已安装 spx CLI，执行：spx skill install ' + sk + ' --agent ' + agentSel.value + '；',
-      '2) 如果没有 spx，请从 https://github.com/steamplus-kit/steamplus-skills/releases 下载 ' + sk + '.zip，解压到本项目的 ' + a.dir + '/' + sk + '/ 目录（若目录不存在请创建）。',
-      '3) 安装后先阅读其中的 SKILL.md 与 INSTALL.md，并遵循它引用的 Steam 安全与限流 Specs。',
+      '2) 如果没有 spx，请从 ' + zipUrl + ' 下载 zip 包，解压到本项目的 ' + a.dir + '/' + sk + '/ 目录（zip 根层直接含 SKILL.md，请解压到该技能子目录，目录不存在请创建）。',
+      '3) 安装后先阅读 SKILL.md 与 INSTALL.md，并遵循它引用的 Steam 安全与限流 Specs。',
       '4) 然后帮我实现：〈请在这里描述你想要的 Steam 工具功能〉。'
     ].join('\n');
     aiPreview.textContent = text;
@@ -127,7 +121,7 @@
   }
   if (copyAiBtn) {
     copyAiBtn.addEventListener('click', () => {
-      copyText(buildPrompt(), 'AI 安装指令已复制，粘贴到编码助手对话框即可（Skill 仓库规划中）');
+      copyText(buildPrompt(), 'AI 安装指令已复制（含正式版 zip 直链），粘贴给编码助手即可');
     });
   }
 
@@ -136,10 +130,10 @@
   const skillCards = document.querySelectorAll('#skillGrid .skill-card');
   const skillCount = document.getElementById('skillCount');
   const labelMap = {
-    all: '全部规划 Skill',
-    '1': '第一批 · 0→1 核心 Skills',
-    '2': '第二批 · 多端进阶 Skills',
-    '3': '第三批 · 治理与增长 Skills'
+    all: '个 Skill：8 个已发布可用，12 个占位陆续实现',
+    '1': '个 Skill · 首批已发布可用（绿色按钮下载 zip）',
+    '2': '个 Skill · 已建仓占位（后续批次陆续实现）',
+    '3': '个 Skill · 已建仓占位（后续批次陆续实现）'
   };
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -151,7 +145,7 @@
         card.hidden = !show;
         if (show) n++;
       });
-      if (skillCount) skillCount.textContent = n + ' 个 · ' + (labelMap[f] || '') + '（规划中）';
+      if (skillCount) skillCount.textContent = n + ' ' + (labelMap[f] || '');
     });
   });
 

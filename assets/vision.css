@@ -469,3 +469,14 @@ table.v-table tr:last-child td { border-bottom: 0; }
   .orbit-ring.r1, .orbit-ring.r2, .v-hero h1 .grad { animation: none !important; }
   html { scroll-behavior: auto; }
 }
+/* Round 2: open-sourced 0->1 assets (appended, leaves sticky/topbar rules untouched) */
+.gap-card .gap-top a.gap-badge.is-done { color: #5eead4; border-color: rgba(94,234,212,.42); background: rgba(94,234,212,.12); }
+a.gap-badge { text-decoration: none; transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
+a.gap-badge:hover { transform: translateY(-1px); text-decoration: none; background-color: rgba(102,192,244,.2); border-color: rgba(102,192,244,.6); }
+a.gap-badge.is-done:hover { background-color: rgba(94,234,212,.2); border-color: rgba(94,234,212,.65); }
+a.prio-tag { text-decoration: none; display: inline-block; transition: transform .2s ease, filter .2s ease; }
+a.prio-tag:hover { transform: translateY(-1px); filter: brightness(1.12); text-decoration: none; }
+.skill-card.is-ready { border-color: rgba(94,234,212,.4); background: linear-gradient(180deg, rgba(15,49,58,.45), rgba(10,23,44,.88)); }
+.skill-card.is-ready .skill-batch { color: #5eead4; font-weight: 600; }
+a.skill-dl { align-self: flex-start; font-size: 11.5px; font-weight: 600; color: #5eead4; text-decoration: none; padding: 4px 10px; border-radius: 8px; background: rgba(94,234,212,.1); border: 1px solid rgba(94,234,212,.28); transition: background-color .2s ease, border-color .2s ease; }
+a.skill-dl:hover { background-color: rgba(94,234,212,.2); border-color: rgba(94,234,212,.55); text-decoration: none; }
