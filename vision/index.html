@@ -75,7 +75,7 @@
             <a class="btn-secondary" href="/products/">浏览开源仓库</a>
             <a class="btn-secondary" href="https://steamkit.cn/submit" target="_blank" rel="noopener noreferrer">去 steamkit.cn 投稿 ↗</a>
           </div>
-          <div class="v-note-pill"><span aria-hidden="true">ⓘ</span><span>基线实测于 2027-01-02。绿色「已发布 / 已开源」可直接使用；公网 API 网关正在联调收尾（HTTPS 子域证书待配置），远程托管 MCP 公网入口尚未上线；市场机器投稿接口已挂载生产但仅入人工待审队列，正文已逐一标明。</span></div>
+          <div class="v-note-pill"><span aria-hidden="true">ⓘ</span><span>基线实测于 2027-01-02。绿色「已发布 / 已开源」可直接使用；开放 API 网关 <a href="https://api.steamvault.cn/docs" target="_blank" rel="noopener noreferrer" style="color:#5eead4">api.steamvault.cn</a> 已上线（HTTPS + Key 鉴权 + 配额），远程托管 MCP 公网入口尚未上线；市场机器投稿接口已挂载生产但仅入人工待审队列，正文已逐一标明。</span></div>
         </div>
 
         <div class="orbit-card" aria-label="双飞轮愿景模型示意图">
@@ -212,11 +212,11 @@
         </article>
 
         <article class="gap-card">
-          <div class="gap-top"><span class="gap-id">G4 · 数据 API 与上下文开放不足</span><a class="gap-badge" href="https://github.com/steamplus-kit/steamlive-api" target="_blank" rel="noopener noreferrer">API 源码开源 · 网关联调中 ↗</a></div>
+          <div class="gap-top"><span class="gap-id">G4 · 数据 API 与上下文开放不足</span><a class="gap-badge" href="https://api.steamvault.cn/docs" target="_blank" rel="noopener noreferrer">API 网关已上线 HTTPS ↗</a></div>
           <h3>数据金矿还没有标准开发者接口</h3>
           <div class="gap-row"><b>初始痛点</b>Steam 接口存在 CORS / 429 与单位暗坑，共享库缺版本锁定与类型声明。</div>
           <div class="gap-row"><b>对标方向</b>机器可读上下文（llms.txt / DOM 字典）与版本化 API 契约。</div>
-          <div class="gap-row"><b>当前进展</b>steam-context、llms.txt 与带 .d.ts 的命名空间包已发布；SteamLive API 网关源码已开源并在公网部署联调（api.steamvault.cn/healthz 已响应，HTTPS 子域证书待配置）。</div>
+          <div class="gap-row"><b>当前进展</b>steam-context、llms.txt 与带 .d.ts 的命名空间包已发布；开放 API 网关 <a href="https://api.steamvault.cn/docs" target="_blank" rel="noopener noreferrer" style="color:#5eead4">api.steamvault.cn</a> 已上线（HTTPS、Key 鉴权、配额、CORS 白名单与 ETag 缓存生效，<code>/docs</code> 可直接查看接口契约）。</div>
         </article>
 
         <article class="gap-card">
