@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050e22">
+<title>开发者生态愿景 — SteamPlus · 人人皆可造 Steam 工具</title>
+<meta name="description" content="对标 ASDM 企业级 AI 研发开发生态，拆解 SteamPlus 构建 Steam 开发者生态的七大缺口、MCP Server 矩阵、Skills 与 Specs 矩阵、0 到 1 开发者旅程、自动上架流水线、创作者激励与三阶段路线图。">
+<link rel="canonical" href="https://steamplus.cn/vision/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SteamPlus">
+<meta property="og:title" content="SteamPlus 开发者生态愿景 — 人人皆可造 Steam 工具">
+<meta property="og:description" content="让开发者在 AI 助手的陪伴下，从一句想法出发，10 分钟跑通原型、1 小时提交上架，让作品同时服务玩家与 AI Agent。">
+<meta property="og:url" content="https://steamplus.cn/vision/">
+<meta property="og:image" content="https://steamplus.cn/assets/banners/products/gradient-1920x800.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/assets/site.css?v=20270102">
+<link rel="stylesheet" href="/assets/vision.css?v=20270102">
+</head>
+<body class="v-page">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="sh-top" d="M27.6,194.4Q25.5,186.5 26.0,174.5Q26.5,162.5 30.1,151.1Q33.8,139.8 39.8,129.2Q45.8,118.8 56.8,106.2Q67.8,93.8 79.8,84.2Q91.8,74.8 109.2,65.2Q126.8,55.8 143.1,50.1Q159.5,44.5 175.0,41.5Q190.5,38.5 218.0,37.5Q245.5,36.5 260.5,38.0Q275.5,39.5 299.5,44.5Q323.5,49.5 346.9,57.6Q370.2,65.8 372.8,68.8Q375.2,71.8 375.4,74.1Q375.5,76.5 361.4,106.4Q347.2,136.2 342.9,136.9Q338.5,137.5 326.9,132.6Q315.2,127.8 294.4,121.6Q273.5,115.5 249.0,112.5Q224.5,109.5 197.0,112.0Q169.5,114.5 156.6,118.1Q143.8,121.8 135.0,126.5Q126.2,131.2 120.5,136.5Q114.8,141.8 112.6,146.6Q110.5,151.5 111.1,158.4Q111.8,165.2 117.8,172.2Q123.8,179.2 141.6,187.4Q159.5,195.5 194.0,204.5Q228.5,213.5 247.9,220.1Q267.2,226.8 281.8,234.8Q296.2,242.8 306.2,251.8Q316.2,260.8 302.8,273.5Q289.2,286.2 255.8,312.8Q222.2,339.2 217.5,338.8Q212.8,338.2 216.5,334.2Q220.2,330.2 222.9,323.4Q225.5,316.5 224.4,309.1Q223.2,301.8 218.2,295.8Q213.2,289.8 200.4,283.6Q187.5,277.5 146.5,267.5Q105.5,257.5 85.6,249.4Q65.8,241.2 57.2,235.2Q48.8,229.2 43.2,223.2Q37.8,217.2 33.8,209.8Q29.8,202.2 27.6,194.4Z"/>
+    <path id="sh-tail" d="M283.1,394.9Q275.8,395.2 294.8,377.5Q313.8,359.8 338.1,339.6Q362.5,319.5 362.0,324.5Q361.5,329.5 362.6,333.4Q363.8,337.2 370.8,347.8Q377.8,358.2 417.2,393.8Q456.8,429.2 473.5,444.0Q490.2,458.8 490.2,462.5Q490.2,466.2 487.8,468.8Q485.2,471.2 428.4,471.4Q371.5,471.5 367.1,468.9Q362.8,466.2 334.0,434.5Q305.2,402.8 297.9,398.6Q290.5,394.5 283.1,394.9Z"/>
+    <path id="sh-crank" d="M23.0,412.0Q19.5,408.5 20.1,404.1Q20.8,399.8 39.2,376.8Q57.8,353.8 61.6,353.6Q65.5,353.5 102.0,362.5Q138.5,371.5 145.1,363.1Q151.8,354.8 162.2,348.2Q172.8,341.8 180.6,339.6Q188.5,337.5 197.5,337.5Q206.5,337.5 212.5,339.0Q218.5,340.5 222.9,338.4Q227.2,336.2 258.2,311.2Q289.2,286.2 312.2,265.8Q335.2,245.2 335.9,232.4Q336.5,219.5 340.1,206.6Q343.8,193.8 348.8,185.8Q353.8,177.8 359.2,172.2Q364.8,166.8 373.8,161.2Q382.8,155.8 394.1,152.6Q405.5,149.5 414.0,149.5Q422.5,149.5 433.9,152.6Q445.2,155.8 453.8,160.8Q462.2,165.8 469.2,172.8Q476.2,179.8 481.9,190.6Q487.5,201.5 489.5,209.5Q491.5,217.5 491.5,228.0Q491.5,238.5 488.4,248.9Q485.2,259.2 479.8,268.2Q474.2,277.2 463.8,286.2Q453.2,295.2 442.9,299.4Q432.5,303.5 420.0,304.5Q407.5,305.5 397.0,303.5Q386.5,301.5 382.6,303.6Q378.8,305.8 349.8,329.8Q320.8,353.8 295.8,376.2Q270.8,398.8 268.6,403.1Q266.5,407.5 264.4,418.4Q262.2,429.2 259.2,435.2Q256.2,441.2 248.2,450.2Q240.2,459.2 232.8,463.8Q225.2,468.2 216.4,470.9Q207.5,473.5 197.5,473.5Q187.5,473.5 183.5,472.5Q179.5,471.5 170.1,467.4Q160.8,463.2 156.8,460.2Q152.8,457.2 143.5,445.5Q134.2,433.8 80.4,424.6Q26.5,415.5 23.0,412.0Z"/>
+  </defs>
+</svg>
+
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="orbit-bg" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="285" stroke="rgba(102,192,244,.16)" stroke-dasharray="3 12"/><circle cx="300" cy="300" r="215" stroke="rgba(94,234,212,.13)"/><ellipse cx="300" cy="300" rx="285" ry="110" stroke="rgba(139,92,246,.16)" transform="rotate(-24 300 300)"/></svg></div>
+
+<div class="page-shell">
+  <header class="topbar">
+    <a class="brand-lockup" href="/">
+      <div class="brand-badge"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#sh-top" fill="#3b9ae8"/><use href="#sh-tail" fill="#2b82d9"/><use href="#sh-crank" fill="#ffffff"/></svg></div>
+      <div>
+        <div class="brand-name">STEAM<em>PLUS</em></div>
+        <div class="brand-sub">DEVELOPER ECOSYSTEM VISION · 生态愿景</div>
+      </div>
+    </a>
+    <nav class="top-actions" aria-label="主导航">
+      <a class="ghost-btn" href="/">首页</a>
+      <a class="ghost-btn" href="/products/">开源生态</a>
+      <a class="ghost-btn is-current" href="/vision/" aria-current="page">生态愿景</a>
+      <a class="ghost-btn" href="/help/">帮助中心</a>
+      <a class="ghost-btn" href="/feedback/">问题反馈</a>
+      <a class="ghost-btn github-org-btn" href="https://github.com/steamplus-kit" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub 组织 ↗
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="v-hero" aria-labelledby="vTitle">
+      <div class="v-hero-grid">
+        <div>
+          <div class="eyebrow">STEAMPLUS · DEVELOPER ECOSYSTEM VISION · 2027–2028</div>
+          <h1 id="vTitle">人人皆可造<br><span class="grad">Steam 工具</span></h1>
+          <p class="v-lead">对标企业级 AI 研发平台 <strong>ASDM</strong> 的开发生态闭环，SteamPlus 希望从「官方做工具、脚本作者投稿」走向<strong>生机勃勃的开发者生态</strong>：让开发者在 AI 助手的陪伴下，从一句想法出发，<strong>10 分钟跑通原型、1 小时提交上架</strong>，让作品同时服务全球玩家与 AI Agent。</p>
+          <div class="v-cta-row">
+            <a class="btn-primary" href="https://github.com/steamplus-kit/.github/blob/main/ECOSYSTEM-VISION.md" target="_blank" rel="noopener noreferrer">阅读 GitHub 完整蓝图 ↗</a>
+            <a class="btn-secondary" href="/products/">浏览 28 个开源仓库</a>
+            <a class="btn-secondary" href="https://steamkit.cn/submit" target="_blank" rel="noopener noreferrer">去 steamkit.cn 投稿 ↗</a>
+          </div>
+          <div class="v-note-pill"><span aria-hidden="true">ⓘ</span><span>基线数字为 2027-01-02 公开页面与 GitHub API 实测；标注「愿景目标 / 规划中」的指标、命令与组件均<strong>尚未上线</strong>，用于说明方向。完整文档不披露任何参考系统的内网拓扑。</span></div>
+        </div>
+
+        <div class="orbit-card" aria-label="双飞轮愿景模型示意图">
+          <div class="orbit-stage">
+            <div class="orbit-ring r2"></div>
+            <div class="orbit-ring r1"></div>
+            <div class="orbit-core"><b>AI 原生<br>本地优先</b><span>Build with AI</span></div>
+            <span class="orbit-node n-c" style="left:50%;top:7%">开源开放</span>
+            <span class="orbit-node n-m" style="left:92%;top:30%">数据留在本地</span>
+            <span class="orbit-node n-v" style="left:88%;top:80%">一次创作多端生长</span>
+            <span class="orbit-node n-a" style="left:14%;top:82%">AI 帮人造工具</span>
+            <span class="orbit-node n-c" style="left:8%;top:28%">AI 也用工具</span>
+          </div>
+          <p class="orbit-caption"><strong style="color:#b9f9eb">双飞轮驱动</strong>：AI 降低创作门槛（供给飞轮） × MCP 让 AI 直接调用工具（消费飞轮）<br>品牌底色延续「让工具回归简单，让数据留在本地」</p>
+        </div>
+      </div>
+
+      <div class="stats-pair">
+        <div class="stat-panel now">
+          <div class="stat-panel-head"><h2>今天的家底（现状基线 · 2027-01-02）</h2><span class="stat-tag now">已上线实测</span></div>
+          <div class="stat-cells">
+            <div class="stat-cell"><b>28</b><span>GitHub 公开仓库</span></div>
+            <div class="stat-cell"><b>43 / 17</b><span>上架脚本 / 在线工具</span></div>
+            <div class="stat-cell"><b>8 位</b><span>入驻作者（头部 2 人占近 70%）</span></div>
+            <div class="stat-cell"><b>3 语言</b><span>steam-sdk（TS/Go/Py 各 12 API）</span></div>
+            <div class="stat-cell"><b>10 tools</b><span>通用 MCP 只读工具 + Bridge</span></div>
+            <div class="stat-cell"><b>21,000+</b><span>steamkit.cn 展示累计安装</span></div>
+          </div>
+        </div>
+        <div class="stat-panel goal">
+          <div class="stat-panel-head"><h2>一年后的愿景（12 个月北极星目标）</h2><span class="stat-tag goal">愿景目标 · 非当前承诺</span></div>
+          <div class="stat-cells">
+            <div class="stat-cell"><b>300+</b><span>上架作品总数</span></div>
+            <div class="stat-cell"><b>100+</b><span>累计认证外部开发者</span></div>
+            <div class="stat-cell"><b>&gt;60%</b><span>外部非核心团队作品占比</span></div>
+            <div class="stat-cell"><b>40+</b><span>开发 Skills（可一键安装）</span></div>
+            <div class="stat-cell"><b>15+</b><span>MCP Servers（含开发向与托管）</span></div>
+            <div class="stat-cell"><b>&lt;12h</b><span>非自动审上架时长中位数目标</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="v-subnav-wrap">
+      <nav class="v-subnav" aria-label="页面章节导航">
+        <a href="#benchmark">对标启示</a>
+        <a href="#gaps">七大缺口</a>
+        <a href="#blueprint">总体架构</a>
+        <a href="#journey">0→1 旅程</a>
+        <a href="#mcp">MCP 矩阵</a>
+        <a href="#skills">Skills 与 Specs</a>
+        <a href="#forms">七种形态与双站</a>
+        <a href="#community">发布与激励</a>
+        <a href="#roadmap">路线图与指标</a>
+      </nav>
+    </div>
+
+    <!-- 1. BENCHMARK -->
+    <section class="v-section" id="benchmark" aria-labelledby="bmTitle">
+      <div class="v-head">
+        <div class="v-kicker">BENCHMARK · 对标 ASDM 开发生态</div>
+        <h2 id="bmTitle">生机勃勃靠的不是堆数量，而是跑通工业闭环</h2>
+        <p>我们深入调研了 ASDM（AI-First System Development Methodology &amp; Platform）的研发协作平台、核心资产仓、Bootstrapper CLI、托管 MCP 与完整文档库。它的体量约为：47 个代码仓库、82 条流水线定义、72 项注册 Skills、14 项 Specs 规约、21 个自带离线依赖包的 MCP、5+ 个场景 Toolset。</p>
+      </div>
+
+      <div class="loop-chain" aria-label="ASDM 生态八环闭环">
+        <div class="loop-step"><span class="num">01</span><b>资产规范</b><span>SKILL.md / manifest.json / Specs / config.json 标准化目录</span></div>
+        <div class="loop-step"><span class="num">02</span><b>Git 仓 + Registry</b><span>注册表 JSON 记录资产，PR 评审即资产准入</span></div>
+        <div class="loop-step"><span class="num">03</span><b>CI 自动打包</b><span>GitHub Actions 按目录打 zip 包并上传制品</span></div>
+        <div class="loop-step"><span class="num">04</span><b>统一 CLI</b><span>asdm install / update / publish 确定性执行</span></div>
+        <div class="loop-step"><span class="num">05</span><b>平台资源库</b><span>后台分级权限（项目 / 组织 / 公开）上架共享</span></div>
+        <div class="loop-step"><span class="num">06</span><b>AI 友好安装</b><span>复制自然语言指令粘贴给 Agent，自动装并执行 INSTALL.md</span></div>
+        <div class="loop-step"><span class="num">07</span><b>社区广场激励</b><span>三维度×四周期排行榜、个人主页、最佳实践关联资源</span></div>
+        <div class="loop-step"><span class="num">08</span><b>遥测自反馈</b><span>telemetry-hook 采集行为指标，反哺下一轮工具改进</span></div>
+      </div>
+
+      <div class="thesis-banner">
+        <strong>给 SteamPlus 的核心启示：</strong>ASDM 最值钱的不是「72 个 Skill」这个结果，而是把「规范 → 仓库注册表 → CI 打包 → CLI 安装发布 → 资源广场 → AI 一键安装 → 排行榜/最佳实践 → 遥测反馈」串成了一条闭环。如果只写一堆 MCP 和 Skills，却不解决安装分发与自动上架，它们只会变成下一批需要人肉维护的孤岛脚本。
+      </div>
+
+      <div class="grid-4">
+        <div class="insight-card"><div class="idx">INSIGHT 01</div><h3>四类资产正交组合</h3><p>Spec 定义「什么对」，Skill 教「怎么做」，MCP 提供「能查能调的工具接口」，Scenario/Toolset 用 actions+specs+INSTALL.md 把三者编排成工作流。</p></div>
+        <div class="insight-card"><div class="idx">INSIGHT 02</div><h3>「安装到 AI Agent」</h3><p>详情页选目标 Agent（CodeBuddy、通义灵码等）复制 AI 指令，粘贴给 AI 后由它调 CLI 安装并执行 INSTALL.md。安装文档是写给 AI 看的。</p></div>
+        <div class="insight-card"><div class="idx">INSIGHT 03</div><h3>驾驭工程五要素</h3><p>约束 Constraints、上下文 Context、验证 Validation、修复 Repair、生命周期 Lifecycle——不靠祈祷模型一次写对，而靠规则与脚本自动校验。</p></div>
+        <div class="insight-card"><div class="idx">INSIGHT 04</div><h3>离线包与信任分发</h3><p>MCP 目录附带 npm 依赖 .tgz 离线包，CLI 提供 SHA256 校验与原子替换自更新。映射到 Steam 世界：国内网络波动大、用户怕盗号，离线可装与权限透明就是护城河。</p></div>
+        <div class="insight-card"><div class="idx">INSIGHT 05</div><h3>排行榜要有新秀窗口</h3><p>按下载、贡献、点赞三维度，配昨天/今天/近 7 天/全部时间窗，前三名领奖台，匿名可看。SteamPlus 可借鉴并增设「本周新秀」防老作者霸榜。</p></div>
+        <div class="insight-card"><div class="idx">INSIGHT 06</div><h3>最佳实践反哺工具</h3><p>作者写踩坑经验文章，文末关联具体 Skill/MCP 资源卡片，读者一键复制指令装走文中全部工具——内容流量直接转化为生态安装量。</p></div>
+        <div class="insight-card"><div class="idx">INSIGHT 07</div><h3>个人主页完整闭环</h3><p>贡献统计、我的贡献、浏览历史、收藏与下载记录（含运行环境与 CLI 版本），既给作者成就感，又大幅降低报障沟通成本。</p></div>
+        <div class="insight-card"><div class="idx">INSIGHT 08</div><h3>2 小时 Workshop 教学</h3><p>用完整示例项目（约 2 小时 QA 医疗问答、1 天 FDE 营）带新人走完四阶段闭环，配双语操作手册，而不是只丢一份 API 文档。</p></div>
+      </div>
+
+      <div class="boundary-note"><strong>边界清醒：取其神，不照搬其形。</strong>ASDM 面向企业私有化、K8s、组织审批与付费平台；SteamPlus 面向全球个人玩家与独立创作者，必须坚持<strong>GitHub 开源、本地 stdio 优先、纯前端工具免后端、不强制自建私有云</strong>。</div>
+    </section>
+
+    <!-- 2. GAPS -->
+    <section class="v-section" id="gaps" aria-labelledby="gapTitle">
+      <div class="v-head">
+        <div class="v-kicker">GAP ANALYSIS · 七大缺口诊断</div>
+        <h2 id="gapTitle">我们已是「产品矩阵不错的团队」，还不是「让陌生人自助成功的平台」</h2>
+        <p>steamkit.cn 已有 43 款脚本、17 款在线工具、8 位入驻作者、创作脉冲、权限说明、交互演示与 zip 安全初筛——起点很好。但离生态自运转，还差以下七块拼图（G1+G2+G5 是主链路上的 P0 卡点）。</p>
+      </div>
+
+      <div class="asset-chips" aria-label="已有可复用家底">
+        <a class="asset-chip" href="https://github.com/steamplus-kit/steam-sdk" target="_blank" rel="noopener noreferrer">✓ steam-sdk 三语言底座</a>
+        <a class="asset-chip" href="https://github.com/steamplus-kit/steam-mcp-server" target="_blank" rel="noopener noreferrer">✓ MCP 协议栈与 Bridge 已打通</a>
+        <a class="asset-chip" href="https://github.com/steamplus-kit/steam-namespace" target="_blank" rel="noopener noreferrer">✓ @require / @resource CDN 共享层</a>
+        <a class="asset-chip" href="https://github.com/steamplus-kit/steam-ai-agent" target="_blank" rel="noopener noreferrer">✓ SAA 运行时技能库雏形</a>
+        <a class="asset-chip" href="https://github.com/steamplus-kit/steamplus" target="_blank" rel="noopener noreferrer">✓ brew / scoop / Action 分发链</a>
+        <a class="asset-chip" href="https://steamkit.cn/submit" target="_blank" rel="noopener noreferrer">✓ zip 安全初筛与权限说明</a>
+        <span class="asset-chip">✓ 外部伙伴标杆 SteamFolio（自带 MCP）</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="gap-card is-p0">
+          <div class="gap-top"><span class="gap-id">G1 · 开发者工具链缺位</span><span class="gap-badge">主干瓶颈 · P0</span></div>
+          <h3>没有给开发者用的 CLI（spx）</h3>
+          <div class="gap-row"><b>现状痛点</b>现有 steamplus CLI 是玩家查价工具；写脚本靠复制改，无脚手架、无热重载预览、无 Steam Mock 测试、无统一打包。</div>
+          <div class="gap-row"><b>ASDM 对照</b><code>asdm</code> Bootstrapper：install / update / uninstall / workspace 沙箱 / publish 打包发布。</div>
+          <div class="gap-row"><b>后果</b>AI 写完代码后人肉调试、多处重复上传，造东西的生产率上不去。</div>
+        </article>
+
+        <article class="gap-card is-p0">
+          <div class="gap-top"><span class="gap-id">G2 · 编码 AI 的 Skills / Specs 空白</span><span class="gap-badge">主干瓶颈 · P0</span></div>
+          <h3>AI 不懂 Steam 的规则与坑</h3>
+          <div class="gap-row"><b>现状痛点</b>现有 <code>saa-skills.json</code> 是给玩家问答的运行时技能，不是教 AI 写代码的开发技能；没有 DOM/限流/手续费规约。</div>
+          <div class="gap-row"><b>ASDM 对照</b>72 个 Skills + 14 个 Specs，标准 SKILL.md + INSTALL.md + 脚本。</div>
+          <div class="gap-row"><b>后果</b>AI 幻觉出脆弱选择器、暴力请求触发 429、算错市场手续费，产出难维护。</div>
+        </article>
+
+        <article class="gap-card">
+          <div class="gap-top"><span class="gap-id">G3 · MCP 数量少且偏玩家只读</span><span class="gap-badge">放大器 · P0/P1</span></div>
+          <h3>缺「帮人造应用」的开发向 MCP</h3>
+          <div class="gap-row"><b>现状痛点</b>仅 1 个通用 10 工具只读 MCP + SteamFolio 本地 MCP；缺 DOM/API 探针、缺安全写护栏 MCP、缺公网 Remote MCP。</div>
+          <div class="gap-row"><b>ASDM 对照</b>21 个 MCP 目录化分发（含离线依赖包 + config 模板）+ 托管 MCP + CLI 一键配置。</div>
+          <div class="gap-row"><b>后果</b>开发时 AI「眼瞎手短」；做完应用后也无法被外部 Agent 直接调用。</div>
+        </article>
+
+        <article class="gap-card">
+          <div class="gap-top"><span class="gap-id">G4 · 数据 API 与上下文开放不足</span><span class="gap-badge">底座加固 · P1</span></div>
+          <h3>数据金矿还没有标准开发者接口</h3>
+          <div class="gap-row"><b>现状痛点</b>Steam 接口有 CORS/429/字段单位暗坑；SteamLive 缺公开开发者 API Key、配额与 CORS 产品化；steam-namespace 用可变 <code>@main</code>、无 .d.ts。</div>
+          <div class="gap-row"><b>ASDM 对照</b>Contexts 上下文空间 + AOS 语义图谱（毫秒级精简结构化查询，不让 AI 盲扫源码）。</div>
+          <div class="gap-row"><b>后果</b>第三方工具稳定性差、排障难，专业开发者不敢在其上盖楼。</div>
+        </article>
+
+        <article class="gap-card is-p0">
+          <div class="gap-top"><span class="gap-id">G5 · 分发上架割裂、审核靠人肉</span><span class="gap-badge">主干瓶颈 · P0</span></div>
+          <h3>从「填表等人工 + QQ 催审」到 CI 同步</h3>
+          <div class="gap-row"><b>现状痛点</b>强依赖脚本猫外部 ID，详情页无 GitHub 源码链接；手填 Steam64 署名；人工审核与 QQ 联系；多处发版不同步。</div>
+          <div class="gap-row"><b>ASDM 对照</b>Git 注册表 + publish CLI + 后台资源库分级权限 + 平台同步。</div>
+          <div class="gap-row"><b>后果</b>作者 GitHub 涨不了 Star、社区无法提 PR、平台难审源码一致性。</div>
+        </article>
+
+        <article class="gap-card">
+          <div class="gap-top"><span class="gap-id">G6 · 文档、模板与样板断层</span><span class="gap-badge">认知土壤 · P0/P1</span></div>
+          <h3>没有开发者门户与「第一个 5 分钟」</h3>
+          <div class="gap-row"><b>现状痛点</b>有 /products/ 索引与玩家帮助，但无 API 参考、Quickstart、模板库、llms.txt、端到端 Workshop；公开仓库 Star 普遍为个位数或 0。</div>
+          <div class="gap-row"><b>ASDM 对照</b>双语结构化文档站 + workshops 完整示例仓 + 分步手册与 FAQ。</div>
+          <div class="gap-row"><b>后果</b>新人第一步「怎么跑起来」就流失，0→1 转化率极低。</div>
+        </article>
+
+        <article class="gap-card" style="grid-column: 1 / -1;">
+          <div class="gap-top"><span class="gap-id">G7 · 激励运营与社区治理薄弱</span><span class="gap-badge">生态飞轮 · P0 提前</span></div>
+          <h3>让作者「留得下、愿意带朋友来」的机制还不够</h3>
+          <div class="grid-3" style="margin-top:4px">
+            <div class="gap-row" style="border-top:0;padding-top:0"><b>激励缺口</b>缺跨作者排行榜、最佳实践专栏、认证徽章、Bounty 悬赏与创作赛；头部 2 人贡献近 70% 脚本，抗风险弱。</div>
+            <div class="gap-row" style="border-top:0;padding-top:0"><b>治理缺口</b>组织级 CONTRIBUTING / SECURITY / CoC / Discussions 在旧 ROADMAP 中列 P2 未完成——建议<strong>提前到 P0</strong>。</div>
+            <div class="gap-row" style="border-top:0;padding-top:0"><b>ASDM 对照</b>排行榜 + 个人主页 + 最佳实践 UGC + 组织/项目分级权限 + 效能遥测闭环。</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. BLUEPRINT -->
+    <section class="v-section" id="blueprint" aria-labelledby="bpTitle">
+      <div class="v-head">
+        <div class="v-kicker">ARCHITECTURE · 目标生态架构</div>
+        <h2 id="bpTitle">1 个数据底座 · 1 套工具链 · 双层 AI 资产 · 7 种应用形态 · 1 个社区飞轮</h2>
+        <p>下方分层图中，绿色芯片代表今天已经存在并可点击跳转的真实资产；琥珀色芯片代表本愿景规划新增或升级的能力。</p>
+      </div>
+      <div class="legend-row">
+        <span><i class="legend-dot existing"></i>已有资产（点击跳转源码）</span>
+        <span><i class="legend-dot planned"></i>规划中 / 愿景新增</span>
+      </div>
+
+      <div class="arch-stack">
+        <div class="arch-row">
+          <div class="arch-meta"><b>L5 · 社区广场与激励</b><span>让玩家找得到工具，让作者拿到荣誉、流量与回报</span></div>
+          <div class="arch-chips">
+            <span class="a-chip">开发者门户 /developers <span class="st">规划</span></span>
+            <span class="a-chip">steamkit.cn 创作者中心升级（OAuth/排行榜/最佳实践/Bounty） <span class="st">规划</span></span>
+            <span class="a-chip">Workshop 实战营 + Steam Jam <span class="st">规划</span></span>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit" target="_blank" rel="noopener noreferrer">GitHub 组织 <span class="st">已有</span></a>
+            <a class="a-chip exist" href="https://steamkit.cn/submit" target="_blank" rel="noopener noreferrer">投稿中心与作者页 <span class="st">已有</span></a>
+          </div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-meta"><b>L4 · 分发与审核中枢</b><span>一次录入、两站同步，源码与制品可审计</span></div>
+          <div class="arch-chips">
+            <span class="a-chip">统一 Registry（Git 注册表 + Registry API） <span class="st">规划</span></span>
+            <span class="a-chip">自动审核门禁（AST 扫描 / 权限 diff / License） <span class="st">规划</span></span>
+            <span class="a-chip">发布网关 spx publish / GitHub Action <span class="st">规划</span></span>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/homebrew-tap" target="_blank" rel="noopener noreferrer">homebrew-tap / Scoop <span class="st">已有</span></a>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steamplus-price-action" target="_blank" rel="noopener noreferrer">GitHub Action 样板 <span class="st">已有</span></a>
+          </div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-meta"><b>L3 · 七大应用形态</b><span>创作者最终交付给玩家或 AI 的作品</span></div>
+          <div class="arch-chips">
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steam-scriptcat-scripts" target="_blank" rel="noopener noreferrer">1 用户脚本 <span class="st">已有</span></a>
+            <a class="a-chip exist" href="https://steamkit.cn/tool" target="_blank" rel="noopener noreferrer">2 在线网页工具 <span class="st">已有</span></a>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer">3 MV3 扩展模块 <span class="st">已有</span></a>
+            <span class="a-chip">4 SAA 运行时技能（雏形开放投稿） <span class="st">半已有</span></span>
+            <span class="a-chip">5 开发 Skills / Specs <span class="st">新建</span></span>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steam-mcp-server" target="_blank" rel="noopener noreferrer">6 MCP Servers <span class="st">已有</span></a>
+            <a class="a-chip exist" href="/products/" target="_blank" rel="noopener noreferrer">7 桌面/客户端/掌机插件 <span class="st">已有</span></a>
+          </div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-meta"><b>L2 · AI 原生开发资产</b><span>Skills 教 AI 造应用，MCP 让 AI 会造也会用</span></div>
+          <div class="arch-chips">
+            <span class="a-chip">第一批 0→1 核心 Skills × 8 <span class="st">规划</span></span>
+            <span class="a-chip">多端进阶 + 治理 Skills × 12 <span class="st">规划</span></span>
+            <span class="a-chip">开发向 MCP（devkit / dom / api-probe / audit） <span class="st">规划</span></span>
+            <span class="a-chip">托管 Remote MCP 网关 <span class="st">规划</span></span>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steam-mcp-server" target="_blank" rel="noopener noreferrer">steam-mcp-server（10 只读） <span class="st">已有</span></a>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steamfolio" target="_blank" rel="noopener noreferrer">SteamFolio MCP（伙伴作品） <span class="st">已有</span></a>
+          </div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-meta"><b>L1 · 开发者工具链</b><span>Harness for Builders：约束、上下文、验证、修复</span></div>
+          <div class="arch-chips">
+            <span class="a-chip">spx 开发者 CLI（init/dev/test/lint/build/publish/skill/mcp） <span class="st">规划</span></span>
+            <span class="a-chip">npm @steamplus 包族 + 版本化 CDN + .d.ts <span class="st">规划</span></span>
+            <span class="a-chip">GitHub 模板矩阵与 Workshop 仓 <span class="st">规划</span></span>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steamplus" target="_blank" rel="noopener noreferrer">steamplus 玩家数据 CLI <span class="st">已有</span></a>
+          </div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-meta"><b>L0 · 数据与上下文底座</b><span>统一口径、限流保护、AI 可读的 Steam 知识</span></div>
+          <div class="arch-chips">
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steam-sdk" target="_blank" rel="noopener noreferrer">steam-sdk（TS / Go / Python） <span class="st">已有</span></a>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steamlive-site" target="_blank" rel="noopener noreferrer">SteamLive 价格与标签库 <span class="st">已有</span></a>
+            <a class="a-chip exist" href="https://github.com/steamplus-kit/steam-namespace" target="_blank" rel="noopener noreferrer">steam-namespace 共享库与数据 <span class="st">已有</span></a>
+            <span class="a-chip">SteamLive 开发者 API Key / 配额 / CORS <span class="st">规划</span></span>
+            <span class="a-chip">steam-context 规约库 + llms.txt + DOM 字典 <span class="st">规划</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flywheel-row">
+        <div class="v-card">
+          <h3>创作者供给飞轮 ↻</h3>
+          <p>让「不会做 → 跟着 AI 做出来 → 轻松上架 → 获得反馈与荣誉 → 继续做并拉人进来」越转越快。</p>
+          <div class="fw-steps"><span class="s">AI Skills 降门槛</span><i>→</i><span class="s">更多好作品</span><i>→</i><span class="s">玩家安装好评</span><i>→</i><span class="s">流量/徽章/回报</span><i>↻</i></div>
+        </div>
+        <div class="v-card">
+          <h3>AI 消费飞轮 ↻</h3>
+          <p>工具不只给人点，也给 AI 用。当玩家的 AI 助手能直接调用生态 MCP 与技能，需求侧反过来催生新供给。</p>
+          <div class="fw-steps"><span class="s">MCP/技能标准统一</span><i>→</i><span class="s">AI 会开发也会调用</span><i>→</i><span class="s">自然语言消费生态</span><i>↻</i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. JOURNEY -->
+    <section class="v-section" id="journey" aria-labelledby="jTitle">
+      <div class="v-head">
+        <div class="v-kicker">DEVELOPER JOURNEY · 0→1 体验重塑</div>
+        <h2 id="jTitle">从「数周人肉接力」到「10 分钟闭环」</h2>
+        <p>主要服务两类人：用 AI 辅助创作的 Steam 玩家新手（未来增量主力），以及追求稳定 SDK/API 契约的专业独立开发者（如 SteamFolio 作者这样的伙伴）。</p>
+      </div>
+
+      <div class="journey-cols">
+        <div class="j-track">
+          <h3><span>现状旅程</span><span class="prio-tag prio-p2">数天到数周 · 多断点</span></h3>
+          <ul class="j-steps">
+            <li><em>1</em><div><b>找源码盲改</b>：复制旧脚本，向 AI 口头描述背景，不知道接口与 DOM 坑。</div></li>
+            <li><em>2</em><div><b>手动刷新试错</b>：遇到 CORS/429 自己查资料，Steam 一改版选择器全失效。</div></li>
+            <li><em>3</em><div><b>手传脚本猫</b>：改 @version、复制说明、手动截图，独立 zip 工具单独压缩。</div></li>
+            <li><em>4</em><div><b>填表投稿</b>：去 steamkit.cn 填脚本猫 ID 与手抄的 17 位 Steam64，等人工审。</div></li>
+            <li><em>5</em><div><b>QQ 沟通跟进</b>：进度靠问、补丁靠人肉合并，GitHub 仓库与 Star 没有沉淀。</div></li>
+          </ul>
+        </div>
+        <div class="j-track future">
+          <h3><span>愿景旅程（目标 SLO）</span><span class="prio-tag prio-live">5 分钟跑通 · 10 分钟提交</span></h3>
+          <ul class="j-steps">
+            <li><em>1</em><div><b>一句话触发 Skill 或 spx init</b>：加载 6 套 Specs 与官方模板，自动选好 @match/@connect。</div></li>
+            <li><em>2</em><div><b>探针辅助编码</b>：AI 调 <code>steam-dom-mcp</code> 查真实选择器、调 <code>steam-api-probe-mcp</code> 试接口。</div></li>
+            <li><em>3</em><div><b>spx test 自动体检</b>：Playwright + Mock 测试、零 pageerror、网络域名白名单审计并生成详情页实拍图。</div></li>
+            <li><em>4</em><div><b>spx publish 一键发</b>：打包签名 → 建 GitHub Release → 推送 steamkit.cn API；权限最小化自动审，敏感权限 SLA &lt;48h。</div></li>
+            <li><em>5</em><div><b>自动绑定双站</b>：GitHub 涨 Star、收社区 PR；详情页有源码链接 + AI 安装指令，进入新秀榜曝光。</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="demo-grid">
+        <div class="terminal">
+          <div class="term-bar">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="term-tabs" role="tablist" aria-label="spx 演示步骤">
+              <button type="button" role="tab" aria-selected="true" data-term-step="0">1 init</button>
+              <button type="button" role="tab" aria-selected="false" data-term-step="1">2 dev</button>
+              <button type="button" role="tab" aria-selected="false" data-term-step="2">3 test</button>
+              <button type="button" role="tab" aria-selected="false" data-term-step="3">4 publish</button>
+            </div>
+          </div>
+          <div class="term-body" id="termBody" aria-live="polite"></div>
+          <div class="term-caption">交互演示 · 规划目标态：<code>spx</code> CLI 尚未发布，终端输出为流程示意。当前立即可用的真实命令见下方绿色框。</div>
+        </div>
+
+        <div class="ai-install-card">
+          <h3>借鉴 ASDM：「复制给 AI 的安装指令」</h3>
+          <div class="sub">不装 CLI 也能用：选目标 Agent 与技能，一键复制一段自然语言指令，粘贴给你的编码 AI，它会自动完成安装并遵循规约开工。</div>
+          <div class="select-row">
+            <div class="select-field">
+              <label for="aiAgentSel">目标 AI Agent</label>
+              <select id="aiAgentSel">
+                <option value="cursor">Cursor</option>
+                <option value="claude">Claude Code</option>
+                <option value="workbuddy">WorkBuddy</option>
+                <option value="codebuddy">CodeBuddy</option>
+                <option value="lingma">通义灵码</option>
+              </select>
+            </div>
+            <div class="select-field">
+              <label for="aiSkillSel">选择开发 Skill（规划中）</label>
+              <select id="aiSkillSel">
+                <option value="steamplus-userscript-creator">steamplus-userscript-creator</option>
+                <option value="steamplus-webtool-builder">steamplus-webtool-builder</option>
+                <option value="steamplus-mcp-builder">steamplus-mcp-builder</option>
+              </select>
+            </div>
+          </div>
+          <pre class="ai-preview" id="aiPreview"></pre>
+          <button type="button" class="btn-primary" id="copyAiBtn" style="justify-content:center">复制 AI 安装指令</button>
+          <div style="font-size:11.5px;color:#f0cf86;margin-top:9px;line-height:1.6">注：Skill 发布仓库 <code>steamplus-skills</code> 尚在规划中，演示指令中的包地址为规划路径。</div>
+        </div>
+      </div>
+
+      <div class="code-today">
+        <div class="code-today-head">
+          <h3>不等愿景完工——今天就能用的真实起步命令（已验证上线）</h3>
+          <span class="prio-tag prio-live">已上线 · 点击右侧复制</span>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-row"><code>npm install https://github.com/steamplus-kit/steam-sdk/archive/refs/tags/v0.1.0.tar.gz</code><button type="button" class="copy-mini" data-copy-text="npm install https://github.com/steamplus-kit/steam-sdk/archive/refs/tags/v0.1.0.tar.gz">复制</button></div>
+          <div class="cmd-row"><code>npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz</code><button type="button" class="copy-mini" data-copy-text="npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz">复制</button></div>
+          <div class="cmd-row"><code>go install github.com/steamplus-kit/steamplus@v0.1.0</code><button type="button" class="copy-mini" data-copy-text="go install github.com/steamplus-kit/steamplus@v0.1.0">复制</button></div>
+          <div class="cmd-row"><code>brew install steamplus-kit/tap/steamplus</code><button type="button" class="copy-mini" data-copy-text="brew install steamplus-kit/tap/steamplus">复制</button></div>
+          <div class="cmd-row"><code>go get github.com/steamplus-kit/steam-sdk/go@v0.1.0</code><button type="button" class="copy-mini" data-copy-text="go get github.com/steamplus-kit/steam-sdk/go@v0.1.0">复制</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MCP -->
+    <section class="v-section" id="mcp" aria-labelledby="mcpTitle">
+      <div class="v-head">
+        <div class="v-kicker">MCP MATRIX · 制作一批什么样的 MCP Server</div>
+        <h2 id="mcpTitle">MCP 要分两类：让 AI「会造 Steam 应用」× 让 AI「会用 Steam 工具」</h2>
+        <p>回答「要不要做一批 MCP Server」：要做，但不要只做更多查库存的只读工具。<strong>最稀缺的是开发向 MCP</strong>（DOM 探针、接口试调、脚手架与审计）；同时扩容数据/场景 MCP 让做好的作品能被 Claude、Cursor 等直接调用。原则：单 Server 工具数控制在 8–25 个，统一复用 <code>steam-sdk</code>。</p>
+      </div>
+
+      <div class="guard-strip" aria-label="写操作三级安全护栏">
+        <div class="guard-card l0"><b>L0 · 只读自由调用</b><p>查价格、查库存、看页面结构。内置缓存与令牌桶限流，保护账号与接口。</p></div>
+        <div class="guard-card l1"><b>L1 · 低风险写：Dry-Run 预览</b><p>本地偏好、报表草稿等。默认先返回变更预览，由用户或 Agent 确认后执行。</p></div>
+        <div class="guard-card l2"><b>L2 · 资金/交易写：强制多重护栏</b><p>上架/改价/报价必须 Dry-Run + 单次确认令牌（限时失效）+ 金额数量硬上限 + 失败熔断 + 审计日志。</p></div>
+      </div>
+
+      <div class="sub-title"><h3>A. 开发向 MCP（新建最优先，直接解决 0→1 卡点）</h3><span class="prio-tag prio-p0">3 个 P0 + 1 个 P1</span></div>
+      <div class="grid-4">
+        <article class="mcp-card dev">
+          <div class="mcp-top"><span class="mcp-id">steam-devkit-mcp</span><span class="prio-tag prio-p0">P0 新建</span></div>
+          <p class="mcp-desc">把官方目录规范、模板参数、manifest 与打包预检封装成工具，AI 不再手搓配置出错。</p>
+          <div class="tool-chips"><span class="tool-chip">list-templates</span><span class="tool-chip">scaffold-project</span><span class="tool-chip">validate-manifest</span><span class="tool-chip">build-package</span></div>
+        </article>
+        <article class="mcp-card dev">
+          <div class="mcp-top"><span class="mcp-id">steam-dom-mcp</span><span class="prio-tag prio-p0">P0 新建</span></div>
+          <p class="mcp-desc">对标 AOS 语义层：把几千行 Steam HTML 浓缩为精简页面结构、稳定选择器与全局变量摘要，治 AI 幻觉。</p>
+          <div class="tool-chips"><span class="tool-chip">inspect-page-structure</span><span class="tool-chip">find-selector</span><span class="tool-chip">probe-global-var</span></div>
+        </article>
+        <article class="mcp-card dev">
+          <div class="mcp-top"><span class="mcp-id">steam-api-probe-mcp</span><span class="prio-tag prio-p0">P0 新建</span></div>
+          <p class="mcp-desc">接口在线试调与契约查询（内置限速保护），内置 Valve 市场手续费双向精算与空档跳过。</p>
+          <div class="tool-chips"><span class="tool-chip">search-endpoint-doc</span><span class="tool-chip">try-store-api</span><span class="tool-chip">calc-steam-market-fee</span></div>
+        </article>
+        <article class="mcp-card dev">
+          <div class="mcp-top"><span class="mcp-id">steam-audit-mcp</span><span class="prio-tag prio-p1">P1 新建</span></div>
+          <p class="mcp-desc">上架前自动扫 AST：实际外联域名 vs 声明 @connect 差异、危险 eval/混淆代码、zip 规范与 License 冲突。</p>
+          <div class="tool-chips"><span class="tool-chip">audit-userscript-ast</span><span class="tool-chip">audit-webtool-zip</span><span class="tool-chip">diff-permissions</span></div>
+        </article>
+      </div>
+
+      <div class="sub-title"><h3>B. 数据、场景与托管 MCP（让作品被 AI 直接调用）</h3><span class="prio-tag prio-p1">扩容 + 新建 + 伙伴收录</span></div>
+      <div class="grid-3">
+        <article class="mcp-card">
+          <div class="mcp-top"><span class="mcp-id"><a href="https://github.com/steamplus-kit/steam-mcp-server" target="_blank" rel="noopener noreferrer">steam-mcp-server ↗</a></span><span class="prio-tag prio-live">已有 v0.1.0</span></div>
+          <p class="mcp-desc">现有库存、价格、史低、成就、家庭库、愿望单、在线人数、折扣、搜索、详情共 10 工具。规划扩展标签筛选与评测摘要至 ~20 个核心只读工具，并收尾 npm 正式包。</p>
+          <div class="tool-chips"><span class="tool-chip">get-price</span><span class="tool-chip">get-library</span><span class="tool-chip">Bridge 模式</span></div>
+        </article>
+        <article class="mcp-card">
+          <div class="mcp-top"><span class="mcp-id">steam-market-mcp</span><span class="prio-tag prio-p1">P1 新建只读</span></div>
+          <p class="mcp-desc">专注社区市场分析：物品深度搜索、买卖盘口聚合、多源饰品价格对照、跨区到手价与挂刀比例计算。只做只读保护账户。</p>
+          <div class="tool-chips"><span class="tool-chip">orderbook-depth</span><span class="tool-chip">ratio-calc</span><span class="tool-chip">price-compare</span></div>
+        </article>
+        <article class="mcp-card">
+          <div class="mcp-top"><span class="mcp-id">steam-library-bridge-mcp</span><span class="prio-tag prio-p1">P1 强化 Bridge</span></div>
+          <p class="mcp-desc">基于本地 Bridge 连接玩家自己的浏览器登录态读库存/徽章/家庭组；写操作（如挂单改价）走 L1/L2 严格确认护栏，Cookie 永不离开本机。</p>
+          <div class="tool-chips"><span class="tool-chip">browser-bridge</span><span class="tool-chip">dry-run + confirm-token</span></div>
+        </article>
+        <article class="mcp-card">
+          <div class="mcp-top"><span class="mcp-id">steam-local-client-mcp</span><span class="prio-tag prio-p2">P2 新建本地</span></div>
+          <p class="mcp-desc">只读解析本机 Steam 库文件夹与安装清单（如 libraryfolders.vdf），方便开发磁盘空间/多库管理小工具，零进程注入。</p>
+          <div class="tool-chips"><span class="tool-chip">list-library-folders</span><span class="tool-chip">read-local-manifest</span></div>
+        </article>
+        <article class="mcp-card">
+          <div class="mcp-top"><span class="mcp-id">steamplus-hosted-mcp</span><span class="prio-tag prio-p2">P2 Remote 托管</span></div>
+          <p class="mcp-desc">公网 Streamable HTTP + API Key 配额的远程只读 MCP，让网页 Agent、手机 Bot、QQ/Telegram 助手与不支持本地命令的客户端即插即用。</p>
+          <div class="tool-chips"><span class="tool-chip">Streamable HTTP</span><span class="tool-chip">API Key 配额</span></div>
+        </article>
+        <article class="mcp-card">
+          <div class="mcp-top"><span class="mcp-id"><a href="https://github.com/steamplus-kit/steamfolio" target="_blank" rel="noopener noreferrer">SteamFolio MCP ↗</a></span><span class="prio-tag prio-live">伙伴作品已有</span></div>
+          <p class="mcp-desc">外部作者「小猫偷菊」打造的 Rust 桌面应用内置 10 工具游戏库分类 MCP。规划收录进官方资源目录并保留署名，探索共享数据缓存层。</p>
+          <div class="tool-chips"><span class="tool-chip">游戏库多维分类</span><span class="tool-chip">本地优先</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. SKILLS -->
+    <section class="v-section" id="skills" aria-labelledby="skTitle">
+      <div class="v-head">
+        <div class="v-kicker">SKILLS &amp; SPECS · 0→1 最高杠杆投资</div>
+        <h2 id="skTitle">做一批好用的 Skills：2 周内让万千编码 AI 立刻变懂 Steam</h2>
+        <p>回答「要不要打造一批好用的 Skills」：<strong>非常要，而且优先级排在建重型平台之前。</strong>Skill 本质是「SKILL.md + 规约引用 + 辅助脚本」，开发成本低、见效快，直接装进开发者已经在用的 Claude Code / Cursor / WorkBuddy / CodeBuddy。</p>
+      </div>
+
+      <div class="tri-grid">
+        <div class="tri-card">
+          <h3>Specs 规约（教什么对）</h3>
+          <dl><dt>服务谁：</dt><dd>编码 AI 的规则约束</dd><dt>放哪里：</dt><dd>项目规则文件或 Skill references</dd><dt>现状：</dt><dd style="color:#f6c453">0 套（规划 6 套 P0）</dd></dl>
+        </div>
+        <div class="tri-card hl">
+          <h3>开发 Skills（教怎么做）★</h3>
+          <dl><dt>服务谁：</dt><dd>Claude / Cursor / CodeBuddy 等编码 AI</dd><dt>放哪里：</dt><dd>各 Agent 的 skills 目录（SKILL.md）</dd><dt>现状：</dt><dd style="color:#f6c453">0 个（规划三批共 20 个）</dd></dl>
+        </div>
+        <div class="tri-card">
+          <h3>SAA 运行时技能（帮玩家答）</h3>
+          <dl><dt>服务谁：</dt><dd>浏览器里 Steam AI Agent 玩家助手</dd><dt>放哪里：</dt><dd>saa-skills.json（CDN @resource 分发）</dd><dt>现状：</dt><dd style="color:#5eead4">已有内部雏形，未来开放投稿</dd></dl>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-btns" role="group" aria-label="按批次筛选 Skills">
+          <button type="button" data-skill-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-skill-filter="1" aria-pressed="false">第一批 · 0→1 核心</button>
+          <button type="button" data-skill-filter="2" aria-pressed="false">第二批 · 多端进阶</button>
+          <button type="button" data-skill-filter="3" aria-pressed="false">第三批 · 治理增长</button>
+        </div>
+        <span class="filter-count" id="skillCount">20 个规划 Skill · 全部处于规划阶段</span>
+      </div>
+
+      <div class="grid-4" id="skillGrid">
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steamplus-userscript-creator</span><span class="skill-batch">B1 · P0</span></div><p>一句话需求生成标准 .user.js 工程：元数据、@match/@connect 最小化、SPA 挂载骨架、共享库接入与限流封装。</p><div class="skill-out">产出：可直装测试的脚本项目</div></article>
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steamplus-webtool-builder</span><span class="skill-batch">B1 · P0</span></div><p>套用官方 UI 设计令牌与组件模板，纯前端本地解析，一键打包符合 steamkit.cn 安全规范的 zip 包。</p><div class="skill-out">产出：可投稿的静态 zip + 预览页</div></article>
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steamplus-mcp-builder</span><span class="skill-batch">B1 · P0</span></div><p>基于 steam-sdk + 官方 MCP SDK 生成新 MCP Server 工程，自带 stdio E2E 测试与四端客户端配置示例。</p><div class="skill-out">产出：带测试与文档的 MCP 仓库骨架</div></article>
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steamplus-sdk-data</span><span class="skill-batch">B1 · P0</span></div><p>教 AI 正确调用 TS / Go / Python 三语言 SDK：价格单位、数据源降级、空值语义与 429 重试避坑。</p><div class="skill-out">产出：类型安全的数据访问代码</div></article>
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steam-dom-mapper</span><span class="skill-batch">B1 · P0</span></div><p>配合 steam-dom-mcp 对真实 Steam URL 输出稳定选择器、稳定性评级与回退链路，少写易变哈希类名。</p><div class="skill-out">产出：实页验证过的 DOM 提取模块</div></article>
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steamplus-test-pilot</span><span class="skill-batch">B1 · P0</span></div><p>生成 Playwright 测试：Mock 登录态、SPA 路由切换、零 pageerror 断言、外发网络请求审计与实拍截图。</p><div class="skill-out">产出：测试报告与详情页素材</div></article>
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steamplus-publish-pilot</span><span class="skill-batch">B1 · P0</span></div><p>自动升版本、生成 Changelog、权限说明表与适配详情页的文案简介，引导完成 GitHub 与 steamkit.cn 发布。</p><div class="skill-out">产出：发布就绪 commit 与投稿草稿</div></article>
+        <article class="skill-card" data-batch="1"><div class="skill-top"><span class="skill-id">steam-i18n-l10n</span><span class="skill-batch">B1 · P0</span></div><p>避免硬编码中文按钮文案导致海外用户失效，处理 Steam 语言参数、多语言锚点与词条外置结构。</p><div class="skill-out">产出：多语言词条模块与接入代码</div></article>
+
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">steamplus-crx-module</span><span class="skill-batch">B2 · P1</span></div><p>按 SteamPlus-Crx 模块与开关规范开发新模块，让高口碑脚本平滑升级为官方扩展内置功能并保留作者署名。</p><div class="skill-out">产出：可提 PR 的官方扩展模块</div></article>
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">saa-runtime-skill-creator</span><span class="skill-batch">B2 · P1</span></div><p>开放社区为 Steam AI Agent 玩家助手写运行时技能（何时用/何时不用/步骤/禁忌），校验后入 CDN 技能库。</p><div class="skill-out">产出：可分发到 SAA 的技能包</div></article>
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">steam-script-security-audit</span><span class="skill-batch">B2 · P1</span></div><p>识别 Steam 脚本特有恶意模式：报价劫持、假 API 钓鱼域名、Cookie 外泄、伪 0 元购诱导，辅助自查与复核。</p><div class="skill-out">产出：安全审计报告与修复建议</div></article>
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">steam-market-math</span><span class="skill-batch">B2 · P1</span></div><p>封装市场手续费分段费率、货币最小单位取整空档与挂刀比值标准算法，杜绝一分钱级计算错误。</p><div class="skill-out">产出：经过测试的市场精算库代码</div></article>
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">steamplus-gamevault-plugin</span><span class="skill-batch">B2 · P1</span></div><p>GameVault（Millennium / Steam Deck Decky）插件脚手架与本地接口调用规范，把能力带进客户端与掌机模式。</p><div class="skill-out">产出：可安装的客户端插件骨架</div></article>
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">steam-replay-theme</span><span class="skill-batch">B2 · P1</span></div><p>为 steam-replay 贡献年度回顾主题皮肤与 Canvas 图表组件，遵循隐私脱敏与二维码分享标准。</p><div class="skill-out">产出：新主题皮肤与渲染组件</div></article>
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">steamplus-cli-extension</span><span class="skill-batch">B2 · P1</span></div><p>为 steamplus Go CLI 贡献子命令或新 GitHub Action，统一 --json 输出契约与网络降级策略。</p><div class="skill-out">产出：CLI 子命令或 CI Action</div></article>
+        <article class="skill-card" data-batch="2"><div class="skill-top"><span class="skill-id">cross-platform-catalog</span><span class="skill-batch">B2 · P1</span></div><p>复用现有 Epic / GOG / XGP / Switch / PS Plus 索引经验，教 AI 做跨平台游戏 ID 对齐与元数据聚合。</p><div class="skill-out">产出：跨平台检索/聚合工具</div></article>
+
+        <article class="skill-card" data-batch="3"><div class="skill-top"><span class="skill-id">steamplus-doc-writer</span><span class="skill-batch">B3 · P2</span></div><p>一键生成结构清晰的双语 README 与「最佳实践」文章草稿，自动插入关联资源卡片与安装指令。</p><div class="skill-out">产出：README 与社区经验文章</div></article>
+        <article class="skill-card" data-batch="3"><div class="skill-top"><span class="skill-id">steamplus-release-changelog</span><span class="skill-batch">B3 · P2</span></div><p>从 commit diff 生成 GitHub / steamkit.cn / 脚本猫三端兼容的更新日志（自动兼容脚本猫纯文本格式）。</p><div class="skill-out">产出：三端格式发布说明</div></article>
+        <article class="skill-card" data-batch="3"><div class="skill-top"><span class="skill-id">steamplus-workshop-tutor</span><span class="skill-batch">B3 · P2</span></div><p>AI 教练模式：不代写答案，按 Workshop 关卡分步提问、检查代码、给提示并运行验证脚本带新手过关。</p><div class="skill-out">产出：互动式闯关学习体验</div></article>
+        <article class="skill-card" data-batch="3"><div class="skill-top"><span class="skill-id">awesome-steam-curator</span><span class="skill-batch">B3 · P2</span></div><p>辅助维护 awesome-steam-tools 策展清单与社区生态图谱，去重、补全标签与失效巡检。</p><div class="skill-out">产出：高质量生态策展目录</div></article>
+      </div>
+
+      <div class="spec-strip">
+        <h3>底座：6 套共享 Specs 规约（P0，被所有 Skill 引用，也可单独注入项目规则文件）</h3>
+        <div class="tool-chips">
+          <span class="tool-chip">spec-steam-dom-spa（SPA 路由与选择器）</span>
+          <span class="tool-chip">spec-steam-api-rate-limit（接口/会话/退避）</span>
+          <span class="tool-chip">spec-userscript-security（权限最小化/交易安全）</span>
+          <span class="tool-chip">spec-webtool-localfirst（zip 规范/零上传）</span>
+          <span class="tool-chip">spec-mcp-conventions（stdio 纯净/Schema）</span>
+          <span class="tool-chip">spec-ui-theme-tokens（品牌 UI/对比度/响应式）</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="v-card">
+          <h3>工程标准：比 ASDM 多一道「Skill 评测」门槛</h3>
+          <p>规划新建 <code>steamplus-kit/steamplus-skills</code> 公开仓，对标 <code>asdm-core-assets</code> 的目录 + 注册表 + Actions 自动打包 zip 模式，并额外要求<strong>每个 Skill 附带 ≥3 条真实 Prompt 评测用例（evals/）</strong>，防止「写完 SKILL.md 却没人验证 AI 用了好不好使」。</p>
+          <pre class="tree-pre">skills/&lt;skill-id&gt;/
+├── SKILL.md      # 标准 frontmatter + 工作流
+├── INSTALL.md    # 给 AI 看的安装后初始化指引
+├── skill.json    # 版本、依赖 spec、适用 Agent
+├── references/   # 精简规约（按需读取）
+├── scripts/      # 脚手架与校验脚本
+└── evals/        # ≥3 条真实 Prompt 验收用例</pre>
+        </div>
+        <div class="v-card">
+          <h3>三条安装通道（装了 CLI 更快，不装 CLI 也能装）</h3>
+          <p style="margin-bottom:12px"><strong>1. CLI 一键多目标写入（规划）：</strong><br><code>spx skill install &lt;id&gt; --agent claude|cursor|workbuddy|codebuddy|lingma</code> 自动写入对应目录。</p>
+          <p style="margin-bottom:12px"><strong>2. 复制 AI 安装指令（重点推广）：</strong><br>详情页一键复制自然语言指令粘贴给 AI；有 CLI 走 CLI，没有 CLI 就引导 Agent 用 curl / Invoke-WebRequest 下载 zip 解压。</p>
+          <p><strong>3. 离线 ZIP / Release tgz：</strong><br>GitHub Release 提供打包制品与 sha256 校验，国内网络与离线环境也能装。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FORMS & DUAL SITE -->
+    <section class="v-section" id="forms" aria-labelledby="fTitle">
+      <div class="v-head">
+        <div class="v-kicker">APPLICATION FORMS &amp; PORTALS · 七种形态与双站协同</div>
+        <h2 id="fTitle">不止油猴脚本：七种创作形态，两个站点各归其位</h2>
+        <p>脚本做得好，可以被收编进扩展模块（保留署名）、转成免安装网页工具、封装成 MCP 或打包成桌面应用。不同能力的创作者都有适合自己的舞台。</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="form-card"><span class="form-num">FORM 01</span><h3>用户脚本</h3><span class="form-meta">门槛：最低 · ScriptCat / 油猴</span><p>第一引流品类，由 <code>userscript-creator</code> 重点服务。分发：steamkit.cn 脚本库 + 脚本猫。</p></div>
+        <div class="form-card"><span class="form-num">FORM 02</span><h3>在线网页小工具</h3><span class="form-meta">门槛：低 · 纯静态 HTML/JS</span><p>免安装、打开网页即用，传播最快、最适合社交分享与 SEO。分发：steamkit.cn 工具箱。</p></div>
+        <div class="form-card"><span class="form-num">FORM 03</span><h3>MV3 扩展模块</h3><span class="form-meta">门槛：中 · TypeScript 模块化</span><p>遵循 SteamPlus-Crx 开关与模块规范，高口碑社区脚本可升级为官方内置模块（给作者署名与子仓权限）。</p></div>
+        <div class="form-card"><span class="form-num">FORM 04</span><h3>SAA 运行时技能</h3><span class="form-meta">门槛：低 · Markdown/JSON 技能</span><p>懂游戏攻略和 Prompt 的玩家不写复杂代码也能贡献，进入 Steam AI Agent 技能库分发。</p></div>
+        <div class="form-card"><span class="form-num">FORM 05</span><h3>开发 Skills / Specs</h3><span class="form-meta">门槛：中 · AI 方法论沉淀</span><p>给编码 AI 用的能力包，装在开发者电脑里；AI 时代的新型基建与开源名片。</p></div>
+        <div class="form-card"><span class="form-num">FORM 06</span><h3>MCP Servers</h3><span class="form-meta">门槛：中高 · TS / Python / Go</span><p>接入 Claude / Cursor 等全球 AI 客户端的标准插座；通过 GitHub Release / npm / MCP Registry 分发。</p></div>
+        <div class="form-card"><span class="form-num">FORM 07</span><h3>桌面 / 客户端 / 掌机插件</h3><span class="form-meta">门槛：高 · Rust / Go / Tauri / Decky</span><p>面向专业独立开发者（SteamFolio、GameVault 已是样板）。双页曝光，提供 SDK 与推送底座支持。</p></div>
+        <div class="form-card" style="border-style:dashed;justify-content:center;background:rgba(102,192,244,.05)"><h3>一次创作，多端生长</h3><p>平台提供「形态跃迁」模板：同一个核心数据逻辑，可分别包装成脚本、网页工具或 MCP，让作者收益最大化。</p></div>
+      </div>
+
+      <div class="dual-site">
+        <div class="site-box">
+          <h3>steamplus.cn</h3>
+          <div class="role">开发者门户与开源品牌主阵地</div>
+          <ul>
+            <li><strong>已有</strong>：星核首页 <code>/</code>、开源仓库目录 <code>/products/</code>（每仓一锚点）、帮助中心、问题反馈。</li>
+            <li><strong>本次上线</strong>：生态愿景页 <code>/vision/</code>（本页）。</li>
+            <li><strong>规划</strong>：开发者门户 <code>/developers/</code>（spx 文档、Skills/MCP 目录与 AI 安装按钮、API 调试台、Workshop、<code>llms.txt</code>）。</li>
+            <li>GitHub <code>steamplus-kit</code> 组织承接全部源码、PR、Issue 与 Discussions。</li>
+          </ul>
+        </div>
+        <div class="site-bridge" aria-hidden="true">⇄<br><strong>统一 Registry</strong><br>+ 安全审核流水线<br>数据一次录入<br>两站各取所需</div>
+        <div class="site-box market">
+          <h3>steamkit.cn</h3>
+          <div class="role">玩家应用市场与创作者社区中心</div>
+          <ul>
+            <li><strong>已有</strong>：脚本（43）、在线工具（17）、应用（3）三频道；作者主页、创作脉冲、权限说明与投稿安全初筛。</li>
+            <li><strong>规划升级</strong>：GitHub OAuth + Steam OpenID 绑定认证、作品关联 GitHub 源码、CI 自动同步发版。</li>
+            <li><strong>规划新增</strong>：创作者数据看板、跨作者排行榜、最佳实践专栏与 Bounty 榜；远期增设「AI 与 MCP」专区。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PIPELINE & INCENTIVES -->
+    <section class="v-section" id="community" aria-labelledby="cTitle">
+      <div class="v-head">
+        <div class="v-kicker">TRUSTED PIPELINE &amp; COMMUNITY FLYWHEEL · 发布管道、安全与激励</div>
+        <h2 id="cTitle">作者为什么要来 SteamPlus，而不只是发在脚本猫？</h2>
+        <p>脚本猫给作者安装量；我们在其上额外给四样东西：<strong>开源履历与子仓库 Owner 归属感 + AI 时代的用户增量 + 官方双站流量曝光 + 同行认可的荣誉体系</strong>。前提是：安全红线一寸不让。</p>
+      </div>
+
+      <div class="pipe-row" aria-label="目标自动发布流水线">
+        <div class="pipe-step"><b>1 · 本地/AI 开发</b><span>Skill 生成 + 模板约束，规范内建</span></div>
+        <div class="pipe-step"><b>2 · CI 自动测试</b><span>spx test + Playwright 与截图</span></div>
+        <div class="pipe-step"><b>3 · 安全门禁</b><span>AST 扫描、@connect diff、License</span></div>
+        <div class="pipe-step"><b>4 · 不可变 Release</b><span>GitHub tag + sha256 溯源制品</span></div>
+        <div class="pipe-step"><b>5 · 自动同步市场</b><span>spx publish / Action 推 steamkit.cn</span></div>
+        <div class="pipe-step"><b>6 · 分级审核</b><span>只读权限不变自动审；敏感人工 &lt;48h</span></div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:28px">
+        <div class="redline-card">
+          <h3>红线 1 · Cookie / 令牌零外泄</h3>
+          <p>默认禁止把 sessionid、登录 Cookie 或 WebAPI Key 发往作者私有服务器。代码中实际外联域名集合必须 ⊆ 声明的 <code>@connect</code> 集合，超出直接拒审。「权限说明」未来升级为 Playwright 实测网络请求审计报告。</p>
+        </div>
+        <div class="redline-card">
+          <h3>红线 2 · 第三方网页工具源隔离</h3>
+          <p>社区上传的 HTML 含任意第三方 JS，绝不能与主站同源裸跑（防读取主站 Cookie/CSRF）。必须用 <code>sandbox="allow-scripts"</code>（<strong>坚决不加 allow-same-origin</strong>）的沙箱 iframe 或独立隔离子域承载。</p>
+        </div>
+        <div class="redline-card">
+          <h3>红线 3 · 交易护栏与 Valve 合规</h3>
+          <p>推广现有头部脚本「试卖 3 张 + 连续失败熔断 + 拒静默回退」最佳实践；严禁黄牛扫货扰乱市场与盗号钓鱼；遵守 Steam 服务协议（SSA）与 API 条款，显著标注社区作品非 Valve 官方出品。</p>
+        </div>
+      </div>
+
+      <div class="sub-title"><h3>激励与运营组合拳（轻承诺、可持续）</h3><span class="prio-tag prio-live">先流量与荣誉，后商业分成</span></div>
+      <div class="grid-3">
+        <div class="incentive-card star">
+          <h3>子仓库 Owner 激励（王牌机制）</h3>
+          <p>鼓励外部高口碑作品以独立子仓库进入 <code>steamplus-kit</code>，<strong>原作者担任 Owner / Maintainer</strong>，官方给 CI、目录收录与流量背书，而不是把代码吞进官方大仓让作者变成无名贡献者。</p>
+        </div>
+        <div class="incentive-card">
+          <h3>排行榜与成长徽章阶梯</h3>
+          <p>人气作品 / 口碑好评 / 活跃贡献三榜单，今日飙升、<strong>本周新秀</strong>、月度、年度四窗口（新秀窗口防老作者霸榜）。见习造物主 → 认证开发者 → 人气创作者 → 金牌工坊 → 生态共建伙伴。</p>
+        </div>
+        <div class="incentive-card">
+          <h3>Bounty 悬赏与 good first issue</h3>
+          <p>官方与社区发布明确验收标准的悬赏任务（DOM 适配、存档解析、SDK 补齐等），配赏金/礼品卡/流量包，规则先发、发奖记录公开；低门槛新手任务配 <code>good first issue</code> 标签。</p>
+        </div>
+        <div class="incentive-card">
+          <h3>赞赏直达 · 平台 0 抽成</h3>
+          <p>坚持基础工具免费开源、不收上架费；详情页开放作者自填爱发电 / GitHub Sponsors / Steam 愿望单等入口，平台对作者自发赞赏<strong>不抽成</strong>。官方流量位与每周精选持续曝光。</p>
+        </div>
+        <div class="incentive-card star">
+          <h3>「创作者年度回顾」海报（自传播杀器）</h3>
+          <p>复用已上线 <code>steam-replay</code> 的长图与分享技术，做「创作者的年度创作回顾」：今年发版几次、收获多少安装与好评，一键生成长图——每年 12 月与玩家年度回顾一起刷屏。</p>
+        </div>
+        <div class="incentive-card">
+          <h3>2h Workshop + 最佳实践 + Steam Jam</h3>
+          <p>2 小时实战营产出一个真实可上架作品；最佳实践专栏文章支持「一键装走文中工具」；季度 48h Steam Jam 创作赛与月度 Demo Day 持续制造话题。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ROADMAP -->
+    <section class="v-section" id="roadmap" aria-labelledby="rTitle">
+      <div class="v-head">
+        <div class="v-kicker">ROADMAP &amp; NORTH STAR · 三阶段落地与北极星指标</div>
+        <h2 id="rTitle">先 2 周见效的 Skills/Specs，再打通自动管道，最后做平台放大器</h2>
+        <p>与现有 <a href="https://github.com/steamplus-kit/.github/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md</a> 衔接建议：把社区健康文件（CONTRIBUTING / SECURITY / Discussions）与模板文档从 P2 提前到 Phase 1；尽快用 npm Automation Token 收尾 <code>steam-sdk</code> 与 <code>steamplus-mcp-server</code> 的 npm 正式包发布。</p>
+      </div>
+
+      <div class="phase-grid">
+        <div class="phase-card p1">
+          <div class="phase-time">PHASE 1 · 0–3 个月</div>
+          <h3>筑基期：把生产线跑通</h3>
+          <ul>
+            <li>组织社区健康文件补齐 + Discussions 开启</li>
+            <li>6 套 Specs + llms.txt + 带版本 tag 的共享库 CDN</li>
+            <li>第一批 8 个开发 Skills（每个含 ≥3 条 evals）+ CI 打包</li>
+            <li>3 个开发向 MCP（devkit / dom / api-probe）v0.1.0</li>
+            <li><code>spx</code> CLI MVP（init / dev / test / build / skill install）</li>
+            <li>开发者文档入口 + 第 1 个 2h Workshop 与首期种子实战（20–30 人）</li>
+            <li>10 个官方开源样板作品附「用 Skill 复刻指南」</li>
+          </ul>
+          <div class="phase-goal"><strong>验收核心</strong>：陌生新手仅靠官方 Skill + 模板就能独立做出作品并半自动提交。</div>
+        </div>
+        <div class="phase-card p2">
+          <div class="phase-time">PHASE 2 · 3–6 个月</div>
+          <h3>放量期：外部作者成主角</h3>
+          <ul>
+            <li>steamkit.cn 开放投稿 API + GitHub Action 自动同步上架</li>
+            <li>AST 安全门禁上线：低风险自动审、敏感权限 SLA &lt;48h</li>
+            <li>第三方网页工具沙箱隔离（无 allow-same-origin）</li>
+            <li>GitHub OAuth + Steam OpenID 认证、作者数据看板与排行榜</li>
+            <li>最佳实践专栏上线（文章关联资源一键安装）</li>
+            <li>Skills 16+，MCP 约 8 个（补 market、bridge 写护栏）</li>
+            <li>Bounty 首批悬赏 + 第 1–2 届 Steam Jam</li>
+          </ul>
+          <div class="phase-goal"><strong>目标里程碑</strong>：认证外部开发者 30+，外部作品占比 ≥50%，上架作品 120+。</div>
+        </div>
+        <div class="phase-card p3">
+          <div class="phase-time">PHASE 3 · 6–12 个月</div>
+          <h3>自运转期：飞轮自我驱动</h3>
+          <ul>
+            <li>steamplus-hosted-mcp 公网 Remote MCP 网关上线</li>
+            <li>MV3 扩展模块、GameVault 插件与 SAA 技能开放社区投稿</li>
+            <li>spx 支持全部七种形态脚手架；英文开发者文档与 Skills 出海</li>
+            <li>「创作者年度回顾」长图生成器与首届年度造物主大奖</li>
+            <li>稳定季度 Jam、月度 Demo Day 与 Mentor 导师制</li>
+            <li>探索赞助池/企业支持服务自我造血，反哺基础设施</li>
+          </ul>
+          <div class="phase-goal"><strong>目标里程碑</strong>：官方退后半步做底座，非核心团队作品占比 &gt;60%。</div>
+        </div>
+      </div>
+
+      <div class="north-star">
+        <div class="ns-k">NORTH STAR METRIC · 北极星指标</div>
+        <h3>非官方核心团队作者发布的作品，每月新增的有效安装 / 使用次数</h3>
+        <p>选它而不选「仓库数」的理由：只有「外部作者真的持续在产出」且「玩家真的在用」两件事同时发生，这个数字才会涨。刷仓库数、刷僵尸脚本对北极星毫无帮助。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="v-table">
+          <thead><tr><th>指标维度</th><th>当前基线（2027-01 实测/估算）</th><th>6 个月愿景目标</th><th>12 个月愿景目标</th></tr></thead>
+          <tbody>
+            <tr><td>认证外部开发者（非核心团队）</td><td>约 6–8 人（8 位入驻作者扣核心成员）</td><td>30+</td><td>100+</td></tr>
+            <tr><td>外部作者近 90 天留存率</td><td>缺少统计（预计偏低）</td><td>≥ 50%</td><td>≥ 60%</td></tr>
+            <tr><td>上架作品供给与外部占比</td><td>43 脚本 + 17 工具；外部脚本约 30%</td><td>120+ 件，外部 ≥50%</td><td>300+ 件，外部 &gt;60%</td></tr>
+            <tr><td>开发 Skills / Specs</td><td>0 / 0</td><td>16+ Skills / 6 Specs</td><td>40+ Skills</td></tr>
+            <tr><td>MCP Server 数量</td><td>1 通用 + 1 SteamFolio 伙伴作品</td><td>约 8 个</td><td>15+ 个</td></tr>
+            <tr><td>审核时长中位数（非自动审）</td><td>人工审无公开 SLA（数天级）</td><td>&lt; 24h（自动审 &lt;10 分钟）</td><td>&lt; 12h</td></tr>
+            <tr><td>上架作品 GitHub 源码关联率</td><td>低（主要跳脚本猫）</td><td>≥ 70%</td><td>≥ 85%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="guard-note">安全护栏永远优先于增长：上架作品重大盗号/资金恶意事件确认数 = 0（一经确认 2 小时内下架并全渠道告警）；外部 PR/Issue 首次有效响应中位数 &lt; 72h；严禁为冲数量放松审核。</div>
+    </section>
+
+    <section class="final-cta" aria-label="共建邀请">
+      <blockquote>「官方退后半步做底座，AI 向前一步做杠杆，把舞台交给千千万万个普通而热爱游戏的创造者。<br>下一个故事，轮到你来写。」</blockquote>
+      <div class="v-cta-row">
+        <a class="btn-primary" href="https://github.com/steamplus-kit/.github/blob/main/ECOSYSTEM-VISION.md" target="_blank" rel="noopener noreferrer">阅读完整 Markdown 蓝图 ↗</a>
+        <a class="btn-secondary" href="https://github.com/steamplus-kit" target="_blank" rel="noopener noreferrer">去 GitHub 提想法 / Issue ↗</a>
+        <a class="btn-secondary" href="https://steamkit.cn/submit" target="_blank" rel="noopener noreferrer">去 steamkit.cn 投稿作品 ↗</a>
+        <a class="btn-secondary" href="/feedback/">给生态愿景提反馈</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="footer-zone">
+  <div class="footbar">
+    <div>© <strong>SteamPlus</strong> 开源社区 · 开发者生态愿景（制定于 2027-01-02）</div>
+    <div><a href="/">返回首页</a> · <a href="/products/">开源生态</a> · <a href="/help/">帮助中心</a> · <a href="/feedback/">问题反馈</a> · <a href="https://github.com/steamplus-kit/.github/blob/main/ECOSYSTEM-VISION.md" target="_blank" rel="noopener noreferrer">GitHub 原文</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/site-config.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/vision.js?v=20270102"></script>
+</body>
+</html>
