@@ -165,6 +165,17 @@
     });
   });
 
+  // Sticky elevation feedback via IntersectionObserver (no scroll listener overhead)
+  const stickyShell = document.getElementById('catalogSticky');
+  const sentinel = document.getElementById('stickySentinel');
+  if (stickyShell && sentinel && typeof window.IntersectionObserver === 'function') {
+    const io = new IntersectionObserver(entries => {
+      const e = entries[0];
+      stickyShell.classList.toggle('is-stuck', !e.isIntersecting);
+    }, { threshold: [0] });
+    io.observe(sentinel);
+  }
+
   window.addEventListener('popstate', () => { readUrl(); applyView(); applyFilter(false); });
   readUrl();
   applyView();

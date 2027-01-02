@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/assets/site.css?v=20270102">
-<link rel="stylesheet" href="/assets/products.css?v=20270103">
+<link rel="stylesheet" href="/assets/products.css?v=20270104">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -164,6 +164,8 @@
         <p>以下收录 <code>steamplus-kit</code> 组织当前全部公开仓库（不含私有仓）。支持按方向筛选、关键词搜索与卡片 / 列表视图切换（<code>?view=list</code> 可分享列表视图），或直接通过 <code>?cat=ai&amp;q=mcp</code> 分享筛选结果。每张卡片拥有固定锚点（如 <code>/products/#steam-sdk</code>），可直接从 GitHub 仓库主页跳回。</p>
       </div>
 
+      <div class="sticky-sentinel" id="stickySentinel" aria-hidden="true"></div>
+      <div class="catalog-sticky" id="catalogSticky">
       <div class="catalog-toolbar" id="catalogToolbar">
         <div class="filter-row">
           <div class="cat-buttons" role="group" aria-label="按产品分类筛选">
@@ -193,6 +195,7 @@
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <noscript>
@@ -255,6 +258,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/site-config.js"></script>
 <script src="/assets/site.js"></script>
-<script src="/assets/products.js?v=20270102"></script>
+<script src="/assets/products.js?v=20270104"></script>
 </body>
 </html>

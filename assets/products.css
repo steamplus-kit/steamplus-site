@@ -109,27 +109,69 @@ a.arch-chip:hover { background: rgba(102,192,244,.18); border-color: rgba(102,19
 .arch-flow span:last-child { background: linear-gradient(90deg, rgba(102,192,244,.22), transparent); }
 .arch-flow em { font-style: normal; }
 
-/* Filter & search toolbar */
-.catalog-toolbar {
-  position: sticky; top: 10px; z-index: 20;
-  padding: 16px 18px; margin-bottom: 22px; border-radius: 18px;
-  border: 1px solid rgba(102,192,244,.28);
-  background: rgba(7, 17, 35, 0.92); backdrop-filter: blur(18px);
-  box-shadow: 0 18px 40px -22px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.07);
+/* Top frosted glass bar (subtle glass texture even at page top) */
+.topbar {
+  position: relative; z-index: 10; padding: 12px 16px; border-radius: 16px;
+  border: 1px solid rgba(102,192,244,.2);
+  background: linear-gradient(180deg, rgba(12, 28, 56, .74), rgba(8, 19, 40, .64));
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 16px 36px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
 }
-.filter-row { margin-bottom: 14px; }
-.cat-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Filter & search sticky frosted shell (GameVault reference: full-cover veil + opaque-enough glass fallback) */
+.sticky-sentinel { height: 1px; margin-bottom: -1px; pointer-events: none; }
+.catalog-sticky {
+  position: sticky; top: 0; z-index: 60;
+  margin: 0 -12px 18px; padding: 10px 12px 12px;
+  border-bottom: 1px solid rgba(102,192,244,.14);
+  background: linear-gradient(180deg, rgba(5, 13, 29, .96) 0%, rgba(5, 13, 29, .94) 100%);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow: 0 12px 28px -18px rgba(0,0,0,.7);
+  transition: box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+.catalog-sticky.is-stuck {
+  border-bottom-color: rgba(102,192,244,.28);
+  background: linear-gradient(180deg, rgba(5, 13, 29, .97) 0%, rgba(6, 15, 32, .95) 100%);
+  box-shadow: 0 18px 38px -18px rgba(0,0,0,.85);
+}
+.catalog-toolbar {
+  position: relative; z-index: 1;
+  padding: 14px 18px 14px; border-radius: 16px;
+  border: 1px solid rgba(102,192,244,.28);
+  background: linear-gradient(180deg, rgba(11, 26, 52, .88) 0%, rgba(8, 19, 40, .82) 100%);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  box-shadow: 0 16px 38px -20px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.08);
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+/* 棱镜底部发丝线（参考 GameVault 顶部高光语言，换为 SteamPlus 青→薄荷→紫品牌色） */
+.catalog-toolbar::after {
+  content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 2%, rgba(102,192,244,.75) 22%, rgba(94,234,212,.7) 50%, rgba(167,139,250,.65) 78%, transparent 98%);
+}
+.catalog-sticky.is-stuck .catalog-toolbar {
+  border-color: rgba(102,192,244,.42);
+  box-shadow: 0 24px 50px -20px rgba(0,0,0,.85), 0 8px 28px -16px rgba(102,192,244,.22), inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+/* 第一层：分类导航层（独立成层，与下方搜索工具层分隔） */
+.filter-row { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(102,192,244,.13); }
+.cat-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
 .cat-btn {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 9px 15px;
-  border-radius: 999px; border: 1px solid rgba(130, 190, 235, 0.28);
-  background: rgba(14, 30, 58, 0.85); color: #d4e8ff; font-size: 13px; font-weight: 600; cursor: pointer;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px;
+  border-radius: 10px; border: 1px solid rgba(130, 190, 235, 0.24);
+  background: rgba(11, 27, 54, 0.78); color: #c9def5; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
 }
 .cat-btn:hover { border-color: rgba(102,192,244,.7); color: #fff; background: rgba(102,192,244,.14); }
 .cat-btn[aria-pressed="true"] {
-  border-color: rgba(94,234,212,.68);
-  background: linear-gradient(120deg, rgba(94,234,212,.24), rgba(102,192,244,.2));
-  color: #ffffff; box-shadow: 0 0 18px -4px rgba(94,234,212,.28), inset 0 0 0 1px rgba(94,234,212,.2);
+  border-color: rgba(94,234,212,.85);
+  background: linear-gradient(120deg, rgba(94,234,212,.34), rgba(102,192,244,.30));
+  color: #ffffff; font-weight: 700;
+  box-shadow: 0 6px 20px -8px rgba(94,234,212,.45), inset 0 1px 0 rgba(255,255,255,.18);
+  transform: translateY(-1px);
 }
 .cat-count {
   font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 999px;
@@ -354,9 +396,21 @@ a.arch-chip:hover { background: rgba(102,192,244,.18); border-color: rgba(102,19
   .stat-item dd > span { font-size: 26px; }
   .arch-diagram { padding: 14px; }
   .arch-layer { padding: 14px; }
-  .catalog-toolbar { position: static; padding: 14px; }
-  .cat-buttons { gap: 6px; }
-  .cat-btn { padding: 8px 12px; font-size: 12.5px; }
+  .topbar { padding: 10px 12px; border-radius: 14px; }
+  .catalog-sticky { margin: 0 -10px 14px; padding: 8px 10px 10px; }
+  .catalog-toolbar { padding: 12px 12px 12px; border-radius: 14px; }
+  .filter-row { margin-bottom: 10px; padding-bottom: 10px; }
+  .cat-buttons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; gap: 6px; padding-bottom: 2px; }
+  .cat-buttons::-webkit-scrollbar { display: none; }
+  .cat-btn { flex: none; min-height: 38px; padding: 7px 12px; font-size: 12px; }
+  .search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .search-label, .result-status, .search-hint { display: none; }
+  .search-input-wrap { width: 100%; min-width: 0; max-width: none; }
+  #productSearch { width: 100%; min-width: 0; min-height: 40px; font-size: 13px; }
+  .search-end { margin-left: 0; width: auto; }
+  .search-end .view-switch { gap: 1px; padding: 2px; }
+  .search-end .view-btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+  .reset-btn { min-height: 40px; padding: 7px 10px; font-size: 12px; }
   .product-grid { grid-template-columns: minmax(0, 1fr); }
   .product-card { padding: 20px 18px; }
   .rm-actions .btn-primary, .rm-actions .btn-secondary { width: 100%; }
@@ -413,4 +467,10 @@ a.arch-chip:hover { background: rgba(102,192,244,.18); border-color: rgba(102,19
   .product-grid[data-view="list"] .pc-tagline { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .product-grid[data-view="list"] .pc-actions { justify-content: flex-start; flex-wrap: wrap; }
   .product-grid[data-view="list"] .pc-btn-main { flex: 1 1 auto; }
+}
+
+
+@media (max-width: 960px) and (min-width: 681px) {
+  .cat-buttons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  .cat-btn { flex: none; }
 }
