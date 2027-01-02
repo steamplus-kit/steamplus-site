@@ -847,8 +847,8 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   const rgbStr = (c, a = 1) => a >= 1 ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
 
   // 天光三段色板：破晓金青 → 黄昏紫琥珀 → 深空暗蓝（与 v1 --bg-0 一致）
-  const SKY_DAWN  = [[7,28,49],   [20,78,112],  [61,142,163],  [140,193,191], [232,201,147]];
-  const SKY_DUSK  = [[7,12,30],   [24,30,72],   [66,44,112],   [158,76,112],  [236,148,102]];
+  const SKY_DAWN  = [[6,22,46],   [22,70,104],  [72,142,158],  [214,174,134], [255,207,138]];
+  const SKY_DUSK  = [[7,12,30],   [26,30,74],   [78,46,116],   [186,92,112],  [248,156,100]];
   const SKY_NIGHT = [[5,12,30],   [11,26,60],   [14,30,66],    [10,21,50],    [6,13,32]];
   const SKY_CSS = [];
   const SEA_COLS = [];
@@ -860,14 +860,16 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       : SKY_DUSK.map((c, j) => mixRGB(c, SKY_NIGHT[j], (k - 0.5) * 2));
     SKY_CSS.push(`linear-gradient(180deg, ${stops.map((c, j) => rgbStr(c) + ' ' + (j * 25) + '%').join(', ')})`);
     SEA_COLS.push([
-      rgbStr(mixRGB([43,115,136], [58,34,82], k * 1.8)),
-      rgbStr(mixRGB([27,82,109], [24,22,54], k * 1.8)),
-      rgbStr(mixRGB([20,52,74], [10,16,34], k * 1.8))
+      rgbStr(mixRGB([188,160,134], [138,72,96], k * 1.6)),
+      rgbStr(mixRGB([52,122,138],  [54,34,80],  k * 1.8)),
+      rgbStr(mixRGB([18,68,94],    [20,20,50],  k * 1.8)),
+      rgbStr(mixRGB([6,24,44],     [7,10,24],   k * 1.8))
     ]);
     MOUNTAIN_COLS.push([
-      rgbStr(mixRGB([64,132,150], [22,26,58], smoothstep(0, 0.8, k)), 0.55),
-      rgbStr(mixRGB([36,96,120], [14,20,44], smoothstep(0, 0.8, k)), 0.72),
-      rgbStr(mixRGB([23,63,89],  [9,15,30],  smoothstep(0, 0.8, k)), 0.95)
+      { c: mixRGB([124,176,178], [56,42,90], smoothstep(0, 0.8, k)), a: 0.52 },
+      { c: mixRGB([72,142,154],  [32,30,70], smoothstep(0, 0.8, k)), a: 0.68 },
+      { c: mixRGB([36,96,120],   [18,22,50], smoothstep(0, 0.8, k)), a: 0.84 },
+      { c: mixRGB([16,46,72],    [7,13,30],  smoothstep(0, 0.8, k)), a: 0.97 }
     ]);
   }
 
@@ -1522,9 +1524,21 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     seedRect = seedWrap.getBoundingClientRect();
     buildStars();
     clouds = [];
-    for (let i = 0; i < 14; i++) clouds.push({ x: Math.random() * W * 1.4 - W * 0.2, y: H * (0.46 + Math.random() * 0.24), r: 110 + Math.random() * 200, sp: 4 + Math.random() * 9, al: 0.06 + Math.random() * 0.09 });
+    const cloudN = W <= 680 ? 9 : 14;
+    for (let i = 0; i < cloudN; i++) {
+      clouds.push({
+        x: Math.random() * W * 1.5 - W * 0.25,
+        y: H * (0.16 + Math.random() * 0.4),
+        w: (150 + Math.random() * 300) * (W <= 680 ? 0.62 : 1),
+        sp: 3 + Math.random() * 7, al: 0.30 + Math.random() * 0.36, spri: i % 3
+      });
+    }
     birds = [];
-    for (let i = 0; i < 7; i++) birds.push({ ox: Math.random() * W * 0.5, oy: H * (0.2 + Math.random() * 0.18), sp: 16 + Math.random() * 14, ph: i * 1.3, sc: 0.6 + Math.random() * 0.6 });
+    const birdN = W <= 680 ? 5 : 8;
+    for (let i = 0; i < birdN; i++) {
+      birds.push({ ox: Math.random() * W * 0.5, oy: H * (0.16 + Math.random() * 0.2), sp: 14 + Math.random() * 16, ph: i * 1.3, sc: (0.55 + Math.random() * 0.55) * (W <= 680 ? 0.9 : 1.15) });
+    }
+    buildDawnGeometry();
 
     const sw = coreStage.clientWidth || 560;
     const coreR = computeCoreR(sw);
@@ -1586,27 +1600,183 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   }
 
   // 预烘焙体积光束精灵（初始化只画一次，每帧 1 次 drawImage 替代 10 个渐变多边形光栅化）
+  // 柔焦体积光束（26 道粗细/长度不一的暖色光束 + 高斯模糊，替代硬边三角形光芒）
   const raySprite = (() => {
-    const S = 512, c = makeCanvas(S, S), g = c.getContext('2d');
-    const cx = S / 2, cy = S / 2, R = 248;
+    const S = 768, c = makeCanvas(S, S), g = c.getContext('2d');
+    const cx = S / 2, cy = S / 2, R = 366;
     g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 10; i++) {
+    g.filter = 'blur(5px)';
+    for (let i = 0; i < 26; i++) {
+      const a = i * (TAU / 26) + Math.sin(i * 7.1) * 0.1;
+      const len = R * (0.5 + 0.5 * Math.abs(Math.sin(i * 3.3 + 0.7)));
+      const w0 = 3.2 + 5.2 * Math.abs(Math.sin(i * 5.7));
       g.save();
       g.translate(cx, cy);
-      g.rotate(i * (TAU / 10));
-      const rg = g.createLinearGradient(0, 0, R, 0);
-      rg.addColorStop(0, 'rgba(255,232,175,0.32)');
-      rg.addColorStop(0.4, 'rgba(255,232,175,0.12)');
-      rg.addColorStop(1, 'rgba(255,232,175,0)');
+      g.rotate(a);
+      const rg = g.createLinearGradient(44, 0, len, 0);
+      rg.addColorStop(0, 'rgba(255,228,170,0)');
+      rg.addColorStop(0.16, 'rgba(255,230,176,0.28)');
+      rg.addColorStop(0.55, 'rgba(255,214,150,0.10)');
+      rg.addColorStop(1, 'rgba(255,200,130,0)');
       g.fillStyle = rg;
       g.beginPath();
-      g.moveTo(40, -3); g.lineTo(R, -34); g.lineTo(R, 34); g.lineTo(40, 3);
+      g.moveTo(44, -w0); g.lineTo(len, -w0 * 3.2); g.lineTo(len, w0 * 3.2); g.lineTo(44, w0);
       g.closePath();
       g.fill();
       g.restore();
     }
+    g.filter = 'none';
     return c;
   })();
+
+  // 星芒衍射光束（细锐长光芒 + 长短错落，模拟镜头星芒，叠在柔焦光束之上）
+  const starburstSprite = (() => {
+    const S = 1024, c = makeCanvas(S, S), g = c.getContext('2d');
+    const cx = S / 2, cy = S / 2, R = 494;
+    g.globalCompositeOperation = 'lighter';
+    g.filter = 'blur(1.3px)';
+    for (let i = 0; i < 10; i++) {
+      const a = i * (TAU / 10) + Math.sin(i * 3.1) * 0.1;
+      const len = R * (0.68 + 0.32 * Math.abs(Math.sin(i * 2.7 + 0.5)));
+      const w = 2.0 + 1.8 * Math.abs(Math.sin(i * 4.3));
+      g.save(); g.translate(cx, cy); g.rotate(a);
+      const gr = g.createLinearGradient(18, 0, len, 0);
+      gr.addColorStop(0, 'rgba(255,244,220,0)');
+      gr.addColorStop(0.1, 'rgba(255,240,206,0.58)');
+      gr.addColorStop(0.42, 'rgba(255,208,142,0.16)');
+      gr.addColorStop(1, 'rgba(255,190,120,0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.moveTo(18, -w); g.lineTo(len, -w * 0.22); g.lineTo(len, w * 0.22); g.lineTo(18, w);
+      g.closePath(); g.fill(); g.restore();
+    }
+    for (let i = 0; i < 30; i++) {
+      const a = i * (TAU / 30) + 0.08 * Math.sin(i * 5.1);
+      const len = R * (0.30 + 0.44 * Math.abs(Math.sin(i * 3.7 + 1.3)));
+      const w = 1.0 + 1.1 * Math.abs(Math.sin(i * 6.1));
+      g.save(); g.translate(cx, cy); g.rotate(a);
+      const gr = g.createLinearGradient(16, 0, len, 0);
+      gr.addColorStop(0, 'rgba(255,240,210,0)');
+      gr.addColorStop(0.14, 'rgba(255,236,198,0.34)');
+      gr.addColorStop(0.5, 'rgba(255,206,140,0.10)');
+      gr.addColorStop(1, 'rgba(255,190,120,0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.moveTo(16, -w); g.lineTo(len, -w * 0.15); g.lineTo(len, w * 0.15); g.lineTo(16, w);
+      g.closePath(); g.fill(); g.restore();
+    }
+    g.filter = 'none';
+    return c;
+  })();
+
+  // 镜头炫光鬼影（六边形/圆形散景 + 柔边，预烘焙，运行时沿日心-画面中心轴链式排布）
+  function makeGhostHex(rgb) {
+    const S = 128, c = makeCanvas(S, S), g = c.getContext('2d');
+    g.translate(S / 2, S / 2);
+    const R = S * 0.41;
+    g.filter = 'blur(1.6px)';
+    g.beginPath();
+    for (let k = 0; k < 6; k++) {
+      const a = k * TAU / 6 + Math.PI / 6;
+      const x = Math.cos(a) * R, y = Math.sin(a) * R;
+      if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.closePath();
+    const gr = g.createRadialGradient(0, 0, R * 0.08, 0, 0, R);
+    gr.addColorStop(0, rgbStr(rgb, 0.52));
+    gr.addColorStop(0.62, rgbStr(rgb, 0.36));
+    gr.addColorStop(1, rgbStr(rgb, 0.10));
+    g.fillStyle = gr; g.fill();
+    g.strokeStyle = rgbStr(mixRGB(rgb, [255, 255, 255], 0.55), 0.30);
+    g.lineWidth = 2.6; g.stroke();
+    g.filter = 'none';
+    return c;
+  }
+  function makeGhostBokeh(rgb) {
+    const S = 128, c = makeCanvas(S, S), g = c.getContext('2d');
+    const gr = g.createRadialGradient(64, 64, 4, 64, 64, 60);
+    gr.addColorStop(0, rgbStr(rgb, 0.44));
+    gr.addColorStop(0.7, rgbStr(rgb, 0.32));
+    gr.addColorStop(0.9, rgbStr(rgb, 0.18));
+    gr.addColorStop(1, rgbStr(rgb, 0));
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(64, 64, 60, 0, TAU); g.fill();
+    return c;
+  }
+  const flareGhosts = {
+    orangeHex: makeGhostHex([255, 172, 104]),
+    roseHex: makeGhostHex([255, 144, 140]),
+    amberBokeh: makeGhostBokeh([255, 206, 146]),
+    tealHex: makeGhostHex([96, 208, 198]),
+    orangeBokeh: makeGhostBokeh([255, 170, 110]),
+    greenHex: makeGhostHex([104, 214, 162]),
+    roseBokeh: makeGhostBokeh([255, 152, 162]),
+    paleHex: makeGhostHex([255, 238, 214])
+  };
+  const FLARE_GHOSTS = [
+    { k: 0.38, r: 0.34, a: 0.34, spr: 'orangeHex' },
+    { k: 0.47, r: 0.18, a: 0.42, spr: 'roseHex' },
+    { k: 0.57, r: 0.10, a: 0.40, spr: 'amberBokeh' },
+    { k: 0.68, r: 0.20, a: 0.30, spr: 'tealHex' },
+    { k: 0.82, r: 0.12, a: 0.34, spr: 'orangeBokeh' },
+    { k: 0.99, r: 0.86, a: 0.26, spr: 'greenHex' },
+    { k: 1.22, r: 0.15, a: 0.26, spr: 'roseBokeh' },
+    { k: 1.50, r: 0.28, a: 0.20, spr: 'paleHex' }
+  ];
+
+  // 云带精灵（3 种形态：暖金受光顶 + 冷灰蓝底，预柔化，绘制时仅缩放合成）
+  const cloudSprites = [0, 1, 2].map(vi => {
+    const CW = 512, CH = 240, c = makeCanvas(CW, CH), g = c.getContext('2d');
+    const sd = vi * 2.37 + 0.8;
+    for (let i = 0; i < 26; i++) {
+      const u = i / 25;
+      const env = Math.sin(u * Math.PI);
+      const cx = 46 + u * 420;
+      const rr = 26 + 66 * env * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7 + sd)));
+      const cy = CH * 0.62 - 28 * env * (0.4 + 0.6 * Math.abs(Math.sin(i * 2.3 + sd * 1.7))) + 8 * Math.sin(i * 1.1 + sd);
+      const gr = g.createRadialGradient(cx - rr * 0.12, cy - rr * 0.16, 1, cx, cy, rr);
+      gr.addColorStop(0, 'rgba(255,240,218,0.42)');
+      gr.addColorStop(0.5, 'rgba(236,232,236,0.22)');
+      gr.addColorStop(1, 'rgba(200,220,238,0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.ellipse(cx, cy, rr, rr * 0.58, 0, 0, TAU); g.fill();
+    }
+    // 云底柔和消隐，避免生硬边缘
+    g.globalCompositeOperation = 'destination-out';
+    const fade = g.createLinearGradient(0, CH * 0.56, 0, CH);
+    fade.addColorStop(0, 'rgba(0,0,0,0)');
+    fade.addColorStop(1, 'rgba(0,0,0,0.96)');
+    g.fillStyle = fade; g.fillRect(0, 0, CW, CH);
+    g.globalCompositeOperation = 'source-over';
+    return c;
+  });
+
+  // 远近四层山脉轮廓（resize 时一次性构建 Path2D，逐帧仅做渐变填充与山脊描边）
+  let mountainLayers = [];
+  function buildDawnGeometry() {
+    const defs = [
+      { amp: 78, base: -22, seed: 1.4, freq: 0.0032, sharp: 0.46, deep: 0.62 },
+      { amp: 62, base: -2,  seed: 3.1, freq: 0.0039, sharp: 0.34, deep: 0.55 },
+      { amp: 46, base: 18,  seed: 5.7, freq: 0.0047, sharp: 0.24, deep: 0.42 },
+      { amp: 26, base: 38,  seed: 7.9, freq: 0.0060, sharp: 0.16, deep: 0.24 }
+    ];
+    const step = Math.max(6, Math.round(W / 220));
+    mountainLayers = defs.map((L, li) => {
+      const fill = new Path2D(), ridge = new Path2D();
+      let first = true;
+      for (let x = -24; x <= W + 24; x += step) {
+        const u = x * L.freq + L.seed + li * 1.7;
+        let r = Math.sin(u) * 0.5 + Math.sin(u * 2.17 + 1.2) * 0.27 + Math.sin(u * 4.9 + 0.4) * 0.13 + Math.sin(u * 9.7 + 2.3) * 0.055;
+        const peaks = Math.pow(Math.abs(Math.sin(u * 1.37 + 0.6 + li)), 3) * L.sharp;
+        r = Math.max(0.04, r * 0.9 + 0.26 + peaks);
+        const env = 1 - L.deep * smoothstep(0.36, 0.86, x / W);
+        const h = r * L.amp * env + (li === 1 || li === 2 ? Math.abs(Math.sin(u * 0.55 + li)) * 16 * env : 0);
+        const y = L.base - h;
+        if (first) { fill.moveTo(x, 2400); ridge.moveTo(x, y); first = false; }
+        fill.lineTo(x, y); ridge.lineTo(x, y);
+      }
+      fill.lineTo(W + 24, 2400); fill.closePath();
+      return { ...L, fill, ridge };
+    });
+  }
 
   // 预烘焙暖色/冷色辉光精灵（替代逐帧大面积 createRadialGradient，光栅开销降低约 60%）
   function makeGlowSprite(inner, mid, outerStop) {
@@ -1621,112 +1791,211 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   const warmGlowSprite = makeGlowSprite('rgba(255,206,130,0.78)', 'rgba(255,178,100,0.28)', 'rgba(255,160,95,0)');
   const coolGlowSprite = makeGlowSprite('rgba(110,215,255,0.78)', 'rgba(139,92,246,0.30)', 'rgba(102,192,244,0)');
 
-  // 破晓 → 黄昏大气景物（画在透明 Canvas 上；天空底色由 #skyDiv CSS 渐变层承载并按 40 级缓存切换）
+  // 破晓 → 黄昏大气景物（v2：柔焦光束 + 分层山脉 + 鎏金海面 + 体积云带 + 剪影飞鸟）
   function drawDawnScenery(c, t, sun, nightK, stepIdx) {
     const seaA = 1 - smoothstep(0.12, 0.86, nightK); // 山海云海在入夜时消退
     const duskPeak = Math.sin(nightK * Math.PI);
     const coolMix = smoothstep(0.3, 0.96, nightK);    // 太阳色温冷却为恒星/行星蓝紫
-    const warmMix = (1 - coolMix) * (1 - (sun.blueMix || 0) * 0.8);
+    const blueMix = sun.blueMix || 0;
+    const warmMix = (1 - coolMix) * (1 - blueMix * 0.8);
     const breath = Math.sin(t * 0.9) * 0.5 + 0.5;
+    // 炫光仅在暖阳阶段出现，蓝青恒星过场阶段完全淡出，保留旧版图标 → 太阳的干净过渡
+    const warmReveal = smoothstep(0.72, 0.99, 1 - blueMix);
+    const flareK = warmReveal * (1 - smoothstep(0.35, 0.75, nightK)) * (1 - coolMix);
 
-    // 1. 太阳暖晕与体积光束
+    // 1. 太阳暖晕、柔焦体积光束与星芒衍射
     if (warmMix > 0.01) {
-      const warmR = sun.r * (3.9 + nightK * 1.2);
+      const warmR = sun.r * (4.4 + nightK * 1.2);
       c.save();
-      c.globalAlpha = clamp(warmMix * (0.72 + duskPeak * 0.18));
+      c.globalAlpha = clamp(warmMix * (0.70 + duskPeak * 0.2));
       c.drawImage(warmGlowSprite, sun.x - warmR, sun.y - warmR, warmR * 2, warmR * 2);
+      c.restore();
 
-      const span = sun.r * 7.2;
-      c.globalCompositeOperation = 'lighter';
-      c.globalAlpha = clamp(0.36 * warmMix * (0.85 + breath * 0.15) * (1 - nightK * 0.7));
-      c.translate(sun.x, sun.y);
-      c.rotate(t * 0.04);
-      c.drawImage(raySprite, -span / 2, -span / 2, span, span);
+      if (flareK > 0.01) {
+        const span = sun.r * 8.6;
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        c.globalAlpha = clamp(0.40 * warmMix * (0.82 + breath * 0.18) * (1 - nightK * 0.62));
+        c.translate(sun.x, sun.y);
+        c.rotate(t * 0.032);
+        c.drawImage(raySprite, -span / 2, -span / 2, span, span);
+        c.restore();
+
+        const burstSpan = sun.r * 11;
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        c.globalAlpha = clamp(0.72 * flareK * (0.86 + breath * 0.14));
+        c.translate(sun.x, sun.y);
+        c.rotate(-t * 0.014);
+        c.drawImage(starburstSprite, -burstSpan / 2, -burstSpan / 2, burstSpan, burstSpan);
+        c.restore();
+      }
+    }
+
+    // 2. 中高空云带（受光面暖金、底部冷灰蓝；靠近太阳的云更亮）
+    const cloudFade = 1 - smoothstep(0.04, 0.58, nightK);
+    if (cloudFade > 0.02) {
+      c.save();
+      for (let ci = 0; ci < clouds.length; ci++) {
+        const cl = clouds[ci];
+        const cx = ((cl.x + t * cl.sp) % (W + cl.w * 1.6)) - cl.w * 0.8;
+        const h = cl.w * 0.46;
+        const prox = 1 - clamp(Math.abs(cx - sun.x) / (W * 0.42), 0, 1);
+        c.globalAlpha = clamp(cl.al * cloudFade * (0.72 + 0.55 * prox * warmMix));
+        c.drawImage(cloudSprites[cl.spri], cx - cl.w / 2, cl.y - h / 2, cl.w, h);
+      }
       c.restore();
     }
 
-    // 2. 远景山脉、蒸汽云团、云海与波光
+    // 3. 四层山脉（大气渐变 + 向阳暖光 + 山脊逆光）、薄雾、海面鎏金与飞鸟
     if (seaA > 0.005) {
       c.save();
       c.globalAlpha = seaA;
       const mCols = MOUNTAIN_COLS[stepIdx];
-      const layers = [
-        { amp: 34, base: sun.horizon - 14, seed: 1.4, col: mCols[0] },
-        { amp: 52, base: sun.horizon + 4,  seed: 3.1, col: mCols[1] },
-        { amp: 44, base: sun.horizon + 18, seed: 5.7, col: mCols[2] }
-      ];
-      layers.forEach((L, li) => {
-        c.fillStyle = L.col;
-        c.beginPath();
-        c.moveTo(0, H);
-        for (let x = 0; x <= W + 22; x += 22) {
-          const u = x * 0.0042 + L.seed + li * 2.7;
-          const ridge = Math.sin(u) * 0.55 + Math.sin(u * 2.3 + 1.2) * 0.28 + Math.sin(u * 5.1) * 0.12;
-          const sideBoost = (1 - clamp(x / (W * 0.62))) * (li === 0 ? 78 : 44);
-          c.lineTo(x, L.base - sideBoost - Math.abs(ridge) * L.amp * 1.6);
-        }
-        c.lineTo(W, H);
-        c.closePath();
-        c.fill();
-      });
 
-      const cloudFade = 1 - smoothstep(0.04, 0.58, nightK);
-      if (cloudFade > 0.02) {
-        for (let ci = 0; ci < clouds.length; ci += 2) {
-          const cl = clouds[ci];
-          const cx = ((cl.x + t * cl.sp) % (W * 1.4)) - W * 0.2;
-          const rr = cl.r * 0.78;
-          c.globalAlpha = cl.al * cloudFade * 1.4;
-          c.drawImage(puffSprite, cx - rr, cl.y - rr * 0.62, rr * 2, rr * 1.24);
-        }
+      // 3.1 山脉：Path2D + 垂直大气渐变 + 向阳侧暖光叠加 + 山脊描边
+      c.save();
+      c.translate(0, sun.horizon);
+      for (let li = 0; li < mountainLayers.length; li++) {
+        const L = mountainLayers[li];
+        const col = mCols[li];
+        const topC = mixRGB(col.c, [255, 214, 168], 0.16 * warmMix);
+        const botC = mixRGB(col.c, [198, 214, 210], 0.05 + 0.14 * warmMix);
+        const vg = c.createLinearGradient(0, L.base - L.amp - 34, 0, 110);
+        vg.addColorStop(0, rgbStr(topC, col.a));
+        vg.addColorStop(0.55, rgbStr(col.c, col.a));
+        vg.addColorStop(1, rgbStr(botC, col.a));
+        c.fillStyle = vg;
+        c.fill(L.fill);
+
+        // 朝向太阳一侧的暖色空气透视
+        const sunF = sun.x / W;
+        const hg = c.createLinearGradient(Math.max(0, sun.x - W * 0.44), 0, Math.min(W, sun.x + W * 0.34), 0);
+        hg.addColorStop(0, 'rgba(255,206,150,0)');
+        hg.addColorStop(0.62, `rgba(255,206,150,${(0.26 * warmMix * (1 - li * 0.1)).toFixed(3)})`);
+        hg.addColorStop(1, 'rgba(255,206,150,0)');
+        c.fillStyle = hg;
+        c.fill(L.fill);
+
+        const rg = c.createLinearGradient(0, 0, W, 0);
+        rg.addColorStop(0, 'rgba(255,214,160,0)');
+        rg.addColorStop(clamp(sunF - 0.09, 0.01, 0.86), 'rgba(255,214,160,0)');
+        rg.addColorStop(clamp(sunF, 0.02, 0.94), `rgba(255,228,184,${(0.44 * warmMix * (1 - li * 0.08)).toFixed(3)})`);
+        rg.addColorStop(clamp(sunF + 0.11, 0.05, 0.99), 'rgba(255,214,160,0)');
+        rg.addColorStop(1, 'rgba(255,214,160,0)');
+        c.strokeStyle = rg;
+        c.lineWidth = 1.1;
+        c.stroke(L.ridge);
       }
+      c.restore();
 
-      // 海面（色板查表渐变）
-      c.globalAlpha = seaA;
+      // 3.2 山脚薄雾与地平线暖光
+      const mist = c.createLinearGradient(0, sun.horizon - 18, 0, sun.horizon + 18);
+      mist.addColorStop(0, 'rgba(232,236,224,0)');
+      mist.addColorStop(0.52, `rgba(234,228,210,${(0.18 * (0.5 + warmMix * 0.5)).toFixed(3)})`);
+      mist.addColorStop(1, 'rgba(232,236,224,0)');
+      c.fillStyle = mist;
+      c.fillRect(0, sun.horizon - 18, W, 36);
+
+      // 3.3 海面基础渐变（天际暖带 → 中景青蓝 → 深海墨蓝）
       const sc = SEA_COLS[stepIdx];
       const sea = c.createLinearGradient(0, sun.horizon, 0, H);
       sea.addColorStop(0, sc[0]);
-      sea.addColorStop(0.35, sc[1]);
-      sea.addColorStop(1, sc[2]);
+      sea.addColorStop(0.04, sc[1]);
+      sea.addColorStop(0.38, sc[2]);
+      sea.addColorStop(1, sc[3]);
       c.fillStyle = sea;
       c.fillRect(0, sun.horizon, W, H - sun.horizon);
 
-      // 倒影光柱（复用暖光贴图压扁绘制，裁剪在海面内）
-      const reflR = sun.r * 4.2;
+      // 3.4 海面太阳方向暖光池（椭圆径向渐变）
       c.save();
       c.beginPath(); c.rect(0, sun.horizon, W, H - sun.horizon); c.clip();
-      c.translate(sun.x, sun.horizon + 28);
-      c.scale(1, 0.55);
-      c.globalAlpha = seaA * 0.36 * (1 - coolMix);
+      const seaGlowR = Math.max(W * 0.36, sun.r * 8);
+      c.translate(sun.x, sun.horizon);
+      c.scale(1, 0.30);
+      const sg = c.createRadialGradient(0, 0, 0, 0, 0, seaGlowR);
+      sg.addColorStop(0, `rgba(255,224,168,${(0.46 * (1 - coolMix)).toFixed(3)})`);
+      sg.addColorStop(0.35, `rgba(255,196,132,${(0.18 * (1 - coolMix)).toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(255,180,120,0)');
+      c.fillStyle = sg;
+      c.beginPath(); c.arc(0, 0, seaGlowR, 0, TAU); c.fill();
+      c.restore();
+
+      // 3.5 倒影光柱（复用暖光贴图压扁绘制，裁剪在海面内）
+      const reflR = sun.r * 4.6;
+      c.save();
+      c.beginPath(); c.rect(0, sun.horizon, W, H - sun.horizon); c.clip();
+      c.translate(sun.x, sun.horizon + 20);
+      c.scale(1, 0.58);
+      c.globalAlpha = seaA * 0.44 * (1 - coolMix);
       c.drawImage(warmGlowSprite, -reflR, -reflR, reflR * 2, reflR * 2);
       c.restore();
 
-      // 波光碎金（合并单次路径绘制）
-      c.fillStyle = `rgba(255,222,155,${(0.32 * seaA * (1 - coolMix * 0.8)).toFixed(3)})`;
-      c.beginPath();
-      for (let i = 0; i < 64; i++) {
-        const frac = i / 64;
-        const y = sun.horizon + 3 + Math.pow(frac, 1.35) * (H - sun.horizon - 20);
-        const spread = sun.r * (0.5 + frac * 4.5);
-        const wave = Math.sin(i * 12.7 + t * 2.1) * spread * 0.55 + Math.sin(i * 4.3 - t * 1.4) * spread * 0.3;
-        const w = (8 + 24 * Math.abs(Math.sin(i * 3.7 + t * 3.1))) * (0.5 + frac * 1.2);
-        c.rect(sun.x + wave - w / 2, y, w, 1.5 + frac * 2.2);
+      // 3.6 波光粼粼：三层错落椭圆光斑构成鎏金反光带
+      const goldMix = seaA * (1 - coolMix * 0.85);
+      if (goldMix > 0.01) {
+        const seaH = H - sun.horizon;
+        for (let pass = 0; pass < 3; pass++) {
+          const count = pass === 0 ? 40 : pass === 1 ? 30 : 18;
+          c.beginPath();
+          for (let i = 0; i < count; i++) {
+            const frac = Math.pow((i + 0.5) / count, 1.24);
+            const yy = sun.horizon + 2 + frac * (seaH - 12);
+            const spread = sun.r * (0.35 + frac * 3.9);
+            const tt = t * (1.3 + pass * 0.35);
+            const sway = Math.sin(i * 9.1 + tt * 1.7) * spread * 0.5 + Math.sin(i * 3.7 - tt) * spread * 0.28;
+            const x = sun.x + sway + Math.sin(i * 5.3 + tt * 0.8) * spread * 0.18;
+            const w = (12 + 46 * Math.abs(Math.sin(i * 2.3 + tt * 1.3))) * (0.28 + frac * 1.35);
+            const h = (0.9 + frac * 2.4) * (pass === 0 ? 1.35 : pass === 1 ? 1 : 0.72);
+            c.moveTo(x + w / 2, yy);
+            c.ellipse(x, yy, w / 2, h / 2, 0, 0, TAU);
+          }
+          c.fillStyle = pass === 0
+            ? `rgba(255,224,158,${(0.20 * goldMix).toFixed(3)})`
+            : pass === 1 ? `rgba(255,236,190,${(0.26 * goldMix).toFixed(3)})`
+            : `rgba(255,248,224,${(0.34 * goldMix).toFixed(3)})`;
+          c.fill();
+        }
       }
-      c.fill();
 
+      // 3.7 海面横向波纹明暗（微风质感）
+      c.strokeStyle = `rgba(196,232,236,${(0.05 * seaA).toFixed(3)})`;
+      c.lineWidth = 1;
+      c.beginPath();
+      for (let i = 1; i <= 12; i++) {
+        const f = i / 12;
+        const y = sun.horizon + Math.pow(f, 1.5) * (H - sun.horizon);
+        const swell = Math.sin(i * 1.9 + t * 0.5) * (1.5 + f * 4);
+        c.moveTo(0, y + swell);
+        c.bezierCurveTo(W * 0.3, y + swell + 2, W * 0.65, y + swell - 2, W, y + swell);
+      }
+      c.stroke();
+
+      // 3.8 地平线受光高光
+      const hl = c.createLinearGradient(sun.x - W * 0.3, 0, sun.x + W * 0.3, 0);
+      hl.addColorStop(0, 'rgba(255,228,180,0)');
+      hl.addColorStop(0.5, `rgba(255,236,196,${(0.5 * (1 - coolMix)).toFixed(3)})`);
+      hl.addColorStop(1, 'rgba(255,228,180,0)');
+      c.fillStyle = hl;
+      c.fillRect(sun.x - W * 0.3, sun.horizon - 1, W * 0.6, 2.2);
+
+      // 3.9 剪影飞鸟（双翼贝塞尔填充 + 扑翼）
       const birdA = seaA * (1 - smoothstep(0.0, 0.35, nightK));
       if (birdA > 0.01) {
-        c.strokeStyle = `rgba(14,32,54,${(0.65 * birdA).toFixed(3)})`;
-        c.lineWidth = 1.5; c.lineCap = 'round';
+        c.fillStyle = `rgba(12,28,50,${(0.72 * birdA).toFixed(3)})`;
         for (const b of birds) {
           const bx = ((b.ox + t * b.sp) % (W * 0.85)) + W * 0.16;
           const by = b.oy + Math.sin(t * 0.8 + b.ph) * 7 - nightK * 40;
-          const flap = Math.sin(t * 4.2 + b.ph) * 5 * b.sc;
+          const flap = Math.sin(t * 4.2 + b.ph);
+          const s = b.sc * 1.15;
+          const wing = 10 * s, lift = (2.2 + flap * 4.6) * s;
           c.beginPath();
-          c.moveTo(bx - 9 * b.sc, by - flap);
-          c.quadraticCurveTo(bx - 3 * b.sc, by - 3 * b.sc, bx, by);
-          c.quadraticCurveTo(bx + 3 * b.sc, by - 3 * b.sc, bx + 9 * b.sc, by - flap);
-          c.stroke();
+          c.moveTo(bx, by);
+          c.bezierCurveTo(bx - wing * 0.4, by - lift * 0.95, bx - wing * 0.82, by - lift * 0.62, bx - wing, by - lift * 0.24);
+          c.bezierCurveTo(bx - wing * 0.7, by - lift * 0.02, bx - wing * 0.34, by + 1.5 * s, bx, by + 1.7 * s);
+          c.bezierCurveTo(bx + wing * 0.34, by + 1.5 * s, bx + wing * 0.7, by - lift * 0.02, bx + wing, by - lift * 0.24);
+          c.bezierCurveTo(bx + wing * 0.82, by - lift * 0.62, bx + wing * 0.4, by - lift * 0.95, bx, by);
+          c.fill();
         }
       }
       c.restore();
@@ -1751,12 +2020,11 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       c.restore();
     }
 
-    // 4. 太阳本体（青蓝 → 暖金 → 青白恒星三段色温演化；与行星本体交叉淡化无边缘残影）
+    // 4. 太阳本体（恢复旧版干净线性色温渐变，保证图标 → 太阳 → 主星的平滑过场）
     const discA = 1 - smoothstep(0.56, 0.99, nightK);
     if (discA <= 0.005) return;
     c.save();
     c.globalAlpha = discA;
-    const blueMix = sun.blueMix || 0;
     const topCol = mixRGB(mixRGB([255, 249, 230], [46, 158, 235], blueMix), [176, 244, 255], coolMix);
     const botCol = mixRGB(mixRGB([255, 210, 122], [14, 95, 182], blueMix), [56, 132, 246], coolMix);
     const disc = c.createLinearGradient(0, sun.y - sun.r, 0, sun.y + sun.r);
@@ -1769,6 +2037,22 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     c.lineWidth = 1.4;
     c.beginPath(); c.arc(sun.x, sun.y, sun.r + 0.8, 0, TAU); c.stroke();
     c.restore();
+
+    // 5. 镜头炫光：六边形/圆形鬼影链沿「日心 → 画面中心」光轴排布（暖阳阶段显现，冷星阶段淡出）
+    if (flareK > 0.01) {
+      const cx = W * 0.5, cy = H * 0.5;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < FLARE_GHOSTS.length; i++) {
+        const it = FLARE_GHOSTS[i];
+        const px = sun.x + (cx - sun.x) * it.k + Math.sin(t * 0.45 + i * 1.7) * 3.5;
+        const py = sun.y + (cy - sun.y) * it.k + Math.cos(t * 0.38 + i * 2.1) * 2.5;
+        const sz = sun.r * it.r * 2 * (1 + Math.sin(t * 0.6 + i * 2.3) * 0.035);
+        c.globalAlpha = clamp(it.a * flareK * discA * (0.9 + 0.1 * Math.sin(t * 0.8 + i)));
+        c.drawImage(flareGhosts[it.spr], px - sz / 2, py - sz / 2, sz, sz);
+      }
+      c.restore();
+    }
   }
 
   // 行星绘制辅助
