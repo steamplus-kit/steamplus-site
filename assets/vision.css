@@ -192,10 +192,10 @@
 }
 
 /* Section headers */
-.v-head { max-width: 920px; margin-bottom: 24px; }
+.v-head { max-width: 1240px; margin-bottom: 24px; }
 .v-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; color: var(--mint); margin-bottom: 8px; text-transform: uppercase; }
-.v-head h2 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 36px); font-weight: 900; line-height: 1.25; letter-spacing: -.01em; }
-.v-head p { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.85; }
+.v-head h2 { margin: 0 0 12px; font-size: clamp(24px, 2.8vw, 34px); font-weight: 900; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.v-head p { margin: 0; max-width: 1280px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.85; text-wrap: balance; }
 
 /* Generic glass cards & grids */
 .v-card {
