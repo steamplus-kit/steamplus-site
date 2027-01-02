@@ -344,7 +344,7 @@
       "order": 102,
       "isNew": true,
       "tagline": "SteamLive 开放开发者 API 网关源码：Key 鉴权、配额限流、CORS 与快照缓存",
-      "desc": "零第三方运行时依赖的 Node.js 网关服务（MIT）：API Key 仅存哈希摘要、分钟/日/并发三层配额、精确 CORS Origin 白名单（绝不开 credentials）、ETag 与快照缓存/陈旧降级，支持可选边缘中转 X-Relay-Token 隔离上游。公网域名 api.steamvault.cn 已在部署联调（HTTPS 子域证书收尾中），当前可自托管运行。",
+      "desc": "零第三方运行时依赖的 Node.js 网关服务（MIT）：API Key 仅存哈希摘要、分钟/日/并发三层配额、精确 CORS Origin 白名单（绝不开 credentials）、ETag 与快照缓存/陈旧降级，支持可选边缘中转隔离上游。公网入口 https://api.steamvault.cn 已正式上线 HTTPS（接口契约见 /docs），亦可本地或自托管运行。",
       "tags": [
         "API 网关",
         "API Key",
@@ -353,7 +353,9 @@
       ],
       "command": "npm install -g https://github.com/steamplus-kit/steamlive-api/releases/download/v0.1.0/steamplus-steamlive-api-0.1.0.tgz",
       "commandNote": "安装后运行 steamlive-api（默认 127.0.0.1:19010）；离线体验可设 FIXTURE_MODE=1 与本地 ADMIN_TOKEN / KEY_HASH_PEPPER",
-      "keywords": "api 网关 steamlive open api key 配额 cors etag 缓存"
+      "keywords": "api 网关 steamlive open api key 配额 cors etag 缓存",
+      "demoUrl": "https://api.steamvault.cn/docs",
+      "demoLabel": "API 文档"
     },
     "steam-ai-agent": {
       "category": "ai",
