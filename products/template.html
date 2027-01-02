@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050e22">
 <title>开源产品生态 — SteamPlus GitHub 全家桶索引</title>
-<meta name="description" content="SteamPlus GitHub 自有开源产品生态全景索引：浏览器扩展、Steam 用户脚本、SteamLive 促销与推送 Bot、AI MCP Server、三语言 steam-sdk、Go 终端 CLI、GitHub Action 与年度回顾生成器，一站直达源码仓库。">
+<meta name="description" content="SteamPlus GitHub 自有开源产品生态全景索引：浏览器扩展、用户脚本、SteamLive 促销与 API 网关、MCP 矩阵、三语言 steam-sdk、spx 开发者 CLI、Agent Skills、官方模板与 GitHub Action，一站直达源码仓库。">
 <link rel="canonical" href="https://steamplus.cn/products/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SteamPlus">
@@ -71,7 +71,7 @@
       <div class="hero-copy-block">
         <div class="eyebrow">STEAMPLUS · OPEN SOURCE ECOSYSTEM</div>
         <h1 id="ecoTitle">SteamPlus <span class="grad" style="white-space:nowrap">开源产品生态</span></h1>
-        <p class="hero-lead">从一款浏览器增强扩展出发，SteamPlus 正在构建覆盖 <strong>Steam 玩家触达、实时促销推送、AI Agent 工具桥、三语言数据 SDK、终端 CLI 与年度回顾</strong> 的全链路开源矩阵。所有核心代码公开透明、本地优先、欢迎共建。</p>
+        <p class="hero-lead">从一款浏览器增强扩展出发，SteamPlus 正在构建覆盖 <strong>Steam 玩家触达、实时促销推送、AI Agent 工具桥、三语言数据 SDK、spx 开发者工具链、Skills / MCP 矩阵与官方模板</strong> 的全链路开源矩阵。所有核心代码公开透明、本地优先、欢迎共建。</p>
         <div class="btn-row hero-cta-row">
           <a class="btn-primary" href="#catalog">
             浏览全部仓库
@@ -117,6 +117,7 @@
           <div class="arch-chips">
             <a class="arch-chip chip-mint" href="#steam-price-alert">steam-price-alert <small>Telegram / Discord / RSS</small></a>
             <a class="arch-chip chip-mint" href="#steamplus-price-action">steamplus-price-action <small>GitHub Action 降价监控</small></a>
+            <a class="arch-chip chip-mint" href="#spx-publish-action">spx-publish-action <small>质量门禁与 Release 发布</small></a>
           </div>
         </div>
         <div class="arch-flow" aria-hidden="true"><span></span><em>订阅消费 · 命令与工具调用</em><span></span></div>
@@ -124,31 +125,38 @@
         <div class="arch-layer">
           <div class="arch-layer-meta"><span class="arch-lv lv-violet">L3 · 终端与智能体层</span><p>开发者终端与 AI Agent 入口</p></div>
           <div class="arch-chips">
-            <a class="arch-chip chip-violet" href="#steamplus">steamplus CLI <small>Go 终端工具</small></a>
+            <a class="arch-chip chip-violet" href="#steamplus">steamplus CLI <small>Go 玩家终端工具</small></a>
+            <a class="arch-chip chip-violet" href="#spx">spx <small>开发者工具链 CLI</small></a>
             <a class="arch-chip chip-violet" href="#steam-mcp-server">steam-mcp-server <small>Claude / Cursor MCP</small></a>
+            <a class="arch-chip chip-violet" href="#steam-mcp-suite">steam-mcp-suite <small>5 包 MCP 服务矩阵</small></a>
+            <a class="arch-chip chip-violet" href="#steamplus-skills">steamplus-skills <small>Skills 与 Specs 矩阵</small></a>
           </div>
         </div>
         <div class="arch-flow" aria-hidden="true"><span></span><em>统一类型与接口契约 ↓</em><span></span></div>
 
         <div class="arch-layer is-core">
           <div class="arch-layer-meta">
-            <span class="arch-lv lv-core">L2 · 统一数据层（核心底座）</span>
-            <p>统一单位、重试、降级与错误码</p>
+            <span class="arch-lv lv-core">L2 · 数据与上下文底座（核心）</span>
+            <p>统一单位与数据访问 · API/DOM 规约与 AI 上下文</p>
           </div>
           <div class="arch-core-body">
             <div class="arch-chips">
               <a class="arch-chip chip-core" href="#steam-sdk">steam-sdk <small>TypeScript / Go / Python</small></a>
+              <a class="arch-chip chip-core" href="#steamplus-npm">steamplus-npm <small>@steamplus-kit/sdk &amp; mcp-kit</small></a>
+              <a class="arch-chip chip-core" href="#steam-context">steam-context <small>API/DOM 规约与 llms.txt</small></a>
             </div>
-            <p class="core-dependency-note">✓ 被 <a href="#steam-price-alert"><code>steam-price-alert</code></a> 与 <a href="#steam-mcp-server"><code>steam-mcp-server</code></a> 实际依赖，同时服务于 CLI 与 Python 工具链迁移</p>
+            <p class="core-dependency-note">✓ <code>steam-sdk</code> 被 <a href="#steam-price-alert"><code>steam-price-alert</code></a> 与 <a href="#steam-mcp-server"><code>steam-mcp-server</code></a> 实际依赖；<a href="#steam-context"><code>steam-context</code></a> 规约与字典快照内置进 <code>mcp-dev</code> 离线包</p>
           </div>
         </div>
         <div class="arch-flow" aria-hidden="true"><span></span><em>数据源聚合 · 本机优先存储</em><span></span></div>
 
         <div class="arch-layer">
-          <div class="arch-layer-meta"><span class="arch-lv lv-amber">L1 · 数据源与桌面生态</span><p>上游接口与本机桌面/掌机矩阵</p></div>
+          <div class="arch-layer-meta"><span class="arch-lv lv-amber">L1 · 数据源与桌面生态</span><p>上游接口、开放 API 与本机桌面/掌机矩阵</p></div>
           <div class="arch-chips">
             <span class="arch-chip chip-static">Steam 官方接口 <small>Store / Web API</small></span>
-            <a class="arch-chip chip-amber" href="#steamlive-site">steamlive-site <small>SteamLive 价格库与 API</small></a>
+            <a class="arch-chip chip-amber" href="#steamlive-site">steamlive-site <small>SteamLive 价格库</small></a>
+            <a class="arch-chip chip-amber" href="#steamlive-api">steamlive-api <small>开放 API 网关源码</small></a>
+            <a class="arch-chip chip-amber" href="#steam-namespace-dist">steam-namespace-dist <small>版本化共享库与 .d.ts</small></a>
             <a class="arch-chip chip-amber" href="#steam-game-hub">steam-game-hub <small>Tauri 桌面</small></a>
             <a class="arch-chip chip-amber" href="#steam-insight">steam-insight <small>时长跟踪</small></a>
             <a class="arch-chip chip-amber" href="#steamfolio">steamfolio <small>Rust 游戏库整理</small></a>
@@ -218,26 +226,28 @@
     <section class="roadmap-section" id="roadmap" aria-labelledby="roadmapTitle">
       <div class="section-head">
         <div class="section-kicker">ROADMAP &amp; COMMUNITY · 路线图与共建</div>
-        <h2 id="roadmapTitle">下一步，一起把生态补齐</h2>
-        <p>团队正按统一路线图推进底层数据收敛与开发者体验升级。每个仓库的 <code>homepage</code> 均可指回本页对应锚点（<code>https://steamplus.cn/products/#仓库名</code>），形成双向导航。</p>
+        <h2 id="roadmapTitle">基座已落地，继续补齐开放边界</h2>
+        <p>下方左侧为已开源可用的核心闭环，右侧为下一阶段持续推进的开放目标。每个仓库的 <code>homepage</code> 均可指回本页对应锚点（<code>https://steamplus.cn/products/#仓库名</code>），形成双向导航；详细愿景见 <a href="/vision/">生态愿景页</a>。</p>
       </div>
       <div class="roadmap-grid">
         <div class="rm-card rm-p0">
-          <span class="rm-tag">P0 · 核心闭环</span>
-          <h3>促销触达与 AI 工具化</h3>
+          <span class="rm-tag">已开源 · 核心闭环可用</span>
+          <h3>从数据底座到开发者工具链</h3>
           <ul>
-            <li><strong><a href="#steam-price-alert">steam-price-alert</a></strong>：基于 SteamLive 的多渠道订阅推送（Telegram / Discord / RSS）。</li>
-            <li><strong><a href="#steam-mcp-server">steam-mcp-server</a></strong>：让 Claude / Cursor 等 AI Agent 直接查询 Steam 数据与家庭库。</li>
-            <li><strong>官网生态索引页</strong>：全部公开仓库一站式索引与固定锚点目录（本页）。</li>
+            <li><strong><a href="#steam-sdk">steam-sdk</a></strong> + <strong><a href="#steamplus-npm">steamplus-npm</a></strong>：三语言统一 SDK 与 <code>@steamplus-kit</code> 包族（Release tgz 直装）。</li>
+            <li><strong><a href="#spx">spx</a></strong> + <strong><a href="#template-userscript">三类官方模板</a></strong> + <strong><a href="#spx-publish-action">spx-publish-action</a></strong>：脚手架、本地测试与 GitHub Release 自动发布。</li>
+            <li><strong><a href="#steamplus-skills">steamplus-skills</a></strong>（首批 8 个可用 Skill + 6 套 Specs）与 <strong><a href="#steam-mcp-suite">steam-mcp-suite</a></strong>（5 个 MCP 安装包）。</li>
+            <li><strong><a href="#steam-price-alert">steam-price-alert</a></strong> 与 <strong><a href="#steam-mcp-server">steam-mcp-server</a></strong>：玩家促销推送与 10 个只读 MCP 工具稳定可用。</li>
           </ul>
         </div>
         <div class="rm-card rm-p1">
-          <span class="rm-tag">P1 · 基建与分发</span>
-          <h3>统一 SDK 与多端工具链</h3>
+          <span class="rm-tag">下一阶段 · 开放与治理重点</span>
+          <h3>公网开放、审核透明与社区共建</h3>
           <ul>
-            <li><strong><a href="#steam-sdk">steam-sdk</a></strong>：TypeScript / Go / Python 三语言绑定，收拢历史 Python 工具能力。</li>
-            <li><strong><a href="#steamplus">steamplus CLI</a> + <a href="#homebrew-tap">homebrew-tap</a> + <a href="#steamplus-price-action">price-action</a></strong>：命令行、包管理安装与 CI 监控三件套。</li>
-            <li><strong><a href="#steam-replay">steam-replay</a></strong>：独立年度回顾生成器与 GitHub Pages 在线体验。</li>
+            <li><strong><a href="#steamlive-api">steamlive-api</a></strong>：完成 <code>api.steamvault.cn</code> HTTPS 子域证书配置与开发者 Key 发放，正式开放公网调用。</li>
+            <li><strong><a href="#steamkit-market-api">steamkit-market-api</a></strong>：<code>/api/dev</code> 接口已挂载生产（Bearer Token 鉴权），推进开发者 Token 申请入口与新版 <code>spx</code> / Action 原生两步上传集成；投稿始终进入人工待审核队列。</li>
+            <li><strong>Skills / MCP 扩容</strong>：实现 <code>steamplus-skills</code> 剩余 12 个占位 Skill，迭代在线 DOM 探针 MCP 与公共远程托管 MCP 入口。</li>
+            <li><strong>npm 与社区治理</strong>：通过 OIDC Trusted Publishing 上架 <code>@steamplus-kit/*</code> registry 包，补齐组织级社区健康文件并开启 Discussions。</li>
           </ul>
         </div>
       </div>

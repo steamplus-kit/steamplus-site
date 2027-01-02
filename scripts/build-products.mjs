@@ -198,7 +198,7 @@ let totalStars = 0;
 
 const shortCatLabels = {
   core: '核心扩展', scripts: '脚本数据', deals: '促销推送', ai: 'AI 基建',
-  replay: '回顾工具', desktop: '桌面应用', community: '分发社区',
+  templates: '模板工具', replay: '回顾工具', desktop: '桌面应用', community: '分发社区',
 };
 const shortDemoLabels = {
   '安装与使用指南': '安装指南', 'GitHub Pages': '在线体验', '查看源码': '源码仓库',

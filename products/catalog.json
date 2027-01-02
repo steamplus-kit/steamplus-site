@@ -21,6 +21,10 @@
       "label": "AI 与开发者基建"
     },
     {
+      "id": "templates",
+      "label": "模板与脚手架"
+    },
+    {
       "id": "replay",
       "label": "年度回顾与工具"
     },
@@ -85,7 +89,7 @@
       "isNew": true,
       "milestone": "P1",
       "tagline": "Steam 数据统一访问 SDK：TypeScript / Go / Python 三语言绑定与统一数据层",
-      "desc": "以零运行时依赖统一封装 Steam 游戏详情、实时价格、史低历史、在线人数、成就、库存与愿望单接口，并原生集成 SteamLive 促销数据。被 steam-price-alert 与 steam-mcp-server 实际依赖，是整个开源矩阵的数据底座（npm registry 待 2FA 流程完成后上架，当前可直接从 v0.1.0 HTTPS 源码包安装）。",
+      "desc": "以零运行时依赖统一封装 Steam 游戏详情、实时价格、史低历史、在线人数、成就、库存与愿望单接口，并原生集成 SteamLive 促销数据。被 steam-price-alert 与 steam-mcp-server 实际依赖，是整个开源矩阵的数据底座（npm 包族另有 steamplus-npm 仓提供 @steamplus-kit/sdk；registry 上架推进中，当前可直接从 v0.1.0 HTTPS 源码包安装）。",
       "tags": [
         "TypeScript",
         "Go",
@@ -98,13 +102,30 @@
       "npmPackage": "steam-sdk",
       "keywords": "sdk npm golang python ts 数据层 核心底座"
     },
+    "spx": {
+      "category": "ai",
+      "order": 25,
+      "isNew": true,
+      "milestone": "P0",
+      "tagline": "spx 开发者 CLI：init / dev / test / lint / build / publish / skill / mcp 八合一工具链",
+      "desc": "面向开发者与编码 AI 的命令行工具（npm 包名 @steamplus-kit/spx），零外部 npm 运行时依赖，要求 Node.js >= 18.18。覆盖工程初始化、本地预览、权限与契约测试、确定性打包、GitHub Release 发布（含 SHA-256 回验）以及 Agent Skill 安装管理。市场侧当前生成投稿草稿，不假报自动上架。",
+      "tags": [
+        "CLI",
+        "Node.js",
+        "spx",
+        "开发者工具链"
+      ],
+      "command": "npm install -g https://github.com/steamplus-kit/spx/releases/download/v0.1.1/steamplus-spx-0.1.1.tgz",
+      "commandNote": "装完执行 spx --version（0.1.1）；spx publish --github 需配置具备 contents:write 权限的 GITHUB_TOKEN",
+      "keywords": "spx cli 开发者 脚手架 init build publish skill"
+    },
     "steam-mcp-server": {
       "category": "ai",
       "order": 30,
       "isNew": true,
       "milestone": "P0",
       "tagline": "Steam MCP Server：让 Claude / Cursor 等 AI Agent 直接查询 Steam",
-      "desc": "基于 Model Context Protocol 把 Steam 库存、实时比价、史低、成就、家庭库与促销能力封装为标准工具，并衔接 steam-ai-agent 的浏览器侧数据桥。全局安装 Release tgz 后即可在 Claude Desktop / Cursor 中配置 steam-mcp-server 命令运行（npm registry 包待账号 2FA 流程完成后上架）。",
+      "desc": "基于 Model Context Protocol 把 Steam 库存、实时比价、史低、成就、家庭库与促销能力封装为 10 个只读工具（并支持 Bridge 模式），衔接 steam-ai-agent 的浏览器侧数据桥。通过 Release tgz 全局安装后即可在 Claude Desktop / Cursor 中配置 steam-mcp-server 命令运行（npm registry 正式上架通过 OIDC 流程推进中）。",
       "tags": [
         "MCP",
         "TypeScript",
@@ -116,6 +137,76 @@
       "commandNote": "装完执行 steam-mcp-server；Claude 配置 command 填 steam-mcp-server（Windows GUI 可用 cmd /c 包装）",
       "npmPackage": "steamplus-mcp-server",
       "keywords": "mcp model context protocol ai agent 智能体 claude cursor"
+    },
+    "steam-mcp-suite": {
+      "category": "ai",
+      "order": 32,
+      "isNew": true,
+      "tagline": "官方 MCP 服务矩阵：数据、行情计算、写护栏、自托管 HTTP 网关与离线开发 5 包",
+      "desc": "按边界拆分的 5 个零依赖 MCP 包（@steamplus-kit/mcp-data 20 只读工具、mcp-market 7 个行情/手续费/汇率工具、mcp-bridge 9 个 L0–L2 分级写护栏工具、mcp-hosted 20 工具 Streamable HTTP 服务、mcp-dev 8 个离线开发工具），全部附 .d.ts 与 Release tgz。与旧仓 steam-mcp-server 相互独立；公网托管 MCP 入口尚未上线，mcp-hosted 支持自行部署。",
+      "tags": [
+        "MCP",
+        "stdio / HTTP",
+        "写护栏",
+        "零依赖"
+      ],
+      "command": "npm install -g https://github.com/steamplus-kit/steam-mcp-suite/releases/download/v0.1.0/steamplus-mcp-dev-0.1.0.tgz",
+      "commandNote": "示例安装离线开发包 @steamplus-kit/mcp-dev（bin: steamplus-mcp-dev）；其余 4 个 tgz 见同一 Release",
+      "demoUrl": "https://steamplus.cn/vision/#mcp",
+      "demoLabel": "MCP 矩阵介绍",
+      "keywords": "mcp data market bridge hosted dev 只读 护栏 stdio streamable http"
+    },
+    "steamplus-skills": {
+      "category": "ai",
+      "order": 34,
+      "isNew": true,
+      "milestone": "P0",
+      "tagline": "官方 Agent Skills 矩阵：6 套 Specs 规约 + 8 个可用 Skill（另 12 个占位）",
+      "desc": "遵循 SKILL.md 规范教编码 AI「造」Steam 工具、「用」Steam 数据。首批 8 个 Skill（status: ready）含参考资料、可执行脚本与各 3 条评测用例，由 CI 打包为独立 zip 配 SHA256 清单；其余 12 个目录已建骨架占位陆续实现。内置 skills-registry.json 与 specs-registry.json 机器可读索引。",
+      "tags": [
+        "Agent Skills",
+        "Specs",
+        "SKILL.md",
+        "Evals"
+      ],
+      "command": "spx skill install steamplus-userscript-creator --agent cursor",
+      "commandNote": "需已安装 spx CLI；也可从 steamplus-skills v0.1.0 Release 下载 zip 解压到对应 Agent 的 skills/<id>/ 目录",
+      "demoUrl": "https://steamplus.cn/vision/#skills",
+      "demoLabel": "Skills 矩阵介绍",
+      "keywords": "skills agent skill specs claude cursor codebuddy workbuddy 规约"
+    },
+    "steam-context": {
+      "category": "ai",
+      "order": 36,
+      "isNew": true,
+      "tagline": "Steam 开发者上下文知识库：API/DOM 规约、6 套 Specs、选择器字典与 llms.txt",
+      "desc": "面向开发者与编码 AI 的单一事实源，包含 SteamLive 开放 API 与 Steam 官方接口规约（价格单位、CORS 与限流退避）、商店/社区/市场 DOM 锚点与 SPA 生命周期指南、机器可读 endpoints.json 与 dom-selectors.json，以及标准 llms.txt 索引。Release v1.0.0 提供离线 zip 快照。",
+      "tags": [
+        "llms.txt",
+        "Specs",
+        "DOM 字典",
+        "AI 上下文"
+      ],
+      "command": "curl -fsSLO https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt",
+      "commandNote": "llms.txt 为 AI 渐进式阅读入口索引；也可 git clone 仓库或下载 Release steam-context-1.0.0.zip 离线使用",
+      "demoUrl": "https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt",
+      "demoLabel": "在线 llms.txt",
+      "keywords": "context llms 规约 文档 dom api specs 知识库"
+    },
+    "steamplus-npm": {
+      "category": "ai",
+      "order": 38,
+      "isNew": true,
+      "tagline": "@steamplus-kit npm 包族仓：@steamplus-kit/sdk 与 mcp-kit 零依赖工具包",
+      "desc": "SteamPlus 官方 npm 包族 monorepo，统一采用组织 scope @steamplus-kit（旧 @steamplus scope 已弃用）。当前包含 @steamplus-kit/sdk（12 个 Steam / SteamLive 数据方法、createSteamSdk 与完整 .d.ts）与 @steamplus-kit/mcp-kit（stdio JSON-RPC、Streamable HTTP、Schema 校验、限流超时）。通过 GitHub Release .tgz 分发，npm registry 采用 OIDC Trusted Publishing 流程推进上架。",
+      "tags": [
+        "@steamplus-kit",
+        "SDK",
+        "mcp-kit"
+      ],
+      "command": "npm install https://github.com/steamplus-kit/steamplus-npm/releases/download/v0.1.0/steamplus-sdk-0.1.0.tgz",
+      "commandNote": "示例安装 @steamplus-kit/sdk；@steamplus-kit/mcp-kit 对应 steamplus-mcp-kit-0.1.0.tgz",
+      "keywords": "npm sdk mcp-kit package monorepo steamplus-kit tgz"
     },
     "steam-price-alert": {
       "category": "deals",
@@ -203,6 +294,21 @@
       "command": "brew tap steamplus-kit/tap",
       "keywords": "brew homebrew scoop 安装 分发 tap"
     },
+    "steamkit-market-api": {
+      "category": "community",
+      "order": 82,
+      "isNew": true,
+      "tagline": "steamkit.cn 机器投稿接口源码：Bearer 鉴权、两步上传、仅入待审核队列",
+      "desc": "面向 spx publish / CI 的服务端机器投稿接口（POST /api/dev/submissions）：Bearer Token 只存 SHA-256 摘要、按 Token 限流、SSRF 白名单、zip 路径穿越与压缩炸弹校验，支持 JSON 建单与二进制附件两步提交。安全边界明确：所有投稿一律进入现有后台人工待审核队列（pending_review），绝不自动上架。",
+      "tags": [
+        "机器投稿",
+        "Bearer Token",
+        "人工审核"
+      ],
+      "command": "git clone https://github.com/steamplus-kit/steamkit-market-api.git",
+      "commandNote": "需开发者专属 Bearer Token（由服务端工具签发）；未经 Token 自检接口返回 401",
+      "keywords": "market api 投稿 审核 spx token steamkit 接口"
+    },
     "steam-scriptcat-scripts": {
       "category": "scripts",
       "order": 90,
@@ -232,6 +338,22 @@
       "demoUrl": "https://steamvault.cn/",
       "demoLabel": "在线体验",
       "keywords": "steamlive 促销 特惠 史低 比价 低价 deals api"
+    },
+    "steamlive-api": {
+      "category": "deals",
+      "order": 102,
+      "isNew": true,
+      "tagline": "SteamLive 开放开发者 API 网关源码：Key 鉴权、配额限流、CORS 与快照缓存",
+      "desc": "零第三方运行时依赖的 Node.js 网关服务（MIT）：API Key 仅存哈希摘要、分钟/日/并发三层配额、精确 CORS Origin 白名单（绝不开 credentials）、ETag 与快照缓存/陈旧降级，支持可选边缘中转 X-Relay-Token 隔离上游。公网域名 api.steamvault.cn 已在部署联调（HTTPS 子域证书收尾中），当前可自托管运行。",
+      "tags": [
+        "API 网关",
+        "API Key",
+        "CORS",
+        "零依赖"
+      ],
+      "command": "npm install -g https://github.com/steamplus-kit/steamlive-api/releases/download/v0.1.0/steamplus-steamlive-api-0.1.0.tgz",
+      "commandNote": "安装后运行 steamlive-api（默认 127.0.0.1:19010）；离线体验可设 FIXTURE_MODE=1 与本地 ADMIN_TOKEN / KEY_HASH_PEPPER",
+      "keywords": "api 网关 steamlive open api key 配额 cors etag 缓存"
     },
     "steam-ai-agent": {
       "category": "ai",
@@ -340,7 +462,7 @@
       "category": "scripts",
       "order": 180,
       "tagline": "用户脚本共享库与数据分发仓（@require / @resource）",
-      "desc": "为脚本合集提供通过 CDN 分发的共享 JS 库、数据索引与 AI 提示词模板，涵盖绝版清单、游戏库中文名索引、挂刀比价、HLTB 与 Epic 免费数据。脚本作者通过 jsDelivr 引用即可即插即用。",
+      "desc": "为脚本合集提供通过 CDN 分发的共享 JS 库、数据索引与 AI 提示词模板，涵盖绝版清单、游戏库中文名索引、挂刀比价、HLTB 与 Epic 免费数据。脚本作者通过 jsDelivr 引用即可即插即用；如需固定版本 tag、SRI 哈希与 .d.ts 类型声明，请搭配使用 steam-namespace-dist 版本化分发仓。",
       "tags": [
         "CDN",
         "jsDelivr",
@@ -348,6 +470,24 @@
         "共享库"
       ],
       "keywords": "namespace 依赖 数据 共享库 require"
+    },
+    "steam-namespace-dist": {
+      "category": "scripts",
+      "order": 188,
+      "isNew": true,
+      "tagline": "steam-namespace 版本化分发镜像：固定 tag + SRI 哈希 + 完整 .d.ts 类型",
+      "desc": "上游 steam-namespace 的版本化分发与 TypeScript 类型镜像：5 个共享库（hub-relay、saa-auth、saa-game-news、saa-search、sglv-plugin-host）锁定上游 commit 提供可复现构建（其中 hub-relay 默认基地址公开补丁为安全关闭），附 manifest.json 与 sha384 SRI 哈希，杜绝 @main 引用漂移。支持 npx 一键打印带 SRI 的 @require 行。",
+      "tags": [
+        "jsDelivr",
+        "SRI",
+        "TypeScript",
+        "版本锁定"
+      ],
+      "command": "npm install -D https://github.com/steamplus-kit/steam-namespace-dist/releases/download/v1.0.0/steamplus-steam-namespace-1.0.0.tgz",
+      "commandNote": "安装后执行 npx steamplus-namespace-require 打印带 sha384 SRI 的固定 tag @require 链接",
+      "demoUrl": "https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace-dist@v1.0.0/manifest.json",
+      "demoLabel": "manifest.json",
+      "keywords": "namespace dist sri d.ts types 类型 版本锁定 require cdn"
     },
     "steam-python-tools": {
       "category": "ai",
@@ -463,11 +603,27 @@
       ],
       "keywords": "gamevault go 手机 安卓 android 客户端"
     },
+    "spx-publish-action": {
+      "category": "community",
+      "order": 266,
+      "isNew": true,
+      "tagline": "GitHub 发布 Action：封装 spx lint / test / build 门禁并自动发布 Release",
+      "desc": "轻量 composite Action，在 Runner 上调用 spx 执行 lint、test（权限/契约检查与 node --test）、版本一致性校验与确定性构建（含 SHA256SUMS.txt），随后幂等创建或更新 GitHub Release 并回验公网资产。市场侧生成投稿草稿（publish-market），支持 draft 与 prerelease，所有输入经环境变量传递防脚本注入。",
+      "tags": [
+        "GitHub Actions",
+        "spx",
+        "CI/CD",
+        "自动发布"
+      ],
+      "command": "uses: steamplus-kit/spx-publish-action@v1",
+      "commandNote": "Release tag 须为 v<工程版本>（如 v0.1.0）；需 permissions: contents: write",
+      "keywords": "action github actions release ci spx publish 自动化"
+    },
     ".github": {
       "category": "community",
       "order": 270,
-      "tagline": "steamplus-kit GitHub 组织主页与社区健康文件仓",
-      "desc": "托管组织 Profile README、ROADMAP 产品路线图与跨仓库通用社区规范文件。想了解 SteamPlus 从单点扩展走向统一数据底座、MCP 与 CLI 矩阵的整体演进方向，从这里开始阅读。",
+      "tagline": "steamplus-kit GitHub 组织主页、路线图与生态蓝图仓",
+      "desc": "托管组织 Profile README、ROADMAP 产品路线图与 ECOSYSTEM-VISION 生态愿景蓝图，帮助贡献者了解 SteamPlus 从单点扩展走向统一数据底座、MCP 与开发者工具链的整体演进方向。",
       "tags": [
         "社区",
         "ROADMAP",
@@ -481,7 +637,7 @@
       "category": "community",
       "order": 280,
       "tagline": "SteamPlus 官方网站（steamplus.cn）纯静态源码仓",
-      "desc": "包含星核破晓开场动画与行星环绕首页、帮助中心、问题反馈生成器与开源产品生态索引页。零构建依赖的纯 HTML/CSS/JavaScript 实现，可直接部署到任意静态 Web 服务器。",
+      "desc": "包含星核破晓开场动画与行星环绕首页、开源生态索引页（/products/）、开发者生态愿景页（/vision/）、帮助中心与问题反馈页。零构建依赖的纯 HTML/CSS/JavaScript 实现，可直接部署到任意静态 Web 服务器。",
       "tags": [
         "HTML",
         "CSS",
@@ -491,6 +647,51 @@
       "demoUrl": "https://steamplus.cn/",
       "demoLabel": "访问官网",
       "keywords": "官网 网站 静态 site 主页"
+    },
+    "template-userscript": {
+      "category": "templates",
+      "order": 305,
+      "isNew": true,
+      "tagline": "官方用户脚本 GitHub 模板：接入 spx、CI 检查与自动 Release 流水线",
+      "desc": "GitHub Template 官方样板（窄匹配 Steam 商店 app 页面、@grant none），包含 steamplus.config.json、tests/、CI 工作流与调用 spx-publish-action 的 Release 工作流。既可网页点击 Use this template，也可用 spx init --from-github 拉取并自动改写项目名与注入开发 Skill。",
+      "tags": [
+        "Template",
+        "Userscript",
+        "spx"
+      ],
+      "command": "spx init my-steam-tool --from-github --template userscript",
+      "commandNote": "需已安装 spx CLI（v0.1.1）；模板仓已开启 GitHub is_template 标记",
+      "keywords": "template userscript 模板 脚手架 spx 油猴"
+    },
+    "template-webtool": {
+      "category": "templates",
+      "order": 310,
+      "isNew": true,
+      "tagline": "官方纯前端网页工具 GitHub 模板：零构建器静态工程与 spx 打包流水线",
+      "desc": "GitHub Template 官方网页工具样板（纯 HTML / CSS / ES Module，无构建器依赖），打包产出根层含 index.html 的标准 zip 以适配 steamkit.cn 安全规范。内置 dev / lint / test / build 脚本、CI 检查与 Release 工作流，支持 spx init --from-github 一键初始化。",
+      "tags": [
+        "Template",
+        "Web Tool",
+        "spx"
+      ],
+      "command": "spx init my-steam-tool --from-github --template webtool",
+      "commandNote": "需已安装 spx CLI（v0.1.1）；也可在 GitHub 页面点击 Use this template 创建",
+      "keywords": "template webtool html zip 模板 网页工具 spx"
+    },
+    "template-mcp": {
+      "category": "templates",
+      "order": 320,
+      "isNew": true,
+      "tagline": "官方 MCP Server GitHub 模板：零依赖 stdio 服务骨架与 spx 发布流水线",
+      "desc": "GitHub Template 官方 MCP Server 样板（零运行时依赖 stdio JSON-RPC，实现 initialize / tools/list / tools/call），内置测试、CI 检查与 Release 工作流。支持网页 Use this template 或通过 spx init --from-github 自动改写包名并注入 MCP 构建 Skill。",
+      "tags": [
+        "Template",
+        "MCP",
+        "spx"
+      ],
+      "command": "spx init my-steam-tool --from-github --template mcp",
+      "commandNote": "需已安装 spx CLI（v0.1.1）；模板输出 MCP 服务器骨架，可用 npm .tgz 打包分发",
+      "keywords": "template mcp server stdio 模板 脚手架 spx"
     }
   }
 }

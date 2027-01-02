@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050e22">
 <title>开源产品生态 — SteamPlus GitHub 全家桶索引</title>
-<meta name="description" content="SteamPlus GitHub 自有开源产品生态全景索引：浏览器扩展、Steam 用户脚本、SteamLive 促销与推送 Bot、AI MCP Server、三语言 steam-sdk、Go 终端 CLI、GitHub Action 与年度回顾生成器，一站直达源码仓库。">
+<meta name="description" content="SteamPlus GitHub 自有开源产品生态全景索引：浏览器扩展、用户脚本、SteamLive 促销与 API 网关、MCP 矩阵、三语言 steam-sdk、spx 开发者 CLI、Agent Skills、官方模板与 GitHub Action，一站直达源码仓库。">
 <link rel="canonical" href="https://steamplus.cn/products/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SteamPlus">
@@ -71,7 +71,7 @@
       <div class="hero-copy-block">
         <div class="eyebrow">STEAMPLUS · OPEN SOURCE ECOSYSTEM</div>
         <h1 id="ecoTitle">SteamPlus <span class="grad" style="white-space:nowrap">开源产品生态</span></h1>
-        <p class="hero-lead">从一款浏览器增强扩展出发，SteamPlus 正在构建覆盖 <strong>Steam 玩家触达、实时促销推送、AI Agent 工具桥、三语言数据 SDK、终端 CLI 与年度回顾</strong> 的全链路开源矩阵。所有核心代码公开透明、本地优先、欢迎共建。</p>
+        <p class="hero-lead">从一款浏览器增强扩展出发，SteamPlus 正在构建覆盖 <strong>Steam 玩家触达、实时促销推送、AI Agent 工具桥、三语言数据 SDK、spx 开发者工具链、Skills / MCP 矩阵与官方模板</strong> 的全链路开源矩阵。所有核心代码公开透明、本地优先、欢迎共建。</p>
         <div class="btn-row hero-cta-row">
           <a class="btn-primary" href="#catalog">
             浏览全部仓库
@@ -86,8 +86,8 @@
       </div>
 
       <dl class="stats-strip" aria-label="生态实时统计">
-        <div class="stat-item"><dt>公开仓库收录</dt><dd><span data-stat="total">28</span><small>个</small></dd></div>
-        <div class="stat-item"><dt>能力分类覆盖</dt><dd><span data-stat="categories">7</span><small>大方向</small></dd></div>
+        <div class="stat-item"><dt>公开仓库收录</dt><dd><span data-stat="total">40</span><small>个</small></dd></div>
+        <div class="stat-item"><dt>能力分类覆盖</dt><dd><span data-stat="categories">8</span><small>大方向</small></dd></div>
         <div class="stat-item"><dt>累计 Stars</dt><dd><span data-stat="stars">0</span><small>持续增长中</small></dd></div>
         <div class="stat-item"><dt>开源许可证</dt><dd class="stat-license"><span>MIT 为主</span><small>部分组件含附加许可条款</small></dd></div>
       </dl>
@@ -117,6 +117,7 @@
           <div class="arch-chips">
             <a class="arch-chip chip-mint" href="#steam-price-alert">steam-price-alert <small>Telegram / Discord / RSS</small></a>
             <a class="arch-chip chip-mint" href="#steamplus-price-action">steamplus-price-action <small>GitHub Action 降价监控</small></a>
+            <a class="arch-chip chip-mint" href="#spx-publish-action">spx-publish-action <small>质量门禁与 Release 发布</small></a>
           </div>
         </div>
         <div class="arch-flow" aria-hidden="true"><span></span><em>订阅消费 · 命令与工具调用</em><span></span></div>
@@ -124,31 +125,38 @@
         <div class="arch-layer">
           <div class="arch-layer-meta"><span class="arch-lv lv-violet">L3 · 终端与智能体层</span><p>开发者终端与 AI Agent 入口</p></div>
           <div class="arch-chips">
-            <a class="arch-chip chip-violet" href="#steamplus">steamplus CLI <small>Go 终端工具</small></a>
+            <a class="arch-chip chip-violet" href="#steamplus">steamplus CLI <small>Go 玩家终端工具</small></a>
+            <a class="arch-chip chip-violet" href="#spx">spx <small>开发者工具链 CLI</small></a>
             <a class="arch-chip chip-violet" href="#steam-mcp-server">steam-mcp-server <small>Claude / Cursor MCP</small></a>
+            <a class="arch-chip chip-violet" href="#steam-mcp-suite">steam-mcp-suite <small>5 包 MCP 服务矩阵</small></a>
+            <a class="arch-chip chip-violet" href="#steamplus-skills">steamplus-skills <small>Skills 与 Specs 矩阵</small></a>
           </div>
         </div>
         <div class="arch-flow" aria-hidden="true"><span></span><em>统一类型与接口契约 ↓</em><span></span></div>
 
         <div class="arch-layer is-core">
           <div class="arch-layer-meta">
-            <span class="arch-lv lv-core">L2 · 统一数据层（核心底座）</span>
-            <p>统一单位、重试、降级与错误码</p>
+            <span class="arch-lv lv-core">L2 · 数据与上下文底座（核心）</span>
+            <p>统一单位与数据访问 · API/DOM 规约与 AI 上下文</p>
           </div>
           <div class="arch-core-body">
             <div class="arch-chips">
               <a class="arch-chip chip-core" href="#steam-sdk">steam-sdk <small>TypeScript / Go / Python</small></a>
+              <a class="arch-chip chip-core" href="#steamplus-npm">steamplus-npm <small>@steamplus-kit/sdk &amp; mcp-kit</small></a>
+              <a class="arch-chip chip-core" href="#steam-context">steam-context <small>API/DOM 规约与 llms.txt</small></a>
             </div>
-            <p class="core-dependency-note">✓ 被 <a href="#steam-price-alert"><code>steam-price-alert</code></a> 与 <a href="#steam-mcp-server"><code>steam-mcp-server</code></a> 实际依赖，同时服务于 CLI 与 Python 工具链迁移</p>
+            <p class="core-dependency-note">✓ <code>steam-sdk</code> 被 <a href="#steam-price-alert"><code>steam-price-alert</code></a> 与 <a href="#steam-mcp-server"><code>steam-mcp-server</code></a> 实际依赖；<a href="#steam-context"><code>steam-context</code></a> 规约与字典快照内置进 <code>mcp-dev</code> 离线包</p>
           </div>
         </div>
         <div class="arch-flow" aria-hidden="true"><span></span><em>数据源聚合 · 本机优先存储</em><span></span></div>
 
         <div class="arch-layer">
-          <div class="arch-layer-meta"><span class="arch-lv lv-amber">L1 · 数据源与桌面生态</span><p>上游接口与本机桌面/掌机矩阵</p></div>
+          <div class="arch-layer-meta"><span class="arch-lv lv-amber">L1 · 数据源与桌面生态</span><p>上游接口、开放 API 与本机桌面/掌机矩阵</p></div>
           <div class="arch-chips">
             <span class="arch-chip chip-static">Steam 官方接口 <small>Store / Web API</small></span>
-            <a class="arch-chip chip-amber" href="#steamlive-site">steamlive-site <small>SteamLive 价格库与 API</small></a>
+            <a class="arch-chip chip-amber" href="#steamlive-site">steamlive-site <small>SteamLive 价格库</small></a>
+            <a class="arch-chip chip-amber" href="#steamlive-api">steamlive-api <small>开放 API 网关源码</small></a>
+            <a class="arch-chip chip-amber" href="#steam-namespace-dist">steam-namespace-dist <small>版本化共享库与 .d.ts</small></a>
             <a class="arch-chip chip-amber" href="#steam-game-hub">steam-game-hub <small>Tauri 桌面</small></a>
             <a class="arch-chip chip-amber" href="#steam-insight">steam-insight <small>时长跟踪</small></a>
             <a class="arch-chip chip-amber" href="#steamfolio">steamfolio <small>Rust 游戏库整理</small></a>
@@ -170,14 +178,15 @@
       <div class="catalog-toolbar" id="catalogToolbar">
         <div class="filter-row">
           <div class="cat-buttons" role="group" aria-label="按产品分类筛选">
-            <button type="button" class="cat-btn" data-cat="all" aria-pressed="true">全部<span class="cat-count" aria-hidden="true">28</span></button>
+            <button type="button" class="cat-btn" data-cat="all" aria-pressed="true">全部<span class="cat-count" aria-hidden="true">40</span></button>
             <button type="button" class="cat-btn" data-cat="core" aria-pressed="false">核心扩展<span class="cat-count" aria-hidden="true">1</span></button>
-            <button type="button" class="cat-btn" data-cat="scripts" aria-pressed="false">脚本与数据底座<span class="cat-count" aria-hidden="true">8</span></button>
-            <button type="button" class="cat-btn" data-cat="deals" aria-pressed="false">促销与推送<span class="cat-count" aria-hidden="true">3</span></button>
-            <button type="button" class="cat-btn" data-cat="ai" aria-pressed="false">AI 与开发者基建<span class="cat-count" aria-hidden="true">5</span></button>
+            <button type="button" class="cat-btn" data-cat="scripts" aria-pressed="false">脚本与数据底座<span class="cat-count" aria-hidden="true">9</span></button>
+            <button type="button" class="cat-btn" data-cat="deals" aria-pressed="false">促销与推送<span class="cat-count" aria-hidden="true">4</span></button>
+            <button type="button" class="cat-btn" data-cat="ai" aria-pressed="false">AI 与开发者基建<span class="cat-count" aria-hidden="true">10</span></button>
+            <button type="button" class="cat-btn" data-cat="templates" aria-pressed="false">模板与脚手架<span class="cat-count" aria-hidden="true">3</span></button>
             <button type="button" class="cat-btn" data-cat="replay" aria-pressed="false">年度回顾与工具<span class="cat-count" aria-hidden="true">2</span></button>
             <button type="button" class="cat-btn" data-cat="desktop" aria-pressed="false">桌面与客户端<span class="cat-count" aria-hidden="true">6</span></button>
-            <button type="button" class="cat-btn" data-cat="community" aria-pressed="false">分发与社区<span class="cat-count" aria-hidden="true">3</span></button>
+            <button type="button" class="cat-btn" data-cat="community" aria-pressed="false">分发与社区<span class="cat-count" aria-hidden="true">5</span></button>
           </div>
         </div>
         <div class="search-row">
@@ -190,7 +199,7 @@
           <button type="button" class="reset-btn" id="resetFilters" hidden>重置筛选</button>
           <p class="search-hint" id="searchHint">支持中英文模糊匹配 · 按 Esc 清空</p>
           <div class="search-end">
-            <p class="result-status" id="filterStatus" role="status" aria-live="polite">正在显示全部 28 个公开仓库</p>
+            <p class="result-status" id="filterStatus" role="status" aria-live="polite">正在显示全部 40 个公开仓库</p>
             <div class="view-switch" role="group" aria-label="视图切换">
               <button type="button" class="view-btn on" data-view-mode="card" aria-pressed="true" title="卡片视图（网格）">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -224,7 +233,7 @@
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/SteamPlus-Crx" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：SteamPlus-Crx"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><a class="pc-btn-sub" href="https://steamplus.cn/help/" target="_blank" rel="noopener noreferrer" title="安装与使用指南">安装指南</a></div>
       </article>
-      <article class="product-card" id="steam-sdk" data-category="ai" data-search="steam-sdk steam 数据统一访问 sdk：typescript / go / python 三语言绑定与统一数据层 以零运行时依赖统一封装 steam 游戏详情、实时价格、史低历史、在线人数、成就、库存与愿望单接口，并原生集成 steamlive 促销数据。被 steam-price-alert 与 steam-mcp-server 实际依赖，是整个开源矩阵的数据底座（npm registry 待 2fa 流程完成后上架，当前可直接从 v0.1.0 https 源码包安装）。 sdk npm golang python ts 数据层 核心底座 已实测 https tarball 直装成功（不依赖 npm registry，不跳 ssh） python typescript go python 统一数据层 mit ai 与开发者基建 mit">
+      <article class="product-card" id="steam-sdk" data-category="ai" data-search="steam-sdk steam 数据统一访问 sdk：typescript / go / python 三语言绑定与统一数据层 以零运行时依赖统一封装 steam 游戏详情、实时价格、史低历史、在线人数、成就、库存与愿望单接口，并原生集成 steamlive 促销数据。被 steam-price-alert 与 steam-mcp-server 实际依赖，是整个开源矩阵的数据底座（npm 包族另有 steamplus-npm 仓提供 @steamplus-kit/sdk；registry 上架推进中，当前可直接从 v0.1.0 https 源码包安装）。 sdk npm golang python ts 数据层 核心底座 已实测 https tarball 直装成功（不依赖 npm registry，不跳 ssh） python typescript go python 统一数据层 mit ai 与开发者基建 mit">
         <div class="pc-head">
           <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steam-sdk" target="_blank" rel="noopener noreferrer" title="steam-sdk">steam-sdk</a></h3><span class="badge badge-cat" title="AI 与开发者基建">AI 基建</span></div>
           <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#60a5fa" aria-hidden="true"></span>Python</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span><span class="badge badge-p1" title="P1 里程碑">P1</span></div></div>
@@ -232,7 +241,7 @@
         <div class="pc-body">
           <p class="pc-tagline" title="Steam 数据统一访问 SDK：TypeScript / Go / Python 三语言绑定与统一数据层
 
-以零运行时依赖统一封装 Steam 游戏详情、实时价格、史低历史、在线人数、成就、库存与愿望单接口，并原生集成 SteamLive 促销数据。被 steam-price-alert 与 steam-mcp-server 实际依赖，是整个开源矩阵的数据底座（npm registry 待 2FA 流程完成后上架，当前可直接从 v0.1.0 HTTPS 源码包安装）。">Steam 数据统一访问 SDK：TypeScript / Go / Python 三语言绑定与统一数据层</p>
+以零运行时依赖统一封装 Steam 游戏详情、实时价格、史低历史、在线人数、成就、库存与愿望单接口，并原生集成 SteamLive 促销数据。被 steam-price-alert 与 steam-mcp-server 实际依赖，是整个开源矩阵的数据底座（npm 包族另有 steamplus-npm 仓提供 @steamplus-kit/sdk；registry 上架推进中，当前可直接从 v0.1.0 HTTPS 源码包安装）。">Steam 数据统一访问 SDK：TypeScript / Go / Python 三语言绑定与统一数据层</p>
           <div class="pc-tags"><span class="pc-tag">TypeScript</span><span class="pc-tag">Go</span><span class="pc-tag">统一数据层</span><span class="pc-tag">MIT</span></div>
           <div class="pc-cmd-wrap"><div class="pc-cmd" title="npm install https://github.com/steamplus-kit/steam-sdk/archive/refs/tags/v0.1.0.tar.gz
 
@@ -240,7 +249,23 @@
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steam-sdk" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steam-sdk"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="npm install https://github.com/steamplus-kit/steam-sdk/archive/refs/tags/v0.1.0.tar.gz" title="复制命令：npm install https://github.com/steamplus-kit/steam-sdk/archive/refs/tags/v0.1.0.tar.gz" aria-label="复制安装命令">复制命令</button></div>
       </article>
-      <article class="product-card" id="steam-mcp-server" data-category="ai" data-search="steam-mcp-server steam mcp server：让 claude / cursor 等 ai agent 直接查询 steam 基于 model context protocol 把 steam 库存、实时比价、史低、成就、家庭库与促销能力封装为标准工具，并衔接 steam-ai-agent 的浏览器侧数据桥。全局安装 release tgz 后即可在 claude desktop / cursor 中配置 steam-mcp-server 命令运行（npm registry 包待账号 2fa 流程完成后上架）。 mcp model context protocol ai agent 智能体 claude cursor 装完执行 steam-mcp-server；claude 配置 command 填 steam-mcp-server（windows gui 可用 cmd /c 包装） typescript mcp typescript claude cursor steam-sdk ai 与开发者基建 mit">
+      <article class="product-card" id="spx" data-category="ai" data-search="spx spx 开发者 cli：init / dev / test / lint / build / publish / skill / mcp 八合一工具链 面向开发者与编码 ai 的命令行工具（npm 包名 @steamplus-kit/spx），零外部 npm 运行时依赖，要求 node.js &gt;= 18.18。覆盖工程初始化、本地预览、权限与契约测试、确定性打包、github release 发布（含 sha-256 回验）以及 agent skill 安装管理。市场侧当前生成投稿草稿，不假报自动上架。 spx cli 开发者 脚手架 init build publish skill 装完执行 spx --version（0.1.1）；spx publish --github 需配置具备 contents:write 权限的 github_token javascript cli node.js spx 开发者工具链 ai 与开发者基建 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/spx" target="_blank" rel="noopener noreferrer" title="spx">spx</a></h3><span class="badge badge-cat" title="AI 与开发者基建">AI 基建</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span><span class="badge badge-p0" title="P0 优先里程碑">P0</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="spx 开发者 CLI：init / dev / test / lint / build / publish / skill / mcp 八合一工具链
+
+面向开发者与编码 AI 的命令行工具（npm 包名 @steamplus-kit/spx），零外部 npm 运行时依赖，要求 Node.js &gt;= 18.18。覆盖工程初始化、本地预览、权限与契约测试、确定性打包、GitHub Release 发布（含 SHA-256 回验）以及 Agent Skill 安装管理。市场侧当前生成投稿草稿，不假报自动上架。">spx 开发者 CLI：init / dev / test / lint / build / publish / skill / mcp 八合一工具链</p>
+          <div class="pc-tags"><span class="pc-tag">CLI</span><span class="pc-tag">Node.js</span><span class="pc-tag">spx</span><span class="pc-tag">开发者工具链</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="npm install -g https://github.com/steamplus-kit/spx/releases/download/v0.1.1/steamplus-spx-0.1.1.tgz
+
+说明：装完执行 spx --version（0.1.1）；spx publish --github 需配置具备 contents:write 权限的 GITHUB_TOKEN"><span class="pc-prompt" aria-hidden="true">$</span><code>npm install -g https://github.com/steamplus-kit/spx/releases/download/v0.1.1/steamplus-spx-0.1.1.tgz</code><button type="button" class="pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/spx/releases/download/v0.1.1/steamplus-spx-0.1.1.tgz" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/spx" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：spx"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/spx/releases/download/v0.1.1/steamplus-spx-0.1.1.tgz" title="复制命令：npm install -g https://github.com/steamplus-kit/spx/releases/download/v0.1.1/steamplus-spx-0.1.1.tgz" aria-label="复制安装命令">复制命令</button></div>
+      </article>
+      <article class="product-card" id="steam-mcp-server" data-category="ai" data-search="steam-mcp-server steam mcp server：让 claude / cursor 等 ai agent 直接查询 steam 基于 model context protocol 把 steam 库存、实时比价、史低、成就、家庭库与促销能力封装为 10 个只读工具（并支持 bridge 模式），衔接 steam-ai-agent 的浏览器侧数据桥。通过 release tgz 全局安装后即可在 claude desktop / cursor 中配置 steam-mcp-server 命令运行（npm registry 正式上架通过 oidc 流程推进中）。 mcp model context protocol ai agent 智能体 claude cursor 装完执行 steam-mcp-server；claude 配置 command 填 steam-mcp-server（windows gui 可用 cmd /c 包装） typescript mcp typescript claude cursor steam-sdk ai 与开发者基建 mit">
         <div class="pc-head">
           <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steam-mcp-server" target="_blank" rel="noopener noreferrer" title="steam-mcp-server">steam-mcp-server</a></h3><span class="badge badge-cat" title="AI 与开发者基建">AI 基建</span></div>
           <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#58a6ff" aria-hidden="true"></span>TypeScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span><span class="badge badge-p0" title="P0 优先里程碑">P0</span></div></div>
@@ -248,13 +273,77 @@
         <div class="pc-body">
           <p class="pc-tagline" title="Steam MCP Server：让 Claude / Cursor 等 AI Agent 直接查询 Steam
 
-基于 Model Context Protocol 把 Steam 库存、实时比价、史低、成就、家庭库与促销能力封装为标准工具，并衔接 steam-ai-agent 的浏览器侧数据桥。全局安装 Release tgz 后即可在 Claude Desktop / Cursor 中配置 steam-mcp-server 命令运行（npm registry 包待账号 2FA 流程完成后上架）。">Steam MCP Server：让 Claude / Cursor 等 AI Agent 直接查询 Steam</p>
+基于 Model Context Protocol 把 Steam 库存、实时比价、史低、成就、家庭库与促销能力封装为 10 个只读工具（并支持 Bridge 模式），衔接 steam-ai-agent 的浏览器侧数据桥。通过 Release tgz 全局安装后即可在 Claude Desktop / Cursor 中配置 steam-mcp-server 命令运行（npm registry 正式上架通过 OIDC 流程推进中）。">Steam MCP Server：让 Claude / Cursor 等 AI Agent 直接查询 Steam</p>
           <div class="pc-tags"><span class="pc-tag">MCP</span><span class="pc-tag">Claude</span><span class="pc-tag">Cursor</span><span class="pc-tag">steam-sdk</span></div>
           <div class="pc-cmd-wrap"><div class="pc-cmd" title="npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz
 
 说明：装完执行 steam-mcp-server；Claude 配置 command 填 steam-mcp-server（Windows GUI 可用 cmd /c 包装）"><span class="pc-prompt" aria-hidden="true">$</span><code>npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz</code><button type="button" class="pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz" aria-label="复制命令">复制</button></div></div>
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steam-mcp-server" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steam-mcp-server"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz" title="复制命令：npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz" aria-label="复制安装命令">复制命令</button></div>
+      </article>
+      <article class="product-card" id="steam-mcp-suite" data-category="ai" data-search="steam-mcp-suite 官方 mcp 服务矩阵：数据、行情计算、写护栏、自托管 http 网关与离线开发 5 包 按边界拆分的 5 个零依赖 mcp 包（@steamplus-kit/mcp-data 20 只读工具、mcp-market 7 个行情/手续费/汇率工具、mcp-bridge 9 个 l0–l2 分级写护栏工具、mcp-hosted 20 工具 streamable http 服务、mcp-dev 8 个离线开发工具），全部附 .d.ts 与 release tgz。与旧仓 steam-mcp-server 相互独立；公网托管 mcp 入口尚未上线，mcp-hosted 支持自行部署。 mcp data market bridge hosted dev 只读 护栏 stdio streamable http 示例安装离线开发包 @steamplus-kit/mcp-dev（bin: steamplus-mcp-dev）；其余 4 个 tgz 见同一 release javascript mcp stdio / http 写护栏 零依赖 ai 与开发者基建 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steam-mcp-suite" target="_blank" rel="noopener noreferrer" title="steam-mcp-suite">steam-mcp-suite</a></h3><span class="badge badge-cat" title="AI 与开发者基建">AI 基建</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="官方 MCP 服务矩阵：数据、行情计算、写护栏、自托管 HTTP 网关与离线开发 5 包
+
+按边界拆分的 5 个零依赖 MCP 包（@steamplus-kit/mcp-data 20 只读工具、mcp-market 7 个行情/手续费/汇率工具、mcp-bridge 9 个 L0–L2 分级写护栏工具、mcp-hosted 20 工具 Streamable HTTP 服务、mcp-dev 8 个离线开发工具），全部附 .d.ts 与 Release tgz。与旧仓 steam-mcp-server 相互独立；公网托管 MCP 入口尚未上线，mcp-hosted 支持自行部署。">官方 MCP 服务矩阵：数据、行情计算、写护栏、自托管 HTTP 网关与离线开发 5 包</p>
+          <div class="pc-tags"><span class="pc-tag">MCP</span><span class="pc-tag">stdio / HTTP</span><span class="pc-tag">写护栏</span><span class="pc-tag">零依赖</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="npm install -g https://github.com/steamplus-kit/steam-mcp-suite/releases/download/v0.1.0/steamplus-mcp-dev-0.1.0.tgz
+
+说明：示例安装离线开发包 @steamplus-kit/mcp-dev（bin: steamplus-mcp-dev）；其余 4 个 tgz 见同一 Release"><span class="pc-prompt" aria-hidden="true">$</span><code>npm install -g https://github.com/steamplus-kit/steam-mcp-suite/releases/download/v0.1.0/steamplus-mcp-dev-0.1.0.tgz</code><button type="button" class="pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/steam-mcp-suite/releases/download/v0.1.0/steamplus-mcp-dev-0.1.0.tgz" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steam-mcp-suite" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steam-mcp-suite"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/steam-mcp-suite/releases/download/v0.1.0/steamplus-mcp-dev-0.1.0.tgz" title="复制命令：npm install -g https://github.com/steamplus-kit/steam-mcp-suite/releases/download/v0.1.0/steamplus-mcp-dev-0.1.0.tgz" aria-label="复制安装命令">复制命令</button><a class="pc-btn-sub" href="https://steamplus.cn/vision/#mcp" target="_blank" rel="noopener noreferrer" title="MCP 矩阵介绍">MCP 矩阵介绍</a></div>
+      </article>
+      <article class="product-card" id="steamplus-skills" data-category="ai" data-search="steamplus-skills 官方 agent skills 矩阵：6 套 specs 规约 + 8 个可用 skill（另 12 个占位） 遵循 skill.md 规范教编码 ai「造」steam 工具、「用」steam 数据。首批 8 个 skill（status: ready）含参考资料、可执行脚本与各 3 条评测用例，由 ci 打包为独立 zip 配 sha256 清单；其余 12 个目录已建骨架占位陆续实现。内置 skills-registry.json 与 specs-registry.json 机器可读索引。 skills agent skill specs claude cursor codebuddy workbuddy 规约 需已安装 spx cli；也可从 steamplus-skills v0.1.0 release 下载 zip 解压到对应 agent 的 skills/&lt;id&gt;/ 目录 javascript agent skills specs skill.md evals ai 与开发者基建 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steamplus-skills" target="_blank" rel="noopener noreferrer" title="steamplus-skills">steamplus-skills</a></h3><span class="badge badge-cat" title="AI 与开发者基建">AI 基建</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span><span class="badge badge-p0" title="P0 优先里程碑">P0</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="官方 Agent Skills 矩阵：6 套 Specs 规约 + 8 个可用 Skill（另 12 个占位）
+
+遵循 SKILL.md 规范教编码 AI「造」Steam 工具、「用」Steam 数据。首批 8 个 Skill（status: ready）含参考资料、可执行脚本与各 3 条评测用例，由 CI 打包为独立 zip 配 SHA256 清单；其余 12 个目录已建骨架占位陆续实现。内置 skills-registry.json 与 specs-registry.json 机器可读索引。">官方 Agent Skills 矩阵：6 套 Specs 规约 + 8 个可用 Skill（另 12 个占位）</p>
+          <div class="pc-tags"><span class="pc-tag">Agent Skills</span><span class="pc-tag">Specs</span><span class="pc-tag">SKILL.md</span><span class="pc-tag">Evals</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="spx skill install steamplus-userscript-creator --agent cursor
+
+说明：需已安装 spx CLI；也可从 steamplus-skills v0.1.0 Release 下载 zip 解压到对应 Agent 的 skills/&lt;id&gt;/ 目录"><span class="pc-prompt" aria-hidden="true">$</span><code>spx skill install steamplus-userscript-creator --agent cursor</code><button type="button" class="pc-copy" data-copy-text="spx skill install steamplus-userscript-creator --agent cursor" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steamplus-skills" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steamplus-skills"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="spx skill install steamplus-userscript-creator --agent cursor" title="复制命令：spx skill install steamplus-userscript-creator --agent cursor" aria-label="复制安装命令">复制命令</button><a class="pc-btn-sub" href="https://steamplus.cn/vision/#skills" target="_blank" rel="noopener noreferrer" title="Skills 矩阵介绍">Skills 矩阵介绍</a></div>
+      </article>
+      <article class="product-card" id="steam-context" data-category="ai" data-search="steam-context steam 开发者上下文知识库：api/dom 规约、6 套 specs、选择器字典与 llms.txt 面向开发者与编码 ai 的单一事实源，包含 steamlive 开放 api 与 steam 官方接口规约（价格单位、cors 与限流退避）、商店/社区/市场 dom 锚点与 spa 生命周期指南、机器可读 endpoints.json 与 dom-selectors.json，以及标准 llms.txt 索引。release v1.0.0 提供离线 zip 快照。 context llms 规约 文档 dom api specs 知识库 llms.txt 为 ai 渐进式阅读入口索引；也可 git clone 仓库或下载 release steam-context-1.0.0.zip 离线使用 javascript llms.txt specs dom 字典 ai 上下文 ai 与开发者基建 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steam-context" target="_blank" rel="noopener noreferrer" title="steam-context">steam-context</a></h3><span class="badge badge-cat" title="AI 与开发者基建">AI 基建</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="Steam 开发者上下文知识库：API/DOM 规约、6 套 Specs、选择器字典与 llms.txt
+
+面向开发者与编码 AI 的单一事实源，包含 SteamLive 开放 API 与 Steam 官方接口规约（价格单位、CORS 与限流退避）、商店/社区/市场 DOM 锚点与 SPA 生命周期指南、机器可读 endpoints.json 与 dom-selectors.json，以及标准 llms.txt 索引。Release v1.0.0 提供离线 zip 快照。">Steam 开发者上下文知识库：API/DOM 规约、6 套 Specs、选择器字典与 llms.txt</p>
+          <div class="pc-tags"><span class="pc-tag">llms.txt</span><span class="pc-tag">Specs</span><span class="pc-tag">DOM 字典</span><span class="pc-tag">AI 上下文</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="curl -fsSLO https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt
+
+说明：llms.txt 为 AI 渐进式阅读入口索引；也可 git clone 仓库或下载 Release steam-context-1.0.0.zip 离线使用"><span class="pc-prompt" aria-hidden="true">$</span><code>curl -fsSLO https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt</code><button type="button" class="pc-copy" data-copy-text="curl -fsSLO https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steam-context" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steam-context"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="curl -fsSLO https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt" title="复制命令：curl -fsSLO https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt" aria-label="复制安装命令">复制命令</button><a class="pc-btn-sub" href="https://raw.githubusercontent.com/steamplus-kit/steam-context/main/llms.txt" target="_blank" rel="noopener noreferrer" title="在线 llms.txt">在线 llms.txt</a></div>
+      </article>
+      <article class="product-card" id="steamplus-npm" data-category="ai" data-search="steamplus-npm @steamplus-kit npm 包族仓：@steamplus-kit/sdk 与 mcp-kit 零依赖工具包 steamplus 官方 npm 包族 monorepo，统一采用组织 scope @steamplus-kit（旧 @steamplus scope 已弃用）。当前包含 @steamplus-kit/sdk（12 个 steam / steamlive 数据方法、createsteamsdk 与完整 .d.ts）与 @steamplus-kit/mcp-kit（stdio json-rpc、streamable http、schema 校验、限流超时）。通过 github release .tgz 分发，npm registry 采用 oidc trusted publishing 流程推进上架。 npm sdk mcp-kit package monorepo steamplus-kit tgz 示例安装 @steamplus-kit/sdk；@steamplus-kit/mcp-kit 对应 steamplus-mcp-kit-0.1.0.tgz javascript @steamplus-kit sdk mcp-kit ai 与开发者基建 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steamplus-npm" target="_blank" rel="noopener noreferrer" title="steamplus-npm">steamplus-npm</a></h3><span class="badge badge-cat" title="AI 与开发者基建">AI 基建</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="@steamplus-kit npm 包族仓：@steamplus-kit/sdk 与 mcp-kit 零依赖工具包
+
+SteamPlus 官方 npm 包族 monorepo，统一采用组织 scope @steamplus-kit（旧 @steamplus scope 已弃用）。当前包含 @steamplus-kit/sdk（12 个 Steam / SteamLive 数据方法、createSteamSdk 与完整 .d.ts）与 @steamplus-kit/mcp-kit（stdio JSON-RPC、Streamable HTTP、Schema 校验、限流超时）。通过 GitHub Release .tgz 分发，npm registry 采用 OIDC Trusted Publishing 流程推进上架。">@steamplus-kit npm 包族仓：@steamplus-kit/sdk 与 mcp-kit 零依赖工具包</p>
+          <div class="pc-tags"><span class="pc-tag">@steamplus-kit</span><span class="pc-tag">SDK</span><span class="pc-tag">mcp-kit</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="npm install https://github.com/steamplus-kit/steamplus-npm/releases/download/v0.1.0/steamplus-sdk-0.1.0.tgz
+
+说明：示例安装 @steamplus-kit/sdk；@steamplus-kit/mcp-kit 对应 steamplus-mcp-kit-0.1.0.tgz"><span class="pc-prompt" aria-hidden="true">$</span><code>npm install https://github.com/steamplus-kit/steamplus-npm/releases/download/v0.1.0/steamplus-sdk-0.1.0.tgz</code><button type="button" class="pc-copy" data-copy-text="npm install https://github.com/steamplus-kit/steamplus-npm/releases/download/v0.1.0/steamplus-sdk-0.1.0.tgz" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steamplus-npm" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steamplus-npm"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="npm install https://github.com/steamplus-kit/steamplus-npm/releases/download/v0.1.0/steamplus-sdk-0.1.0.tgz" title="复制命令：npm install https://github.com/steamplus-kit/steamplus-npm/releases/download/v0.1.0/steamplus-sdk-0.1.0.tgz" aria-label="复制安装命令">复制命令</button></div>
       </article>
       <article class="product-card" id="steam-price-alert" data-category="deals" data-search="steam-price-alert 基于 steamlive 的促销 / 降价 / 免费游戏订阅推送服务 支持 telegram bot、discord webhook 与 rss 三种触达渠道，可按愿望单、心理价位阈值或历史低价条件精准订阅。底层直接复用 steam-sdk 统一数据层与 steamlive 促销源；订阅门户与公开 rss（deals / free / low）已上线可直接订阅，自建服务用 docker compose 一键启动。 降价 推送 折扣 史低 telegram discord rss 愿望单 bot  javascript node.js telegram bot discord rss steam-sdk 促销与推送 mit">
         <div class="pc-head">
@@ -326,6 +415,22 @@ Go 编写的单文件命令行工具，覆盖价格与历史低价查询、库�
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/homebrew-tap" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：homebrew-tap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="brew tap steamplus-kit/tap" title="复制命令：brew tap steamplus-kit/tap" aria-label="复制安装命令">复制命令</button></div>
       </article>
+      <article class="product-card" id="steamkit-market-api" data-category="community" data-search="steamkit-market-api steamkit.cn 机器投稿接口源码：bearer 鉴权、两步上传、仅入待审核队列 面向 spx publish / ci 的服务端机器投稿接口（post /api/dev/submissions）：bearer token 只存 sha-256 摘要、按 token 限流、ssrf 白名单、zip 路径穿越与压缩炸弹校验，支持 json 建单与二进制附件两步提交。安全边界明确：所有投稿一律进入现有后台人工待审核队列（pending_review），绝不自动上架。 market api 投稿 审核 spx token steamkit 接口 需开发者专属 bearer token（由服务端工具签发）；未经 token 自检接口返回 401 javascript 机器投稿 bearer token 人工审核 分发与社区 ">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steamkit-market-api" target="_blank" rel="noopener noreferrer" title="steamkit-market-api">steamkit-market-api</a></h3><span class="badge badge-cat" title="分发与社区">分发社区</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="steamkit.cn 机器投稿接口源码：Bearer 鉴权、两步上传、仅入待审核队列
+
+面向 spx publish / CI 的服务端机器投稿接口（POST /api/dev/submissions）：Bearer Token 只存 SHA-256 摘要、按 Token 限流、SSRF 白名单、zip 路径穿越与压缩炸弹校验，支持 JSON 建单与二进制附件两步提交。安全边界明确：所有投稿一律进入现有后台人工待审核队列（pending_review），绝不自动上架。">steamkit.cn 机器投稿接口源码：Bearer 鉴权、两步上传、仅入待审核队列</p>
+          <div class="pc-tags"><span class="pc-tag">机器投稿</span><span class="pc-tag">Bearer Token</span><span class="pc-tag">人工审核</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="git clone https://github.com/steamplus-kit/steamkit-market-api.git
+
+说明：需开发者专属 Bearer Token（由服务端工具签发）；未经 Token 自检接口返回 401"><span class="pc-prompt" aria-hidden="true">$</span><code>git clone https://github.com/steamplus-kit/steamkit-market-api.git</code><button type="button" class="pc-copy" data-copy-text="git clone https://github.com/steamplus-kit/steamkit-market-api.git" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steamkit-market-api" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steamkit-market-api"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="git clone https://github.com/steamplus-kit/steamkit-market-api.git" title="复制命令：git clone https://github.com/steamplus-kit/steamkit-market-api.git" aria-label="复制安装命令">复制命令</button></div>
+      </article>
       <article class="product-card" id="steam-scriptcat-scripts" data-category="scripts" data-search="steam-scriptcat-scripts steam 用户脚本合集：兼容 scriptcat、tampermonkey 与 greasyfork 收录 steamplus 生态数十款开箱即用的用户脚本，涵盖评测编辑器、家庭库分析、商店增强与社区工具。每个脚本独立目录与版本号管理，可通过脚本管理器直接拖拽安装。 油猴 脚本猫 用户脚本 scripts greasyfork  javascript userscript scriptcat tampermonkey mit 脚本与数据底座 mit">
         <div class="pc-head">
           <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steam-scriptcat-scripts" target="_blank" rel="noopener noreferrer" title="steam-scriptcat-scripts">steam-scriptcat-scripts</a></h3><span class="badge badge-cat" title="脚本与数据底座">脚本数据</span></div>
@@ -351,6 +456,22 @@ Go 编写的单文件命令行工具，覆盖价格与历史低价查询、库�
           <div class="pc-tags"><span class="pc-tag">Node.js</span><span class="pc-tag">SQLite</span><span class="pc-tag">促销聚合</span><span class="pc-tag">零依赖</span></div>
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steamlive-site" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steamlive-site"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><a class="pc-btn-sub" href="https://steamvault.cn/" target="_blank" rel="noopener noreferrer" title="在线体验">在线体验</a></div>
+      </article>
+      <article class="product-card" id="steamlive-api" data-category="deals" data-search="steamlive-api steamlive 开放开发者 api 网关源码：key 鉴权、配额限流、cors 与快照缓存 零第三方运行时依赖的 node.js 网关服务（mit）：api key 仅存哈希摘要、分钟/日/并发三层配额、精确 cors origin 白名单（绝不开 credentials）、etag 与快照缓存/陈旧降级，支持可选边缘中转 x-relay-token 隔离上游。公网域名 api.steamvault.cn 已在部署联调（https 子域证书收尾中），当前可自托管运行。 api 网关 steamlive open api key 配额 cors etag 缓存 安装后运行 steamlive-api（默认 127.0.0.1:19010）；离线体验可设 fixture_mode=1 与本地 admin_token / key_hash_pepper javascript api 网关 api key cors 零依赖 促销与推送 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steamlive-api" target="_blank" rel="noopener noreferrer" title="steamlive-api">steamlive-api</a></h3><span class="badge badge-cat" title="促销与推送">促销推送</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="SteamLive 开放开发者 API 网关源码：Key 鉴权、配额限流、CORS 与快照缓存
+
+零第三方运行时依赖的 Node.js 网关服务（MIT）：API Key 仅存哈希摘要、分钟/日/并发三层配额、精确 CORS Origin 白名单（绝不开 credentials）、ETag 与快照缓存/陈旧降级，支持可选边缘中转 X-Relay-Token 隔离上游。公网域名 api.steamvault.cn 已在部署联调（HTTPS 子域证书收尾中），当前可自托管运行。">SteamLive 开放开发者 API 网关源码：Key 鉴权、配额限流、CORS 与快照缓存</p>
+          <div class="pc-tags"><span class="pc-tag">API 网关</span><span class="pc-tag">API Key</span><span class="pc-tag">CORS</span><span class="pc-tag">零依赖</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="npm install -g https://github.com/steamplus-kit/steamlive-api/releases/download/v0.1.0/steamplus-steamlive-api-0.1.0.tgz
+
+说明：安装后运行 steamlive-api（默认 127.0.0.1:19010）；离线体验可设 FIXTURE_MODE=1 与本地 ADMIN_TOKEN / KEY_HASH_PEPPER"><span class="pc-prompt" aria-hidden="true">$</span><code>npm install -g https://github.com/steamplus-kit/steamlive-api/releases/download/v0.1.0/steamplus-steamlive-api-0.1.0.tgz</code><button type="button" class="pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/steamlive-api/releases/download/v0.1.0/steamplus-steamlive-api-0.1.0.tgz" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steamlive-api" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steamlive-api"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="npm install -g https://github.com/steamplus-kit/steamlive-api/releases/download/v0.1.0/steamplus-steamlive-api-0.1.0.tgz" title="复制命令：npm install -g https://github.com/steamplus-kit/steamlive-api/releases/download/v0.1.0/steamplus-steamlive-api-0.1.0.tgz" aria-label="复制安装命令">复制命令</button></div>
       </article>
       <article class="product-card" id="steam-ai-agent" data-category="ai" data-search="steam-ai-agent 嵌入 steam 商店与社区的侧边栏 ai 对话智能体用户脚本 把 steam 实时数据、本机脚本缓存与通用大模型工具调用串联起来，支持 deepseek、智谱 glm、kimi、通义千问等多模型切换与图片视觉理解。支持通过本地 mcp 服务桥供外部 agent 调用本脚本能力。 ai 智能体 大模型 对话 助手 llm  javascript ai agent llm mcp bridge userscript ai 与开发者基建 ">
         <div class="pc-head">
@@ -443,7 +564,7 @@ Go 编写的单文件命令行工具，覆盖价格与历史低价查询、库�
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steam-tidy" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steam-tidy"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><a class="pc-btn-sub" href="https://steamkit.cn/scripts/steam-tidy" target="_blank" rel="noopener noreferrer" title="脚本详情">脚本详情</a></div>
       </article>
-      <article class="product-card" id="steam-namespace" data-category="scripts" data-search="steam-namespace 用户脚本共享库与数据分发仓（@require / @resource） 为脚本合集提供通过 cdn 分发的共享 js 库、数据索引与 ai 提示词模板，涵盖绝版清单、游戏库中文名索引、挂刀比价、hltb 与 epic 免费数据。脚本作者通过 jsdelivr 引用即可即插即用。 namespace 依赖 数据 共享库 require  javascript cdn jsdelivr 数据分发 共享库 脚本与数据底座 ">
+      <article class="product-card" id="steam-namespace" data-category="scripts" data-search="steam-namespace 用户脚本共享库与数据分发仓（@require / @resource） 为脚本合集提供通过 cdn 分发的共享 js 库、数据索引与 ai 提示词模板，涵盖绝版清单、游戏库中文名索引、挂刀比价、hltb 与 epic 免费数据。脚本作者通过 jsdelivr 引用即可即插即用；如需固定版本 tag、sri 哈希与 .d.ts 类型声明，请搭配使用 steam-namespace-dist 版本化分发仓。 namespace 依赖 数据 共享库 require  javascript cdn jsdelivr 数据分发 共享库 脚本与数据底座 ">
         <div class="pc-head">
           <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steam-namespace" target="_blank" rel="noopener noreferrer" title="steam-namespace">steam-namespace</a></h3><span class="badge badge-cat" title="脚本与数据底座">脚本数据</span></div>
           <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span></div>
@@ -451,10 +572,26 @@ Go 编写的单文件命令行工具，覆盖价格与历史低价查询、库�
         <div class="pc-body">
           <p class="pc-tagline" title="用户脚本共享库与数据分发仓（@require / @resource）
 
-为脚本合集提供通过 CDN 分发的共享 JS 库、数据索引与 AI 提示词模板，涵盖绝版清单、游戏库中文名索引、挂刀比价、HLTB 与 Epic 免费数据。脚本作者通过 jsDelivr 引用即可即插即用。">用户脚本共享库与数据分发仓（@require / @resource）</p>
+为脚本合集提供通过 CDN 分发的共享 JS 库、数据索引与 AI 提示词模板，涵盖绝版清单、游戏库中文名索引、挂刀比价、HLTB 与 Epic 免费数据。脚本作者通过 jsDelivr 引用即可即插即用；如需固定版本 tag、SRI 哈希与 .d.ts 类型声明，请搭配使用 steam-namespace-dist 版本化分发仓。">用户脚本共享库与数据分发仓（@require / @resource）</p>
           <div class="pc-tags"><span class="pc-tag">CDN</span><span class="pc-tag">jsDelivr</span><span class="pc-tag">数据分发</span><span class="pc-tag">共享库</span></div>
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steam-namespace" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steam-namespace"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a></div>
+      </article>
+      <article class="product-card" id="steam-namespace-dist" data-category="scripts" data-search="steam-namespace-dist steam-namespace 版本化分发镜像：固定 tag + sri 哈希 + 完整 .d.ts 类型 上游 steam-namespace 的版本化分发与 typescript 类型镜像：5 个共享库（hub-relay、saa-auth、saa-game-news、saa-search、sglv-plugin-host）锁定上游 commit 提供可复现构建（其中 hub-relay 默认基地址公开补丁为安全关闭），附 manifest.json 与 sha384 sri 哈希，杜绝 @main 引用漂移。支持 npx 一键打印带 sri 的 @require 行。 namespace dist sri d.ts types 类型 版本锁定 require cdn 安装后执行 npx steamplus-namespace-require 打印带 sha384 sri 的固定 tag @require 链接 javascript jsdelivr sri typescript 版本锁定 脚本与数据底座 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steam-namespace-dist" target="_blank" rel="noopener noreferrer" title="steam-namespace-dist">steam-namespace-dist</a></h3><span class="badge badge-cat" title="脚本与数据底座">脚本数据</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="steam-namespace 版本化分发镜像：固定 tag + SRI 哈希 + 完整 .d.ts 类型
+
+上游 steam-namespace 的版本化分发与 TypeScript 类型镜像：5 个共享库（hub-relay、saa-auth、saa-game-news、saa-search、sglv-plugin-host）锁定上游 commit 提供可复现构建（其中 hub-relay 默认基地址公开补丁为安全关闭），附 manifest.json 与 sha384 SRI 哈希，杜绝 @main 引用漂移。支持 npx 一键打印带 SRI 的 @require 行。">steam-namespace 版本化分发镜像：固定 tag + SRI 哈希 + 完整 .d.ts 类型</p>
+          <div class="pc-tags"><span class="pc-tag">jsDelivr</span><span class="pc-tag">SRI</span><span class="pc-tag">TypeScript</span><span class="pc-tag">版本锁定</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="npm install -D https://github.com/steamplus-kit/steam-namespace-dist/releases/download/v1.0.0/steamplus-steam-namespace-1.0.0.tgz
+
+说明：安装后执行 npx steamplus-namespace-require 打印带 sha384 SRI 的固定 tag @require 链接"><span class="pc-prompt" aria-hidden="true">$</span><code>npm install -D https://github.com/steamplus-kit/steam-namespace-dist/releases/download/v1.0.0/steamplus-steam-namespace-1.0.0.tgz</code><button type="button" class="pc-copy" data-copy-text="npm install -D https://github.com/steamplus-kit/steam-namespace-dist/releases/download/v1.0.0/steamplus-steam-namespace-1.0.0.tgz" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steam-namespace-dist" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steam-namespace-dist"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="npm install -D https://github.com/steamplus-kit/steam-namespace-dist/releases/download/v1.0.0/steamplus-steam-namespace-1.0.0.tgz" title="复制命令：npm install -D https://github.com/steamplus-kit/steam-namespace-dist/releases/download/v1.0.0/steamplus-steam-namespace-1.0.0.tgz" aria-label="复制安装命令">复制命令</button><a class="pc-btn-sub" href="https://cdn.jsdelivr.net/gh/steamplus-kit/steam-namespace-dist@v1.0.0/manifest.json" target="_blank" rel="noopener noreferrer" title="manifest.json">manifest.json</a></div>
       </article>
       <article class="product-card" id="steam-python-tools" data-category="ai" data-search="steam-python-tools 面向日常 steam 使用的实用 python 命令行工具箱 涵盖 itad 价格分析、steamdb 本地 html 表格转 csv、云存储冗余清理、steamgriddb 封面下载、下架/禁售列表抓取与游戏库时长统计。纯命令行、零硬编码密钥，其核心解析能力正逐步汇入统一 sdk。 python 脚本 工具 爬虫 价格分析 steamdb  python python cli itad steamgriddb ai 与开发者基建 mit">
         <div class="pc-head">
@@ -561,20 +698,36 @@ Steam 只保存累计时长总数，steam-insight 在本机补出每次游玩的
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/gamevault-nsgo-client" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：gamevault-nsgo-client"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a></div>
       </article>
-      <article class="product-card" id=".github" data-category="community" data-search=".github steamplus-kit github 组织主页与社区健康文件仓 托管组织 profile readme、roadmap 产品路线图与跨仓库通用社区规范文件。想了解 steamplus 从单点扩展走向统一数据底座、mcp 与 cli 矩阵的整体演进方向，从这里开始阅读。 roadmap 路线图 profile 社区   社区 roadmap 组织主页 分发与社区 ">
+      <article class="product-card" id="spx-publish-action" data-category="community" data-search="spx-publish-action github 发布 action：封装 spx lint / test / build 门禁并自动发布 release 轻量 composite action，在 runner 上调用 spx 执行 lint、test（权限/契约检查与 node --test）、版本一致性校验与确定性构建（含 sha256sums.txt），随后幂等创建或更新 github release 并回验公网资产。市场侧生成投稿草稿（publish-market），支持 draft 与 prerelease，所有输入经环境变量传递防脚本注入。 action github actions release ci spx publish 自动化 release tag 须为 v&lt;工程版本&gt;（如 v0.1.0）；需 permissions: contents: write javascript github actions spx ci/cd 自动发布 分发与社区 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/spx-publish-action" target="_blank" rel="noopener noreferrer" title="spx-publish-action">spx-publish-action</a></h3><span class="badge badge-cat" title="分发与社区">分发社区</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="GitHub 发布 Action：封装 spx lint / test / build 门禁并自动发布 Release
+
+轻量 composite Action，在 Runner 上调用 spx 执行 lint、test（权限/契约检查与 node --test）、版本一致性校验与确定性构建（含 SHA256SUMS.txt），随后幂等创建或更新 GitHub Release 并回验公网资产。市场侧生成投稿草稿（publish-market），支持 draft 与 prerelease，所有输入经环境变量传递防脚本注入。">GitHub 发布 Action：封装 spx lint / test / build 门禁并自动发布 Release</p>
+          <div class="pc-tags"><span class="pc-tag">GitHub Actions</span><span class="pc-tag">spx</span><span class="pc-tag">CI/CD</span><span class="pc-tag">自动发布</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="uses: steamplus-kit/spx-publish-action@v1
+
+说明：Release tag 须为 v&lt;工程版本&gt;（如 v0.1.0）；需 permissions: contents: write"><span class="pc-prompt" aria-hidden="true">$</span><code>uses: steamplus-kit/spx-publish-action@v1</code><button type="button" class="pc-copy" data-copy-text="uses: steamplus-kit/spx-publish-action@v1" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/spx-publish-action" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：spx-publish-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="uses: steamplus-kit/spx-publish-action@v1" title="复制命令：uses: steamplus-kit/spx-publish-action@v1" aria-label="复制安装命令">复制命令</button></div>
+      </article>
+      <article class="product-card" id=".github" data-category="community" data-search=".github steamplus-kit github 组织主页、路线图与生态蓝图仓 托管组织 profile readme、roadmap 产品路线图与 ecosystem-vision 生态愿景蓝图，帮助贡献者了解 steamplus 从单点扩展走向统一数据底座、mcp 与开发者工具链的整体演进方向。 roadmap 路线图 profile 社区   社区 roadmap 组织主页 分发与社区 ">
         <div class="pc-head">
           <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/.github" target="_blank" rel="noopener noreferrer" title=".github">.github</a></h3><span class="badge badge-cat" title="分发与社区">分发社区</span></div>
           <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#8ba5c4" aria-hidden="true"></span>多语言</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span></div>
         </div>
         <div class="pc-body">
-          <p class="pc-tagline" title="steamplus-kit GitHub 组织主页与社区健康文件仓
+          <p class="pc-tagline" title="steamplus-kit GitHub 组织主页、路线图与生态蓝图仓
 
-托管组织 Profile README、ROADMAP 产品路线图与跨仓库通用社区规范文件。想了解 SteamPlus 从单点扩展走向统一数据底座、MCP 与 CLI 矩阵的整体演进方向，从这里开始阅读。">steamplus-kit GitHub 组织主页与社区健康文件仓</p>
+托管组织 Profile README、ROADMAP 产品路线图与 ECOSYSTEM-VISION 生态愿景蓝图，帮助贡献者了解 SteamPlus 从单点扩展走向统一数据底座、MCP 与开发者工具链的整体演进方向。">steamplus-kit GitHub 组织主页、路线图与生态蓝图仓</p>
           <div class="pc-tags"><span class="pc-tag">社区</span><span class="pc-tag">ROADMAP</span><span class="pc-tag">组织主页</span></div>
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/.github" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：.github"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a></div>
       </article>
-      <article class="product-card" id="steamplus-site" data-category="community" data-search="steamplus-site steamplus 官方网站（steamplus.cn）纯静态源码仓 包含星核破晓开场动画与行星环绕首页、帮助中心、问题反馈生成器与开源产品生态索引页。零构建依赖的纯 html/css/javascript 实现，可直接部署到任意静态 web 服务器。 官网 网站 静态 site 主页  html html css 纯静态 官网 分发与社区 ">
+      <article class="product-card" id="steamplus-site" data-category="community" data-search="steamplus-site steamplus 官方网站（steamplus.cn）纯静态源码仓 包含星核破晓开场动画与行星环绕首页、开源生态索引页（/products/）、开发者生态愿景页（/vision/）、帮助中心与问题反馈页。零构建依赖的纯 html/css/javascript 实现，可直接部署到任意静态 web 服务器。 官网 网站 静态 site 主页  html html css 纯静态 官网 分发与社区 ">
         <div class="pc-head">
           <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/steamplus-site" target="_blank" rel="noopener noreferrer" title="steamplus-site">steamplus-site</a></h3><span class="badge badge-cat" title="分发与社区">分发社区</span></div>
           <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#fb7185" aria-hidden="true"></span>HTML</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span></div>
@@ -582,10 +735,58 @@ Steam 只保存累计时长总数，steam-insight 在本机补出每次游玩的
         <div class="pc-body">
           <p class="pc-tagline" title="SteamPlus 官方网站（steamplus.cn）纯静态源码仓
 
-包含星核破晓开场动画与行星环绕首页、帮助中心、问题反馈生成器与开源产品生态索引页。零构建依赖的纯 HTML/CSS/JavaScript 实现，可直接部署到任意静态 Web 服务器。">SteamPlus 官方网站（steamplus.cn）纯静态源码仓</p>
+包含星核破晓开场动画与行星环绕首页、开源生态索引页（/products/）、开发者生态愿景页（/vision/）、帮助中心与问题反馈页。零构建依赖的纯 HTML/CSS/JavaScript 实现，可直接部署到任意静态 Web 服务器。">SteamPlus 官方网站（steamplus.cn）纯静态源码仓</p>
           <div class="pc-tags"><span class="pc-tag">CSS</span><span class="pc-tag">纯静态</span><span class="pc-tag">官网</span></div>
         </div>
         <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/steamplus-site" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：steamplus-site"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><a class="pc-btn-sub" href="https://steamplus.cn/" target="_blank" rel="noopener noreferrer" title="访问官网">访问官网</a></div>
+      </article>
+      <article class="product-card" id="template-userscript" data-category="templates" data-search="template-userscript 官方用户脚本 github 模板：接入 spx、ci 检查与自动 release 流水线 github template 官方样板（窄匹配 steam 商店 app 页面、@grant none），包含 steamplus.config.json、tests/、ci 工作流与调用 spx-publish-action 的 release 工作流。既可网页点击 use this template，也可用 spx init --from-github 拉取并自动改写项目名与注入开发 skill。 template userscript 模板 脚手架 spx 油猴 需已安装 spx cli（v0.1.1）；模板仓已开启 github is_template 标记 javascript template userscript spx 模板与脚手架 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/template-userscript" target="_blank" rel="noopener noreferrer" title="template-userscript">template-userscript</a></h3><span class="badge badge-cat" title="模板与脚手架">模板工具</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="官方用户脚本 GitHub 模板：接入 spx、CI 检查与自动 Release 流水线
+
+GitHub Template 官方样板（窄匹配 Steam 商店 app 页面、@grant none），包含 steamplus.config.json、tests/、CI 工作流与调用 spx-publish-action 的 Release 工作流。既可网页点击 Use this template，也可用 spx init --from-github 拉取并自动改写项目名与注入开发 Skill。">官方用户脚本 GitHub 模板：接入 spx、CI 检查与自动 Release 流水线</p>
+          <div class="pc-tags"><span class="pc-tag">Template</span><span class="pc-tag">Userscript</span><span class="pc-tag">spx</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="spx init my-steam-tool --from-github --template userscript
+
+说明：需已安装 spx CLI（v0.1.1）；模板仓已开启 GitHub is_template 标记"><span class="pc-prompt" aria-hidden="true">$</span><code>spx init my-steam-tool --from-github --template userscript</code><button type="button" class="pc-copy" data-copy-text="spx init my-steam-tool --from-github --template userscript" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/template-userscript" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：template-userscript"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="spx init my-steam-tool --from-github --template userscript" title="复制命令：spx init my-steam-tool --from-github --template userscript" aria-label="复制安装命令">复制命令</button></div>
+      </article>
+      <article class="product-card" id="template-webtool" data-category="templates" data-search="template-webtool 官方纯前端网页工具 github 模板：零构建器静态工程与 spx 打包流水线 github template 官方网页工具样板（纯 html / css / es module，无构建器依赖），打包产出根层含 index.html 的标准 zip 以适配 steamkit.cn 安全规范。内置 dev / lint / test / build 脚本、ci 检查与 release 工作流，支持 spx init --from-github 一键初始化。 template webtool html zip 模板 网页工具 spx 需已安装 spx cli（v0.1.1）；也可在 github 页面点击 use this template 创建 javascript template web tool spx 模板与脚手架 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/template-webtool" target="_blank" rel="noopener noreferrer" title="template-webtool">template-webtool</a></h3><span class="badge badge-cat" title="模板与脚手架">模板工具</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="官方纯前端网页工具 GitHub 模板：零构建器静态工程与 spx 打包流水线
+
+GitHub Template 官方网页工具样板（纯 HTML / CSS / ES Module，无构建器依赖），打包产出根层含 index.html 的标准 zip 以适配 steamkit.cn 安全规范。内置 dev / lint / test / build 脚本、CI 检查与 Release 工作流，支持 spx init --from-github 一键初始化。">官方纯前端网页工具 GitHub 模板：零构建器静态工程与 spx 打包流水线</p>
+          <div class="pc-tags"><span class="pc-tag">Template</span><span class="pc-tag">Web Tool</span><span class="pc-tag">spx</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="spx init my-steam-tool --from-github --template webtool
+
+说明：需已安装 spx CLI（v0.1.1）；也可在 GitHub 页面点击 Use this template 创建"><span class="pc-prompt" aria-hidden="true">$</span><code>spx init my-steam-tool --from-github --template webtool</code><button type="button" class="pc-copy" data-copy-text="spx init my-steam-tool --from-github --template webtool" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/template-webtool" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：template-webtool"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="spx init my-steam-tool --from-github --template webtool" title="复制命令：spx init my-steam-tool --from-github --template webtool" aria-label="复制安装命令">复制命令</button></div>
+      </article>
+      <article class="product-card" id="template-mcp" data-category="templates" data-search="template-mcp 官方 mcp server github 模板：零依赖 stdio 服务骨架与 spx 发布流水线 github template 官方 mcp server 样板（零运行时依赖 stdio json-rpc，实现 initialize / tools/list / tools/call），内置测试、ci 检查与 release 工作流。支持网页 use this template 或通过 spx init --from-github 自动改写包名并注入 mcp 构建 skill。 template mcp server stdio 模板 脚手架 spx 需已安装 spx cli（v0.1.1）；模板输出 mcp 服务器骨架，可用 npm .tgz 打包分发 javascript template mcp spx 模板与脚手架 mit">
+        <div class="pc-head">
+          <div class="pc-title-row"><span class="pc-repo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3 class="pc-name"><a href="https://github.com/steamplus-kit/template-mcp" target="_blank" rel="noopener noreferrer" title="template-mcp">template-mcp</a></h3><span class="badge badge-cat" title="模板与脚手架">模板工具</span></div>
+          <div class="pc-meta"><span class="pc-lang"><span class="lang-dot" style="background:#f1e05a" aria-hidden="true"></span>JavaScript</span><span class="pc-stars" aria-label="0 个 GitHub Stars">★ 0</span><span class="pc-license">MIT</span><div class="pc-badges-inline"><span class="badge badge-new" title="新基建项目">NEW</span></div></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-tagline" title="官方 MCP Server GitHub 模板：零依赖 stdio 服务骨架与 spx 发布流水线
+
+GitHub Template 官方 MCP Server 样板（零运行时依赖 stdio JSON-RPC，实现 initialize / tools/list / tools/call），内置测试、CI 检查与 Release 工作流。支持网页 Use this template 或通过 spx init --from-github 自动改写包名并注入 MCP 构建 Skill。">官方 MCP Server GitHub 模板：零依赖 stdio 服务骨架与 spx 发布流水线</p>
+          <div class="pc-tags"><span class="pc-tag">Template</span><span class="pc-tag">MCP</span><span class="pc-tag">spx</span></div>
+          <div class="pc-cmd-wrap"><div class="pc-cmd" title="spx init my-steam-tool --from-github --template mcp
+
+说明：需已安装 spx CLI（v0.1.1）；模板输出 MCP 服务器骨架，可用 npm .tgz 打包分发"><span class="pc-prompt" aria-hidden="true">$</span><code>spx init my-steam-tool --from-github --template mcp</code><button type="button" class="pc-copy" data-copy-text="spx init my-steam-tool --from-github --template mcp" aria-label="复制命令">复制</button></div></div>
+        </div>
+        <div class="pc-actions"><a class="pc-btn-main" href="https://github.com/steamplus-kit/template-mcp" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：template-mcp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>源码仓库</span></a><button type="button" class="pc-btn-sub pc-quick-cmd pc-copy" data-copy-text="spx init my-steam-tool --from-github --template mcp" title="复制命令：spx init my-steam-tool --from-github --template mcp" aria-label="复制安装命令">复制命令</button></div>
       </article>
       </div>
 
@@ -600,26 +801,28 @@ Steam 只保存累计时长总数，steam-insight 在本机补出每次游玩的
     <section class="roadmap-section" id="roadmap" aria-labelledby="roadmapTitle">
       <div class="section-head">
         <div class="section-kicker">ROADMAP &amp; COMMUNITY · 路线图与共建</div>
-        <h2 id="roadmapTitle">下一步，一起把生态补齐</h2>
-        <p>团队正按统一路线图推进底层数据收敛与开发者体验升级。每个仓库的 <code>homepage</code> 均可指回本页对应锚点（<code>https://steamplus.cn/products/#仓库名</code>），形成双向导航。</p>
+        <h2 id="roadmapTitle">基座已落地，继续补齐开放边界</h2>
+        <p>下方左侧为已开源可用的核心闭环，右侧为下一阶段持续推进的开放目标。每个仓库的 <code>homepage</code> 均可指回本页对应锚点（<code>https://steamplus.cn/products/#仓库名</code>），形成双向导航；详细愿景见 <a href="/vision/">生态愿景页</a>。</p>
       </div>
       <div class="roadmap-grid">
         <div class="rm-card rm-p0">
-          <span class="rm-tag">P0 · 核心闭环</span>
-          <h3>促销触达与 AI 工具化</h3>
+          <span class="rm-tag">已开源 · 核心闭环可用</span>
+          <h3>从数据底座到开发者工具链</h3>
           <ul>
-            <li><strong><a href="#steam-price-alert">steam-price-alert</a></strong>：基于 SteamLive 的多渠道订阅推送（Telegram / Discord / RSS）。</li>
-            <li><strong><a href="#steam-mcp-server">steam-mcp-server</a></strong>：让 Claude / Cursor 等 AI Agent 直接查询 Steam 数据与家庭库。</li>
-            <li><strong>官网生态索引页</strong>：全部公开仓库一站式索引与固定锚点目录（本页）。</li>
+            <li><strong><a href="#steam-sdk">steam-sdk</a></strong> + <strong><a href="#steamplus-npm">steamplus-npm</a></strong>：三语言统一 SDK 与 <code>@steamplus-kit</code> 包族（Release tgz 直装）。</li>
+            <li><strong><a href="#spx">spx</a></strong> + <strong><a href="#template-userscript">三类官方模板</a></strong> + <strong><a href="#spx-publish-action">spx-publish-action</a></strong>：脚手架、本地测试与 GitHub Release 自动发布。</li>
+            <li><strong><a href="#steamplus-skills">steamplus-skills</a></strong>（首批 8 个可用 Skill + 6 套 Specs）与 <strong><a href="#steam-mcp-suite">steam-mcp-suite</a></strong>（5 个 MCP 安装包）。</li>
+            <li><strong><a href="#steam-price-alert">steam-price-alert</a></strong> 与 <strong><a href="#steam-mcp-server">steam-mcp-server</a></strong>：玩家促销推送与 10 个只读 MCP 工具稳定可用。</li>
           </ul>
         </div>
         <div class="rm-card rm-p1">
-          <span class="rm-tag">P1 · 基建与分发</span>
-          <h3>统一 SDK 与多端工具链</h3>
+          <span class="rm-tag">下一阶段 · 开放与治理重点</span>
+          <h3>公网开放、审核透明与社区共建</h3>
           <ul>
-            <li><strong><a href="#steam-sdk">steam-sdk</a></strong>：TypeScript / Go / Python 三语言绑定，收拢历史 Python 工具能力。</li>
-            <li><strong><a href="#steamplus">steamplus CLI</a> + <a href="#homebrew-tap">homebrew-tap</a> + <a href="#steamplus-price-action">price-action</a></strong>：命令行、包管理安装与 CI 监控三件套。</li>
-            <li><strong><a href="#steam-replay">steam-replay</a></strong>：独立年度回顾生成器与 GitHub Pages 在线体验。</li>
+            <li><strong><a href="#steamlive-api">steamlive-api</a></strong>：完成 <code>api.steamvault.cn</code> HTTPS 子域证书配置与开发者 Key 发放，正式开放公网调用。</li>
+            <li><strong><a href="#steamkit-market-api">steamkit-market-api</a></strong>：<code>/api/dev</code> 接口已挂载生产（Bearer Token 鉴权），推进开发者 Token 申请入口与新版 <code>spx</code> / Action 原生两步上传集成；投稿始终进入人工待审核队列。</li>
+            <li><strong>Skills / MCP 扩容</strong>：实现 <code>steamplus-skills</code> 剩余 12 个占位 Skill，迭代在线 DOM 探针 MCP 与公共远程托管 MCP 入口。</li>
+            <li><strong>npm 与社区治理</strong>：通过 OIDC Trusted Publishing 上架 <code>@steamplus-kit/*</code> registry 包，补齐组织级社区健康文件并开启 Discussions。</li>
           </ul>
         </div>
       </div>
