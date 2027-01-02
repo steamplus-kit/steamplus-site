@@ -1026,88 +1026,91 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   }
   const corePlanetSprite = buildCorePlanetSprite();
 
-  /* ================= 虚拟地球核心（Blue Marble 白昼 + 城市夜景 + 云层，球面 LUT 投影 + 大气瑞利边缘散射） =================
-   * 贴图本地离线加载（assets/earth/），加载失败或未完成时无缝沿用上方蓝青主星兜底精灵。
-   * 性能：几何/光照查找表初始化一次；每帧只按整数经度位移查表与移位混合（整数运算），位移未变时直接跳过重绘。
+  /* ================= 虚拟地球核心 v2（柔和蓝青同色系地球 + 浮点双线性连续自转 + 大气瑞利边缘散射） =================
+   * · 配色协调：去除原生绿棕色块，映射为深海蓝/电光蓝海洋 + 冰蓝青灰陆地 + 半透明珍珠蓝云层，
+   *   与 SteamPlus 青蓝 Logo 及金色加号（呼应微暖城市灯光）统一色调。
+   * · 柔焦：贴图加载时在离屏画布一次性 blur 柔化，运行期球面投影再做双线性插值，画面柔和无锯齿闪烁。
+   * · 自转：每帧连续浮点经度采样（非整数像素跳格），60fps 平滑自转；贴图未就绪时回退内置主星。
    */
-  const EARTH_TEX_W = 1024, EARTH_TEX_H = 512, EARTH_S = 512, EARTH_R = 210;
+  const EARTH_TEX_W = 1024, EARTH_TEX_H = 512;
+  const EARTH_S = 448, EARTH_R = 184, EARTH_R_RATIO = EARTH_R / EARTH_S;
+  const EARTH_ROT_SPEED = 20.0;   // 贴图经度像素/秒：1024/20 ≈ 51 秒一圈，舒缓可见
+  const EARTH_CLOUD_SPEED = 28.0; // 云层稍快形成大气漂移层次
   const earthCanvas = makeCanvas(EARTH_S, EARTH_S);
   const earthCtx = earthCanvas.getContext('2d');
   const earthImgData = earthCtx.createImageData(EARTH_S, EARTH_S);
   let earthReady = false;
-  let earthLastLon = -99999, earthLastCloud = -99999;
   const eN = EARTH_S * EARTH_S;
   const eRowOff = new Int32Array(eN);
-  const eUBase = new Uint16Array(eN);
-  const eMulQ = new Uint16Array(eN);
-  const eNmQ = new Uint16Array(eN);
-  const eRimR = new Uint8Array(eN), eRimG = new Uint8Array(eN), eRimB = new Uint8Array(eN);
-  let eDay = null, eNightExR = null, eNightExG = null, eNightExB = null, eCloud = null;
+  const eUF = new Float32Array(eN);
+  const eMulF = new Float32Array(eN);
+  const eNmF = new Float32Array(eN);
+  const eRimR = new Float32Array(eN), eRimG = new Float32Array(eN), eRimB = new Float32Array(eN);
 
   (function precomputeEarthLut() {
     const out = earthImgData.data;
-    const Lx = -0.5187, Ly = 0.4789, Lz = 0.7083; // 左上前方主光源方向单位向量
+    const Lx = -0.5187, Ly = 0.4789, Lz = 0.7083;
     for (let py = 0, i = 0; py < EARTH_S; py++) {
       for (let px = 0; px < EARTH_S; px++, i++) {
         const dx = px + 0.5 - EARTH_S / 2, dy = py + 0.5 - EARTH_S / 2;
         const dist = Math.hypot(dx, dy);
         const o = i * 4;
-        if (dist >= EARTH_R + 0.6) {
-          eRowOff[i] = -1;
-          out[o + 3] = 0;
-          continue;
-        }
+        if (dist >= EARTH_R + 0.8) { eRowOff[i] = -1; out[o + 3] = 0; continue; }
         const nx = dx / EARTH_R, ny = -dy / EARTH_R;
         const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
         const ty = Math.min(EARTH_TEX_H - 1, Math.max(0, Math.round(((Math.PI / 2 - Math.asin(clamp(ny, -1, 1))) / Math.PI) * (EARTH_TEX_H - 1))));
         eRowOff[i] = ty * EARTH_TEX_W;
-        // u 映射偏移 +32768 保证减去位移后为正，位与 1023 即完成环绕
-        eUBase[i] = Math.round((Math.atan2(nx, Math.max(0.001, nz)) / TAU) * EARTH_TEX_W) + 32768;
+        eUF[i] = (Math.atan2(nx, Math.max(0.001, nz)) / TAU) * EARTH_TEX_W + 65536; // 正数偏移保证位与环绕安全
         const dot = nx * Lx + ny * Ly + nz * Lz;
-        const dayMul = 0.16 + 0.94 * Math.pow(Math.max(0, dot), 0.82);
-        eMulQ[i] = Math.round(dayMul * 256);
-        const nightMix = clamp((0.18 - dot) / 0.25, 0, 1) * 1.48;
-        eNmQ[i] = Math.round(nightMix * 256);
-        // 大气瑞利散射：边缘蓝色散射环，向阳侧更亮、背光侧淡蓝
-        const limb = Math.pow(1 - nz, 2.5);
-        const boost = 0.42 + 0.78 * clamp(dot + 0.28, 0, 1);
-        eRimR[i] = Math.min(255, Math.round(limb * 34 * boost));
-        eRimG[i] = Math.min(255, Math.round(limb * 128 * boost));
-        eRimB[i] = Math.min(255, Math.round(limb * 235 * boost));
-        // 边缘 1px 抗锯齿 alpha（初始化写一次，之后循环不再触碰 alpha）
-        out[o + 3] = Math.round(clamp((EARTH_R + 0.3 - dist) / 1.5, 0, 1) * 255);
+        eMulF[i] = 0.17 + 0.90 * Math.pow(Math.max(0, dot), 0.85);
+        eNmF[i] = clamp((0.20 - dot) / 0.28, 0, 1) * 1.05;
+        const limb = Math.pow(1 - nz, 4.2);
+        const boost = 0.44 + 0.78 * clamp(dot + 0.26, 0, 1);
+        eRimR[i] = limb * 32 * boost;
+        eRimG[i] = limb * 118 * boost;
+        eRimB[i] = limb * 225 * boost;
+        // 稍柔的边缘羽化（约 2px 羽化过渡）
+        out[o + 3] = Math.round(clamp((EARTH_R + 0.6 - dist) / 2.0, 0, 1) * 255);
       }
     }
   })();
 
   function renderEarthPixels(ambientT) {
-    const lonPx = ((Math.floor((ambientT * 11.5) % EARTH_TEX_W) % EARTH_TEX_W) + EARTH_TEX_W) % EARTH_TEX_W;
-    const cloudPx = ((Math.floor((ambientT * 16.0) % EARTH_TEX_W) % EARTH_TEX_W) + EARTH_TEX_W) % EARTH_TEX_W;
-    if (lonPx === earthLastLon && cloudPx === earthLastCloud) return;
-    const d = eDay, nR = eNightExR, nG = eNightExG, nB = eNightExB, cl = eCloud, out = earthImgData.data;
+    if (!earthReady) return;
+    const d = eDayGraded, nR = eCityR, nG = eCityG, nB = eCityB, cl = eCloudA, out = earthImgData.data;
+    const rot = ((ambientT * EARTH_ROT_SPEED) % EARTH_TEX_W + EARTH_TEX_W) % EARTH_TEX_W;
+    const cloudRot = ((ambientT * EARTH_CLOUD_SPEED) % EARTH_TEX_W + EARTH_TEX_W) % EARTH_TEX_W;
     for (let i = 0; i < eN; i++) {
       const ro = eRowOff[i];
       if (ro < 0) continue;
-      const tx = (eUBase[i] - lonPx) & (EARTH_TEX_W - 1);
-      const p4 = (ro + tx) * 4;
-      const mq = eMulQ[i], nq = eNmQ[i];
-      let r = (d[p4] * mq) >> 8;
-      let g = (d[p4 + 1] * mq) >> 8;
-      let b = (d[p4 + 2] * mq) >> 8;
-      if (nq > 0) {
-        r += (nR[ro + tx] * nq) >> 8;
-        g += (nG[ro + tx] * nq) >> 8;
-        b += (nB[ro + tx] * nq) >> 8;
+      // 白昼贴图：连续浮点双线性插值（平滑无跳格）
+      const u = eUF[i] - rot;
+      const iu = u | 0;
+      const f = u - iu;
+      const x0 = iu & (EARTH_TEX_W - 1);
+      const x1 = (x0 + 1) & (EARTH_TEX_W - 1);
+      const p0 = (ro + x0) * 4, p1 = (ro + x1) * 4;
+      const inv = 1 - f;
+      let r = d[p0] * inv + d[p1] * f;
+      let g = d[p0 + 1] * inv + d[p1 + 1] * f;
+      let b = d[p0 + 2] * inv + d[p1 + 2] * f;
+
+      // 夜半球城市暖光（预乘暖色权重，柔和不喧宾夺主）
+      const nq = eNmF[i];
+      if (nq > 0.01) {
+        const np = ro + x0;
+        r += nR[np] * nq; g += nG[np] * nq; b += nB[np] * nq;
       }
-      const cx = (eUBase[i] - cloudPx) & (EARTH_TEX_W - 1);
-      const cq = cl[ro + cx];
-      if (cq > 4) {
-        // 云层亮度随日照变化，避免背光面白云过亮失真
-        const clR = ((246 * mq) >> 8), clG = ((250 * mq) >> 8), clB = ((255 * mq) >> 8);
-        r += (clR - r) * cq / 255;
-        g += (clG - g) * cq / 255;
-        b += (clB - b) * cq / 255;
+
+      // 云层（源已预柔化，半透明覆盖透出蓝色大陆）
+      const ucl = eUF[i] - cloudRot;
+      const cq = cl[ro + ((ucl | 0) & (EARTH_TEX_W - 1))];
+      if (cq > 0.008) {
+        const mq = eMulF[i];
+        const clR = 236 * mq, clG = 246 * mq, clB = 255 * mq;
+        r += (clR - r) * cq; g += (clG - g) * cq; b += (clB - b) * cq;
       }
+
       r += eRimR[i]; g += eRimG[i]; b += eRimB[i];
       const o = i * 4;
       out[o] = r > 255 ? 255 : r;
@@ -1115,8 +1118,9 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       out[o + 2] = b > 255 ? 255 : b;
     }
     earthCtx.putImageData(earthImgData, 0, 0);
-    earthLastLon = lonPx; earthLastCloud = cloudPx;
   }
+
+  let eDayGraded = null, eCityR = null, eCityG = null, eCityB = null, eCloudA = null;
 
   (function loadEarthMaps() {
     const loadImg = (src) => new Promise((resolve) => {
@@ -1130,28 +1134,51 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       loadImg('assets/earth/earth-night.webp'),
       loadImg('assets/earth/earth-clouds.jpg')
     ]).then(([dImg, nImg, cImg]) => {
-      if (!dImg || !nImg || !cImg) return; // 贴图缺失时保留内置主星兜底，不报错
-      const grab = (img) => {
-        const cv = makeCanvas(EARTH_TEX_W, EARTH_TEX_H), g = cv.getContext('2d');
-        g.drawImage(img, 0, 0, EARTH_TEX_W, EARTH_TEX_H);
-        return g.getImageData(0, 0, EARTH_TEX_W, EARTH_TEX_H).data;
+      if (!dImg || !nImg || !cImg) return;
+      const W = EARTH_TEX_W, H = EARTH_TEX_H;
+      const grabBlur = (img, blurPx) => {
+        const cv = makeCanvas(W, H), g = cv.getContext('2d');
+        g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+        g.filter = `blur(${blurPx}px)`;
+        g.drawImage(img, 0, 0, W, H);
+        g.filter = 'none';
+        return g.getImageData(0, 0, W, H).data;
       };
       try {
-        eDay = grab(dImg);
-        const nd = grab(nImg), cd = grab(cImg);
-        const total = EARTH_TEX_W * EARTH_TEX_H;
-        eNightExR = new Uint8Array(total); eNightExG = new Uint8Array(total); eNightExB = new Uint8Array(total);
-        eCloud = new Uint8Array(total);
+        const rawDay = grabBlur(dImg, 1.8);
+        const rawNight = grabBlur(nImg, 1.2);
+        const rawCloud = grabBlur(cImg, 2.2);
+        const total = W * H;
+        // 主色调统一：深蓝海洋 + 冰蓝青灰陆地（去除绿棕色），与品牌青蓝 Logo 同色系
+        eDayGraded = new Uint8ClampedArray(total * 4);
         for (let k = 0, p = 0; k < total; k++, p += 4) {
-          // 只提取城市灯光超亮部分，避免夜景底图把海洋染紫
-          eNightExR[k] = Math.max(0, nd[p] - 24);
-          eNightExG[k] = Math.max(0, nd[p + 1] - 28);
-          eNightExB[k] = Math.max(0, nd[p + 2] - 40);
-          eCloud[k] = cd[p];
+          const r = rawDay[p], g = rawDay[p + 1], b = rawDay[p + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const oceanW = clamp((b - Math.max(r * 1.12, 24)) / 46, 0, 1);
+          // 海洋：深宝石蓝 → 明亮电光蓝
+          const ol = clamp((lum - 12) / 115, 0, 1);
+          const oR = 7 + ol * 27, oG = 32 + ol * 112, oB = 86 + ol * 130;
+          // 陆地：冷青蓝 → 冰蓝浅青（保留大陆明暗起伏但去绿去棕）
+          const ll = clamp((lum - 24) / 142, 0, 1);
+          const lR = 26 + ll * 84, lG = 80 + ll * 130, lB = 124 + ll * 120;
+          eDayGraded[p] = lR * (1 - oceanW) + oR * oceanW;
+          eDayGraded[p + 1] = lG * (1 - oceanW) + oG * oceanW;
+          eDayGraded[p + 2] = lB * (1 - oceanW) + oB * oceanW;
+          eDayGraded[p + 3] = 255;
+        }
+        // 暖金城市灯光预乘暖色（微暖点缀呼应 Logo 金色加号）
+        eCityR = new Float32Array(total); eCityG = new Float32Array(total); eCityB = new Float32Array(total);
+        eCloudA = new Float32Array(total);
+        for (let k = 0, p = 0; k < total; k++, p += 4) {
+          const excess = Math.max(0, Math.max(rawNight[p] - 22, rawNight[p + 1] - 24));
+          eCityR[k] = excess * 0.95;
+          eCityG[k] = excess * 0.72;
+          eCityB[k] = excess * 0.36;
+          const ca = rawCloud[p] / 255; eCloudA[k] = Math.pow(ca, 1.15) * 0.60; // 云带清透有层次，不罩雾
         }
         earthReady = true;
         dirty = true;
-      } catch (e) { /* 读取异常保持兜底 */ }
+      } catch (e) { /* 异常时保持内置兜底 */ }
     });
   })();
 
@@ -2014,6 +2041,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   }
 
   /* ================= 主绘制 ================= */
+  let lastCoreDraw = { x: 0, y: 0, r: 0, lon: 0 };
   let W_lastUiReady = null;
   let lastSkyActive = null, lastSkyStep = -1, lastSkyClip = '';
 
@@ -2059,10 +2087,16 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     const p1y = lerp(ry0, lerp(dawn.startY, dawn.y, riseK), m);
     const arBase = lerp(rr0, Math.hypot(W, H) * 1.15, openP);
     const p1r = Math.min(dawn.r, Math.max(lerp(rr0, dawn.r, m), arBase * 0.76));
-    const arcLift = Math.sin(nightK * Math.PI) * H * 0.05;
-    const sunX = lerp(p1x, ccx, nightK);
-    const sunY = lerp(p1y, ccy, nightK) - arcLift;
-    const sunR = lerp(p1r, coreR, nightK);
+    // 位置归位独立曲线 posK：3.0s → 6.9s 平滑收敛（easeInOutCubic 末端零速度），在轨道标签/读数完全出现前定盘
+    // 定盘后严格锁定右栏圆心 baseCx/baseCy，鼠标视差同步衰减到 0，杜绝动画结束后水平漂移或与外环偏心
+    const posK = easeInOutCubic(clamp((t - 3.0) / 3.9));
+    const posSettled = posK >= 1;
+    const parFade = 1 - posK;
+    const baseCx = sr.left + sr.width / 2, baseCy = sr.top + sr.height / 2;
+    const arcLift = Math.sin(posK * Math.PI) * H * 0.035;
+    const sunX = lerp(p1x, baseCx, posK) + parX * 8 * parFade;
+    const sunY = lerp(p1y, baseCy, posK) - arcLift + parY * 8 * parFade;
+    const sunR = lerp(p1r, coreR, posK);
 
     const skyActive = (t >= 2.7 && nightK < 0.999);
     if (skyActive !== lastSkyActive) {
@@ -2146,12 +2180,12 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     }
 
     // 主星行星本体（位置/半径与 nightK=1 时的太阳完全一致，交叉淡化无跳变）
-    if (planetMix > 0.005 || nightK >= 0.999) {
-      const alpha = Math.max(planetMix, nightK >= 0.999 ? 1 : 0);
+    if (planetMix > 0.005 || posSettled) {
+      const alpha = Math.max(planetMix, posSettled ? 1 : 0);
       const pulseBoost = corePulseGlow > 0.01 ? corePulseGlow * 0.28 : 0;
-      const prNow = nightK >= 0.999 ? coreR : sunR;
-      const pxNow = nightK >= 0.999 ? ccx : sunX;
-      const pyNow = nightK >= 0.999 ? ccy : sunY;
+      const prNow = posSettled ? coreR : sunR;
+      const pxNow = posSettled ? baseCx : sunX;
+      const pyNow = posSettled ? baseCy : sunY;
       ctx.save();
       ctx.globalAlpha = alpha;
       // 外层宇宙日冕（深空蓝 → 电光青 → 星紫 多层渐晕）
@@ -2175,7 +2209,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
 
       if (earthReady) {
         renderEarthPixels(ambientT);
-        drawSpritePlanet(ctx, { canvas: earthCanvas, rRatio: 210 / 512 }, pxNow, pyNow, prNow);
+        drawSpritePlanet(ctx, { canvas: earthCanvas, rRatio: EARTH_R_RATIO }, pxNow, pyNow, prNow);
       } else {
         drawSpritePlanet(ctx, { canvas: corePlanetSprite, rRatio: 210 / 512 }, pxNow, pyNow, prNow);
       }
@@ -2192,8 +2226,8 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     }
 
     // ---------- 4. 行星轨道与六颗行星（轨道中心与主星绑定，严格后景→主星→前景层级） ----------
-    const orbCx = nightK >= 0.999 ? ccx : sunX;
-    const orbCy = nightK >= 0.999 ? ccy : sunY;
+    const orbCx = posSettled ? baseCx : sunX;
+    const orbCy = posSettled ? baseCy : sunY;
     if (orbA > 0.005) {
       modules.forEach((mod, idx) => {
         if (!mod._rgb) { mod._rgb = hexToRgb(mod.col); mod._orbRgb = mixRGB(mod._rgb, [145, 220, 255], 0.18); }
@@ -2209,14 +2243,14 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
         const depthN = (depth + 1) / 2;
         mod._screen = { x, y, depth, depthN, r: mod.pr * (0.78 + depthN * 0.40) };
         const highlighted = idx === selectedIdx || idx === hoverIdx;
-        mod._orbitAlpha = orbA * (highlighted ? 0.82 : 0.24 + depthN * 0.10);
+        mod._orbitAlpha = orbA * (highlighted ? 0.68 : 0.14 + depthN * 0.075);
         mod._hi = highlighted;
       });
 
       const rgbStr = (mod, a) => { const c = mod._orbRgb || mod._rgb; return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a).toFixed(3)})`; };
       // 行星后方发光拖尾（沿椭圆参数角按运动方向反推一段弧）
       const drawOrbitTrail = (mod) => {
-        const trailGain = mod._hi ? 0.95 : 0.28;
+        const trailGain = mod._hi ? 0.85 : 0.20;
         const span = 0.72;
         const dir = mod.speed >= 0 ? 1 : -1;
         ctx.save();
@@ -2239,12 +2273,12 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
 
       // 4a. 后半环轨道线（远侧暗而细，退入深空）+ 后景行星
       for (const mod of modules) {
-        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.14);
-        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.08);
+        ctx.lineWidth = 2.4;
         ellipseArcPath(ctx, orbCx, orbCy, mod, R0, Math.PI, TAU);
         ctx.stroke();
-        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.48);
-        ctx.lineWidth = mod._hi ? 1.4 : 1.0;
+        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.42);
+        ctx.lineWidth = mod._hi ? 1.3 : 0.95;
         ellipseArcPath(ctx, orbCx, orbCy, mod, R0, Math.PI, TAU);
         ctx.stroke();
         drawOrbitTrail(mod);
@@ -2276,14 +2310,14 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       };
       backList.forEach(drawPlanetBody);
 
-      // 4b. 前半环轨道线（近侧清亮细线带极轻辉光；在主星前方跨越）
+      // 4b. 前半环轨道线（近侧精致细线，极轻光晕；在主星前方跨越）
       for (const mod of modules) {
-        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.18);
-        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.10);
+        ctx.lineWidth = 2.6;
         ellipseArcPath(ctx, orbCx, orbCy, mod, R0, 0, Math.PI);
         ctx.stroke();
         ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha);
-        ctx.lineWidth = mod._hi ? 1.7 : 1.12;
+        ctx.lineWidth = mod._hi ? 1.55 : 1.02;
         ellipseArcPath(ctx, orbCx, orbCy, mod, R0, 0, Math.PI);
         ctx.stroke();
         drawOrbitTrail(mod);
@@ -2293,7 +2327,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       {
         const outerMod = modules[modules.length - 1];
         if (outerMod && outerMod._orbR) {
-          ctx.strokeStyle = `rgba(125,211,252,${(0.13 * orbA).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(125,211,252,${(0.10 * orbA).toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           const R = outerMod._orbR * 1.028, rot = outerMod.rot, ratio = outerMod.ratio;
@@ -2320,11 +2354,11 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       if (corePulseGlow > 0.01) {
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        const pg = ctx.createRadialGradient(ccx, ccy, coreR * 0.2, ccx, ccy, coreR * 2.1);
+        const pg = ctx.createRadialGradient(orbCx, orbCy, coreR * 0.2, orbCx, orbCy, coreR * 2.1);
         pg.addColorStop(0, `rgba(140,230,255,${(corePulseGlow * 0.22).toFixed(3)})`);
         pg.addColorStop(1, 'rgba(102,192,244,0)');
         ctx.fillStyle = pg;
-        ctx.beginPath(); ctx.arc(ccx, ccy, coreR * 2.1, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.arc(orbCx, orbCy, coreR * 2.1, 0, TAU); ctx.fill();
         ctx.restore();
         corePulseGlow = Math.max(0, corePulseGlow - (dt > 0 ? dt : 0.016) * 2.4);
       }
@@ -2418,8 +2452,9 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       coreBtn.style.pointerEvents = coreOp > 0.6 ? 'auto' : 'none';
       coreBtn._op = coreOpQ;
     }
-    coreStage.style.setProperty('--ccx', (orbCx - sr.left).toFixed(1) + 'px');
-    coreStage.style.setProperty('--ccy', (orbCy - sr.top).toFixed(1) + 'px');
+    coreStage.style.setProperty('--ccx', (orbCx - sr.left).toFixed(2) + 'px');
+    coreStage.style.setProperty('--ccy', (orbCy - sr.top).toFixed(2) + 'px');
+    lastCoreDraw.x = orbCx; lastCoreDraw.y = orbCy; lastCoreDraw.r = coreR; lastCoreDraw.lon = ambientT;
 
     // 加号由左上角流星撞击带出：撞击瞬间定格出现并带回弹缩放；顶栏徽标随后半秒柔和跟上
     const corePlusA = t >= MET_T1 ? clamp((t - MET_T1) / 0.06) : 0;
@@ -2696,6 +2731,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   // 调试/预览接口（保持与 steamplus.html 兼容）
   window.__seek = sec => { seekMode = sec; dirty = true; };
   window.__play = () => { seekMode = null; startOffset = 0; startPerf = performance.now(); dirty = true; };
+  window.__coreState = () => ({ x: lastCoreDraw.x, y: lastCoreDraw.y, r: lastCoreDraw.r, lon: lastCoreDraw.lon, t: currentTimelineT(performance.now()) });
   window.__playAt = sec => { seekMode = null; startOffset = sec; ambientT = sec; startPerf = performance.now(); lastNow = startPerf; dirty = true; };
   window.__state = () => ({ t: currentTimelineT(performance.now()), calm, seekMode, uiReady: document.body.classList.contains('ui-ready') });
 
