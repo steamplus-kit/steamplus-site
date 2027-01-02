@@ -1026,101 +1026,132 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   }
   const corePlanetSprite = buildCorePlanetSprite();
 
-  /* ================= 虚拟地球核心 v2（柔和蓝青同色系地球 + 浮点双线性连续自转 + 大气瑞利边缘散射） =================
-   * · 配色协调：去除原生绿棕色块，映射为深海蓝/电光蓝海洋 + 冰蓝青灰陆地 + 半透明珍珠蓝云层，
-   *   与 SteamPlus 青蓝 Logo 及金色加号（呼应微暖城市灯光）统一色调。
-   * · 柔焦：贴图加载时在离屏画布一次性 blur 柔化，运行期球面投影再做双线性插值，画面柔和无锯齿闪烁。
-   * · 自转：每帧连续浮点经度采样（非整数像素跳格），60fps 平滑自转；贴图未就绪时回退内置主星。
+  /* ================= 虚拟地球核心 v3（2K 高清贴图 + 双轴双线性 + 海洋镜面高光 + 大气瑞利散射） =================
+   * · 高清：2048×1024 昼/夜贴图 + 海洋分布图，离屏球面分辨率按显示像素自适应（448~704），视网膜屏不糊。
+   * · 投影：经度 × 纬度双轴浮点双线性采样，消除条纹与跳格；云层独立缓慢漂移，城市暖光可辨。
+   * · 光照：柔和终止线 + 海洋太阳镜面高光 + 边缘大气雾化与瑞利散射，贴近真实球体体积感。
+   * · 配色协调：彩色贴图统一映射为深海蓝/电光蓝海洋 + 冰蓝陆地，与 SteamPlus 青蓝 Logo 同色系。
    */
-  const EARTH_TEX_W = 1024, EARTH_TEX_H = 512;
-  const EARTH_S = 448, EARTH_R = 184, EARTH_R_RATIO = EARTH_R / EARTH_S;
-  const EARTH_ROT_SPEED = 20.0;   // 贴图经度像素/秒：1024/20 ≈ 51 秒一圈，舒缓可见
-  const EARTH_CLOUD_SPEED = 28.0; // 云层稍快形成大气漂移层次
-  const earthCanvas = makeCanvas(EARTH_S, EARTH_S);
-  const earthCtx = earthCanvas.getContext('2d');
-  const earthImgData = earthCtx.createImageData(EARTH_S, EARTH_S);
-  let earthReady = false;
-  const eN = EARTH_S * EARTH_S;
-  const eRowOff = new Int32Array(eN);
-  const eUF = new Float32Array(eN);
-  const eMulF = new Float32Array(eN);
-  const eNmF = new Float32Array(eN);
-  const eRimR = new Float32Array(eN), eRimG = new Float32Array(eN), eRimB = new Float32Array(eN);
+  const EARTH_TEX_W = 2048, EARTH_TEX_H = 1024;
+  const EARTH_R_RATIO = 184 / 448;          // 球体半径 / 画布边长（视觉尺寸不变）
+  const EARTH_ROT_TURNS = 20 / 1024;        // 每秒自转圈数：沿用原视觉速度（约 51 秒一圈）
+  const EARTH_CLOUD_TURNS = 28 / 1024;      // 云层稍快，形成大气漂移层次
+  let EARTH_S = 0, EARTH_R = 0, eN = 0;
+  let earthCanvas = null, earthCtx = null, earthImgData = null;
+  let eRowA = null, eRowB = null, eRowF = null, eUF = null, eMulF = null, eNmF = null, eGlintF = null, eHazeF = null;
+  let eRimR = null, eRimG = null, eRimB = null;
+  let earthReady = false, lastEarthT = -1;
 
-  (function precomputeEarthLut() {
+  function buildEarthBuffers(S) {
+    EARTH_S = S;
+    EARTH_R = Math.round(S * EARTH_R_RATIO);
+    eN = S * S;
+    earthCanvas = makeCanvas(S, S);
+    earthCtx = earthCanvas.getContext('2d');
+    earthImgData = earthCtx.createImageData(S, S);
+    eRowA = new Int32Array(eN); eRowB = new Int32Array(eN); eRowF = new Float32Array(eN);
+    eUF = new Float32Array(eN);
+    eMulF = new Float32Array(eN); eNmF = new Float32Array(eN);
+    eGlintF = new Float32Array(eN); eHazeF = new Float32Array(eN);
+    eRimR = new Float32Array(eN); eRimG = new Float32Array(eN); eRimB = new Float32Array(eN);
     const out = earthImgData.data;
     const Lx = -0.5187, Ly = 0.4789, Lz = 0.7083;
-    for (let py = 0, i = 0; py < EARTH_S; py++) {
-      for (let px = 0; px < EARTH_S; px++, i++) {
-        const dx = px + 0.5 - EARTH_S / 2, dy = py + 0.5 - EARTH_S / 2;
+    const R = EARTH_R, TW = EARTH_TEX_W, TH = EARTH_TEX_H;
+    for (let py = 0, i = 0; py < S; py++) {
+      for (let px = 0; px < S; px++, i++) {
+        const dx = px + 0.5 - S / 2, dy = py + 0.5 - S / 2;
         const dist = Math.hypot(dx, dy);
         const o = i * 4;
-        if (dist >= EARTH_R + 0.8) { eRowOff[i] = -1; out[o + 3] = 0; continue; }
-        const nx = dx / EARTH_R, ny = -dy / EARTH_R;
+        if (dist >= R + 0.8) { eRowA[i] = -1; out[o + 3] = 0; continue; }
+        const nx = dx / R, ny = -dy / R;
         const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
-        const ty = Math.min(EARTH_TEX_H - 1, Math.max(0, Math.round(((Math.PI / 2 - Math.asin(clamp(ny, -1, 1))) / Math.PI) * (EARTH_TEX_H - 1))));
-        eRowOff[i] = ty * EARTH_TEX_W;
-        eUF[i] = (Math.atan2(nx, Math.max(0.001, nz)) / TAU) * EARTH_TEX_W + 65536; // 正数偏移保证位与环绕安全
+        const fv = ((Math.PI / 2 - Math.asin(clamp(ny, -1, 1))) / Math.PI) * (TH - 1);
+        const y0 = Math.min(TH - 1, Math.max(0, Math.floor(fv)));
+        const y1 = Math.min(TH - 1, y0 + 1);
+        eRowA[i] = y0 * TW; eRowB[i] = y1 * TW; eRowF[i] = clamp(fv - y0);
+        eUF[i] = (Math.atan2(nx, Math.max(0.001, nz)) / TAU) * TW + 65536; // 正数偏移保证位与环绕安全
         const dot = nx * Lx + ny * Ly + nz * Lz;
         eMulF[i] = 0.17 + 0.90 * Math.pow(Math.max(0, dot), 0.85);
         eNmF[i] = clamp((0.20 - dot) / 0.28, 0, 1) * 1.05;
-        const limb = Math.pow(1 - nz, 4.2);
+        const sd = Math.max(0, dot);
+        eGlintF[i] = Math.pow(sd, 26) * 0.85 + Math.pow(sd, 5) * 0.10; // 海洋镜面系数（运行时乘海洋权重）
+        const limb2 = 1 - nz;
+        eHazeF[i] = Math.pow(limb2, 2.2) * (0.08 + 0.30 * sd);          // 边缘大气雾化
+        const limb = Math.pow(limb2, 4.2);
         const boost = 0.44 + 0.78 * clamp(dot + 0.26, 0, 1);
         eRimR[i] = limb * 32 * boost;
         eRimG[i] = limb * 118 * boost;
         eRimB[i] = limb * 225 * boost;
         // 稍柔的边缘羽化（约 2px 羽化过渡）
-        out[o + 3] = Math.round(clamp((EARTH_R + 0.6 - dist) / 2.0, 0, 1) * 255);
+        out[o + 3] = Math.round(clamp((R + 0.6 - dist) / 2.0, 0, 1) * 255);
       }
     }
-  })();
+  }
+  buildEarthBuffers(448); // 初始占位，resize() 按实际显示像素密度重建
 
   function renderEarthPixels(ambientT) {
-    if (!earthReady) return;
-    const d = eDayGraded, nR = eCityR, nG = eCityG, nB = eCityB, cl = eCloudA, out = earthImgData.data;
-    const rot = ((ambientT * EARTH_ROT_SPEED) % EARTH_TEX_W + EARTH_TEX_W) % EARTH_TEX_W;
-    const cloudRot = ((ambientT * EARTH_CLOUD_SPEED) % EARTH_TEX_W + EARTH_TEX_W) % EARTH_TEX_W;
+    if (!earthReady || !eDayGraded) return;
+    const d = eDayGraded, nC = eCity, cl = eCloud, out = earthImgData.data;
+    const TW = EARTH_TEX_W;
+    const rot = ((ambientT * EARTH_ROT_TURNS * TW) % TW + TW) % TW;
+    const cloudRot = ((ambientT * EARTH_CLOUD_TURNS * TW) % TW + TW) % TW;
     for (let i = 0; i < eN; i++) {
-      const ro = eRowOff[i];
-      if (ro < 0) continue;
-      // 白昼贴图：连续浮点双线性插值（平滑无跳格）
+      const ra = eRowA[i];
+      if (ra < 0) continue;
+      const rb = eRowB[i], fv = eRowF[i], invV = 1 - fv;
+
+      // 白昼贴图：经度 × 纬度双线性采样（alpha 通道存海洋权重）
       const u = eUF[i] - rot;
       const iu = u | 0;
-      const f = u - iu;
-      const x0 = iu & (EARTH_TEX_W - 1);
-      const x1 = (x0 + 1) & (EARTH_TEX_W - 1);
-      const p0 = (ro + x0) * 4, p1 = (ro + x1) * 4;
-      const inv = 1 - f;
-      let r = d[p0] * inv + d[p1] * f;
-      let g = d[p0 + 1] * inv + d[p1 + 1] * f;
-      let b = d[p0 + 2] * inv + d[p1 + 2] * f;
+      const fu = u - iu, ia = 1 - fu;
+      const x0 = iu & (TW - 1), x1 = (x0 + 1) & (TW - 1);
+      const pA0 = (ra + x0) * 4, pA1 = (ra + x1) * 4;
+      const pB0 = (rb + x0) * 4, pB1 = (rb + x1) * 4;
+      const wA0 = ia * invV, wA1 = fu * invV, wB0 = ia * fv, wB1 = fu * fv;
+      let r = d[pA0] * wA0 + d[pA1] * wA1 + d[pB0] * wB0 + d[pB1] * wB1;
+      let g = d[pA0 + 1] * wA0 + d[pA1 + 1] * wA1 + d[pB0 + 1] * wB0 + d[pB1 + 1] * wB1;
+      let b = d[pA0 + 2] * wA0 + d[pA1 + 2] * wA1 + d[pB0 + 2] * wB0 + d[pB1 + 2] * wB1;
 
-      // 夜半球城市暖光（预乘暖色权重，柔和不喧宾夺主）
+      // 夜间城市暖光
       const nq = eNmF[i];
       if (nq > 0.01) {
-        const np = ro + x0;
-        r += nR[np] * nq; g += nG[np] * nq; b += nB[np] * nq;
+        const cn = nC[ra + x0];
+        if (cn) { const k = cn * nq; r += k * 0.95; g += k * 0.72; b += k * 0.36; }
       }
 
-      // 云层（源已预柔化，半透明覆盖透出蓝色大陆）
-      const ucl = eUF[i] - cloudRot;
-      const cq = cl[ro + ((ucl | 0) & (EARTH_TEX_W - 1))];
+      // 海洋太阳镜面高光（仅向阳侧海洋，避免全盘读取 alpha）
+      const gf = eGlintF[i];
+      if (gf > 0.002) {
+        const ocean = (d[pA0 + 3] * wA0 + d[pA1 + 3] * wA1 + d[pB0 + 3] * wB0 + d[pB1 + 3] * wB1) * (1 / 255);
+        const gl = gf * ocean;
+        if (gl > 0.002) { r += gl * 96; g += gl * 142; b += gl * 188; }
+      }
+
+      // 云层：横向双线性采样 + 独立漂移（源贴图已柔化，纬向单行采样无可见台阶）
+      const uc = eUF[i] - cloudRot;
+      const iuc = uc | 0;
+      const fc = uc - iuc, ica = 1 - fc;
+      const cx0 = iuc & (TW - 1), cx1 = (cx0 + 1) & (TW - 1);
+      const cq = (cl[ra + cx0] * ica + cl[ra + cx1] * fc) * 0.00392156862745098;
       if (cq > 0.008) {
         const mq = eMulF[i];
         const clR = 236 * mq, clG = 246 * mq, clB = 255 * mq;
         r += (clR - r) * cq; g += (clG - g) * cq; b += (clB - b) * cq;
       }
 
+      // 大气边缘雾化 + 瑞利边缘光（Uint8ClampedArray 写入自动钳位取整）
+      const hz = eHazeF[i];
+      if (hz > 0.004) { r += (92 - r) * hz; g += (156 - g) * hz; b += (228 - b) * hz; }
       r += eRimR[i]; g += eRimG[i]; b += eRimB[i];
       const o = i * 4;
-      out[o] = r > 255 ? 255 : r;
-      out[o + 1] = g > 255 ? 255 : g;
-      out[o + 2] = b > 255 ? 255 : b;
+      out[o] = r;
+      out[o + 1] = g;
+      out[o + 2] = b;
     }
     earthCtx.putImageData(earthImgData, 0, 0);
   }
 
-  let eDayGraded = null, eCityR = null, eCityG = null, eCityB = null, eCloudA = null;
+  let eDayGraded = null, eCity = null, eCloud = null;
 
   (function loadEarthMaps() {
     const loadImg = (src) => new Promise((resolve) => {
@@ -1132,52 +1163,65 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     Promise.all([
       loadImg('assets/earth/earth-day.webp'),
       loadImg('assets/earth/earth-night.webp'),
-      loadImg('assets/earth/earth-clouds.jpg')
-    ]).then(([dImg, nImg, cImg]) => {
+      loadImg('assets/earth/earth-clouds.jpg'),
+      loadImg('assets/earth/earth-specular.webp')
+    ]).then(([dImg, nImg, cImg, sImg]) => {
       if (!dImg || !nImg || !cImg) return;
       const W = EARTH_TEX_W, H = EARTH_TEX_H;
       const grabBlur = (img, blurPx) => {
         const cv = makeCanvas(W, H), g = cv.getContext('2d');
         g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+        g.imageSmoothingQuality = 'high';
         g.filter = `blur(${blurPx}px)`;
         g.drawImage(img, 0, 0, W, H);
         g.filter = 'none';
         return g.getImageData(0, 0, W, H).data;
       };
       try {
-        const rawDay = grabBlur(dImg, 1.8);
-        const rawNight = grabBlur(nImg, 1.2);
-        const rawCloud = grabBlur(cImg, 2.2);
+        let rawDay = grabBlur(dImg, 0.9);
+        let rawNight = grabBlur(nImg, 0.6);
+        let rawCloud = grabBlur(cImg, 1.0);
+        let rawSpec = sImg ? grabBlur(sImg, 0.8) : null;
         const total = W * H;
         // 主色调统一：深蓝海洋 + 冰蓝青灰陆地（去除绿棕色），与品牌青蓝 Logo 同色系
+        // alpha 通道复用为海洋权重（供运行时海洋镜面高光采样）
         eDayGraded = new Uint8ClampedArray(total * 4);
-        for (let k = 0, p = 0; k < total; k++, p += 4) {
-          const r = rawDay[p], g = rawDay[p + 1], b = rawDay[p + 2];
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          const oceanW = clamp((b - Math.max(r * 1.12, 24)) / 46, 0, 1);
-          // 海洋：深宝石蓝 → 明亮电光蓝
-          const ol = clamp((lum - 12) / 115, 0, 1);
-          const oR = 7 + ol * 27, oG = 32 + ol * 112, oB = 86 + ol * 130;
-          // 陆地：冷青蓝 → 冰蓝浅青（保留大陆明暗起伏但去绿去棕）
-          const ll = clamp((lum - 24) / 142, 0, 1);
-          const lR = 26 + ll * 84, lG = 80 + ll * 130, lB = 124 + ll * 120;
-          eDayGraded[p] = lR * (1 - oceanW) + oR * oceanW;
-          eDayGraded[p + 1] = lG * (1 - oceanW) + oG * oceanW;
-          eDayGraded[p + 2] = lB * (1 - oceanW) + oB * oceanW;
-          eDayGraded[p + 3] = 255;
-        }
-        // 暖金城市灯光预乘暖色（微暖点缀呼应 Logo 金色加号）
-        eCityR = new Float32Array(total); eCityG = new Float32Array(total); eCityB = new Float32Array(total);
-        eCloudA = new Float32Array(total);
-        for (let k = 0, p = 0; k < total; k++, p += 4) {
-          const excess = Math.max(0, Math.max(rawNight[p] - 22, rawNight[p + 1] - 24));
-          eCityR[k] = excess * 0.95;
-          eCityG[k] = excess * 0.72;
-          eCityB[k] = excess * 0.36;
-          const ca = rawCloud[p] / 255; eCloudA[k] = Math.pow(ca, 1.15) * 0.60; // 云带清透有层次，不罩雾
-        }
-        earthReady = true;
-        dirty = true;
+        eCity = new Uint8Array(total);
+        eCloud = new Uint8Array(total);
+        // 分片处理（每次 128 行），避免 2K 贴图整幅预处理在开场动画期间造成主线程长任务卡顿
+        let row = 0;
+        const processRows = () => {
+          try {
+            const endRow = Math.min(H, row + 128);
+            for (; row < endRow; row++) {
+              for (let x = 0, k = row * W, p = k * 4; x < W; x++, k++, p += 4) {
+                const r = rawDay[p], g = rawDay[p + 1], b = rawDay[p + 2];
+                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                const oceanW = rawSpec ? clamp(rawSpec[p] / 255, 0, 1)
+                  : clamp((b - Math.max(r * 1.12, 24)) / 46, 0, 1);
+                // 海洋：深宝石蓝 → 明亮电光蓝
+                const ol = clamp((lum - 12) / 115, 0, 1);
+                const oR = 7 + ol * 27, oG = 32 + ol * 112, oB = 86 + ol * 130;
+                // 陆地：冷青蓝 → 冰蓝浅青（保留大陆明暗起伏但去绿去棕）
+                const ll = clamp((lum - 24) / 142, 0, 1);
+                const lR = 26 + ll * 84, lG = 80 + ll * 130, lB = 124 + ll * 120;
+                eDayGraded[p] = lR * (1 - oceanW) + oR * oceanW;
+                eDayGraded[p + 1] = lG * (1 - oceanW) + oG * oceanW;
+                eDayGraded[p + 2] = lB * (1 - oceanW) + oB * oceanW;
+                eDayGraded[p + 3] = Math.round(oceanW * 255);
+                const excess = Math.max(0, Math.max(rawNight[p] - 22, rawNight[p + 1] - 24));
+                eCity[k] = excess > 255 ? 255 : excess;
+                const ca = rawCloud[p] / 255;
+                eCloud[k] = Math.round(Math.pow(ca, 1.15) * 0.60 * 255); // 云带清透有层次，不罩雾
+              }
+            }
+            if (row < H) { setTimeout(processRows, 0); return; }
+            rawDay = rawNight = rawCloud = rawSpec = null;
+            earthReady = true;
+            dirty = true;
+          } catch (err) { /* 异常时保持内置兜底 */ }
+        };
+        processRows();
       } catch (e) { /* 异常时保持内置兜底 */ }
     });
   })();
@@ -1216,6 +1260,36 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     orbitWrap.appendChild(m.el);
   });
   let selectedIdx = -1, hoverIdx = -1;
+
+  // Kiln 离线烘焙行星精灵图集（6 颗 160×160 透明细胞，3×2 排布）；加载完成前保持程序化精灵回退
+  const PLANET_ATLAS = { src: 'assets/planets/planets.png', cell: 160, rRatio: 79 / 160 };
+  function buildPlanetHalo(hex) {
+    const S = 128, c = makeCanvas(S, S), g = c.getContext('2d');
+    const base = hexToRgb(hex);
+    const rg = g.createRadialGradient(S / 2, S / 2, S * 0.293, S / 2, S / 2, S * 0.493);
+    rg.addColorStop(0, rgbStr(base, 0.36));
+    rg.addColorStop(0.35, rgbStr(base, 0.14));
+    rg.addColorStop(1, rgbStr(base, 0));
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(S / 2, S / 2, S * 0.493, 0, TAU); g.fill();
+    return c;
+  }
+  (function loadBakedPlanets() {
+    const img = new Image();
+    img.onload = () => {
+      const cell = PLANET_ATLAS.cell;
+      modules.forEach((m, i) => {
+        m.sprite = {
+          image: img,
+          frame: { x: (i % 3) * cell, y: Math.floor(i / 3) * cell, w: cell, h: cell },
+          rRatio: PLANET_ATLAS.rRatio
+        };
+        m.halo = buildPlanetHalo(m.col);
+      });
+      dirty = true;
+    };
+    img.src = PLANET_ATLAS.src;
+  })();
 
   function moduleHTML(i) {
     const m = modules[i];
@@ -1444,6 +1518,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     form.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.imageSmoothingQuality = 'high';
     seedRect = seedWrap.getBoundingClientRect();
     buildStars();
     clouds = [];
@@ -1455,6 +1530,10 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     const coreR = computeCoreR(sw);
     stageRect._coreR = coreR;
     coreStage.style.setProperty('--core-d', (coreR * 1.96).toFixed(1) + 'px');
+    // 离屏地球分辨率按显示尺寸 × DPR 自适应：视网膜桌面提升至 ~576，小屏保持 448 轻量
+    const needS = Math.ceil((coreR * DPR * 1.04 / EARTH_R_RATIO) / 16) * 16;
+    const targetS = Math.min(704, Math.max(448, needS));
+    if (targetS !== EARTH_S) buildEarthBuffers(targetS);
     modules.forEach(m => { m._lw = m.el.offsetWidth || (m.name.length * 13 + 30); });
     dirty = true;
   }
@@ -1694,9 +1773,14 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
 
   // 行星绘制辅助
   function drawSpritePlanet(c, sp, x, y, r) {
-    // sp.rRatio = 球体半径(82) / 画布边长(256) → 画布绘制边长 = 2r / (2*rRatio)
+    // sp.rRatio = 球体半径 / 精灵边长；图集帧按 frame 取源矩形，回退精灵绘制整幅离线画布
     const size = r / sp.rRatio;
-    c.drawImage(sp.canvas, x - size / 2, y - size / 2, size, size);
+    if (sp.frame) {
+      const f = sp.frame;
+      c.drawImage(sp.image, f.x, f.y, f.w, f.h, x - size / 2, y - size / 2, size, size);
+    } else {
+      c.drawImage(sp.canvas, x - size / 2, y - size / 2, size, size);
+    }
   }
 
   function drawSaturnRing(c, x, y, r, front) {
@@ -2208,7 +2292,11 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       ctx.beginPath(); ctx.arc(pxNow, pyNow, cgR, 0, TAU); ctx.fill();
 
       if (earthReady) {
-        renderEarthPixels(ambientT);
+        // 地球自转缓慢（每帧位移不足 0.6 设备像素），按 30Hz 重绘即可保持平滑并减半像素投影开销
+        if (lastEarthT < 0 || ambientT < lastEarthT || ambientT - lastEarthT >= 0.03) {
+          renderEarthPixels(ambientT);
+          lastEarthT = ambientT;
+        }
         drawSpritePlanet(ctx, { canvas: earthCanvas, rRatio: EARTH_R_RATIO }, pxNow, pyNow, prNow);
       } else {
         drawSpritePlanet(ctx, { canvas: corePlanetSprite, rRatio: 210 / 512 }, pxNow, pyNow, prNow);
@@ -2291,6 +2379,10 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
         const rr = p.r;
         ctx.save();
         ctx.globalAlpha = clamp(orbA * (0.80 + p.depthN * 0.2));
+        if (mod.halo) {
+          const hs = rr * 3;
+          ctx.drawImage(mod.halo, p.x - hs / 2, p.y - hs / 2, hs, hs);
+        }
         if (mod._hi) {
           const hr = rr * (mod.ring ? 2.5 : 2.7);
           const halo = ctx.createRadialGradient(p.x, p.y, rr * 0.85, p.x, p.y, hr);

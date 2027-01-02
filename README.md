@@ -23,7 +23,8 @@ assets/site.css                    帮助/反馈/生态子页共享样式
 assets/site.js                     子页星空闪烁背景、下载按钮绑定、复制按钮与反馈模板构建脚本
 assets/site-config.example.js      部署期配置文件模板（公开清单与下载地址）
 assets/site-config.js              实际部署配置文件（已被 .gitignore 忽略，不入库）
-assets/earth/                      首页主星虚拟地球本地贴图（day / night / clouds，NASA Blue Marble 来源见 ATTRIBUTION.txt）
+assets/earth/                      首页主星虚拟地球本地贴图（2048 昼/夜、海洋分布图、云层，NASA Blue Marble 来源见 ATTRIBUTION.txt）
+assets/planets/planets.png         首页六大功能行星离线烘焙透明精灵图集（Kiln 渲染，3×2 排布 160×160；加载失败自动回退程序化星体）
 favicon.ico                        网站浏览器图标（16/32/48/64 多尺寸合一）
 assets/favicon-32.png              32×32 PNG 标签页图标（另有 favicon-192.png、apple-touch-icon.png）
 ```
