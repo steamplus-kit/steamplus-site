@@ -1,13 +1,37 @@
 {
   "categories": [
-    { "id": "all", "label": "全部" },
-    { "id": "core", "label": "核心扩展" },
-    { "id": "scripts", "label": "脚本与数据底座" },
-    { "id": "deals", "label": "促销与推送" },
-    { "id": "ai", "label": "AI 与开发者基建" },
-    { "id": "replay", "label": "年度回顾与工具" },
-    { "id": "desktop", "label": "桌面与客户端" },
-    { "id": "community", "label": "分发与社区" }
+    {
+      "id": "all",
+      "label": "全部"
+    },
+    {
+      "id": "core",
+      "label": "核心扩展"
+    },
+    {
+      "id": "scripts",
+      "label": "脚本与数据底座"
+    },
+    {
+      "id": "deals",
+      "label": "促销与推送"
+    },
+    {
+      "id": "ai",
+      "label": "AI 与开发者基建"
+    },
+    {
+      "id": "replay",
+      "label": "年度回顾与工具"
+    },
+    {
+      "id": "desktop",
+      "label": "桌面与客户端"
+    },
+    {
+      "id": "community",
+      "label": "分发与社区"
+    }
   ],
   "newRepos": {
     "steam-price-alert": {
@@ -45,7 +69,12 @@
       "order": 10,
       "tagline": "SteamPlus 官方浏览器扩展：35 个功能模块、113 项独立开关重塑 Steam 商店与社区",
       "desc": "由原 SteamKit 升级而来的 Manifest V3 浏览器扩展，覆盖游戏库与家庭库分析、消费统计、愿望单管理、市场交易增强、好友社交与徽章卡牌。支持模块级与页面级精细开关、按需注入脚本，提供本地安装包与自动检查更新。",
-      "tags": ["TypeScript", "WXT", "MV3", "浏览器扩展"],
+      "tags": [
+        "TypeScript",
+        "WXT",
+        "MV3",
+        "浏览器扩展"
+      ],
       "demoUrl": "https://steamplus.cn/help/",
       "demoLabel": "安装与使用指南",
       "keywords": "chrome edge extension 扩展 插件 主程序"
@@ -57,7 +86,13 @@
       "milestone": "P1",
       "tagline": "Steam 数据统一访问 SDK：TypeScript / Go / Python 三语言绑定与统一数据层",
       "desc": "以零运行时依赖统一封装 Steam 游戏详情、实时价格、史低历史、在线人数、成就、库存与愿望单接口，并原生集成 SteamLive 促销数据。被 steam-price-alert 与 steam-mcp-server 实际依赖，是整个开源矩阵的数据底座（npm registry 待 2FA 流程完成后上架，当前可直接从 v0.1.0 HTTPS 源码包安装）。",
-      "tags": ["TypeScript", "Go", "Python", "统一数据层", "MIT"],
+      "tags": [
+        "TypeScript",
+        "Go",
+        "Python",
+        "统一数据层",
+        "MIT"
+      ],
       "command": "npm install https://github.com/steamplus-kit/steam-sdk/archive/refs/tags/v0.1.0.tar.gz",
       "commandNote": "已实测 HTTPS tarball 直装成功（不依赖 npm registry，不跳 ssh）",
       "npmPackage": "steam-sdk",
@@ -70,7 +105,13 @@
       "milestone": "P0",
       "tagline": "Steam MCP Server：让 Claude / Cursor 等 AI Agent 直接查询 Steam",
       "desc": "基于 Model Context Protocol 把 Steam 库存、实时比价、史低、成就、家庭库与促销能力封装为标准工具，并衔接 steam-ai-agent 的浏览器侧数据桥。全局安装 Release tgz 后即可在 Claude Desktop / Cursor 中配置 steam-mcp-server 命令运行（npm registry 包待账号 2FA 流程完成后上架）。",
-      "tags": ["MCP", "TypeScript", "Claude", "Cursor", "steam-sdk"],
+      "tags": [
+        "MCP",
+        "TypeScript",
+        "Claude",
+        "Cursor",
+        "steam-sdk"
+      ],
       "command": "npm install -g https://github.com/steamplus-kit/steam-mcp-server/releases/download/v0.1.0/steamplus-mcp-server-0.1.0.tgz",
       "commandNote": "装完执行 steam-mcp-server；Claude 配置 command 填 steam-mcp-server（Windows GUI 可用 cmd /c 包装）",
       "npmPackage": "steamplus-mcp-server",
@@ -83,11 +124,17 @@
       "milestone": "P0",
       "tagline": "基于 SteamLive 的促销 / 降价 / 免费游戏订阅推送服务",
       "desc": "支持 Telegram Bot、Discord Webhook 与 RSS 三种触达渠道，可按愿望单、心理价位阈值或历史低价条件精准订阅。底层直接复用 steam-sdk 统一数据层与 SteamLive 促销源；订阅门户与公开 RSS（deals / free / low）已上线可直接订阅，自建服务用 docker compose 一键启动。",
-      "tags": ["Node.js", "Telegram Bot", "Discord", "RSS", "steam-sdk"],
+      "tags": [
+        "Node.js",
+        "Telegram Bot",
+        "Discord",
+        "RSS",
+        "steam-sdk"
+      ],
       "command": "docker compose up -d",
-      "demoUrl": "https://hub.leansoftx.com/steamlive/price-alert",
+      "demoUrl": "https://steamvault.cn/price-alert/",
       "demoLabel": "订阅门户",
-      "rssUrl": "https://hub.leansoftx.com/steamlive/price-alert/rss/deals.xml",
+      "rssUrl": "https://steamvault.cn/sl-dyn/rss.php/deals.xml",
       "keywords": "降价 推送 折扣 史低 telegram discord rss 愿望单 bot"
     },
     "steamplus": {
@@ -97,7 +144,12 @@
       "milestone": "P1",
       "tagline": "SteamPlus 命令行工具（Go）：终端里查价格、史低、库存、成就与促销",
       "desc": "Go 编写的单文件命令行工具，覆盖价格与历史低价查询、库存浏览、成就进度、愿望单与促销检索，支持 JSON 结构化输出以便脚本管道集成。配套 Homebrew Tap 与 Scoop 软件桶一键安装升级。",
-      "tags": ["Go", "CLI", "Homebrew", "Scoop"],
+      "tags": [
+        "Go",
+        "CLI",
+        "Homebrew",
+        "Scoop"
+      ],
       "command": "brew install steamplus-kit/tap/steamplus",
       "keywords": "cli command line 终端 命令行 golang brew scoop"
     },
@@ -108,7 +160,12 @@
       "milestone": "P1",
       "tagline": "Steam 降价监控 GitHub Action：CI 中检查愿望单降价并输出 Step Summary",
       "desc": "在 GitHub Actions 工作流里定时检查愿望单或关注游戏的折扣与史低状态，将结果格式化为 Markdown 输出到 Job Summary。可直接配合 GitHub 通知邮件或 Issue 工作流实现零服务器的个人降价雷达。",
-      "tags": ["GitHub Actions", "CI", "降价监控", "自动化"],
+      "tags": [
+        "GitHub Actions",
+        "CI",
+        "降价监控",
+        "自动化"
+      ],
       "command": "uses: steamplus-kit/steamplus-price-action@v1",
       "keywords": "action ci github actions 降价 自动化 workflow"
     },
@@ -119,7 +176,12 @@
       "milestone": "P1",
       "tagline": "Steam Replay 年度回顾生成器：一键生成可分享长图与回顾链接",
       "desc": "支持本地数据解析、API 拉取与示例数据体验三种模式，纯前端在浏览器本地生成个性化年度回顾长图。不上传个人游戏隐私数据，既可在线体验也可本地离线运行。",
-      "tags": ["年度回顾", "Canvas", "纯前端", "GitHub Pages"],
+      "tags": [
+        "年度回顾",
+        "Canvas",
+        "纯前端",
+        "GitHub Pages"
+      ],
       "command": "git clone https://github.com/steamplus-kit/steam-replay.git",
       "demoUrl": "https://steamplus-kit.github.io/steam-replay/",
       "demoCheck": "http",
@@ -132,7 +194,12 @@
       "milestone": "P1",
       "tagline": "SteamPlus 官方 Homebrew Tap 与 Scoop 软件桶",
       "desc": "为 steamplus CLI 提供官方维护的 macOS / Linux Homebrew 配方与 Windows Scoop 安装清单。一条命令即可完成 CLI 安装，并在新版本发布时通过包管理器平滑升级。",
-      "tags": ["Homebrew", "Scoop", "包管理", "分发渠道"],
+      "tags": [
+        "Homebrew",
+        "Scoop",
+        "包管理",
+        "分发渠道"
+      ],
       "command": "brew tap steamplus-kit/tap",
       "keywords": "brew homebrew scoop 安装 分发 tap"
     },
@@ -141,7 +208,12 @@
       "order": 90,
       "tagline": "Steam 用户脚本合集：兼容 ScriptCat、Tampermonkey 与 GreasyFork",
       "desc": "收录 SteamPlus 生态数十款开箱即用的用户脚本，涵盖评测编辑器、家庭库分析、商店增强与社区工具。每个脚本独立目录与版本号管理，可通过脚本管理器直接拖拽安装。",
-      "tags": ["Userscript", "ScriptCat", "Tampermonkey", "MIT"],
+      "tags": [
+        "Userscript",
+        "ScriptCat",
+        "Tampermonkey",
+        "MIT"
+      ],
       "demoUrl": "https://steamkit.cn",
       "demoLabel": "脚本中心",
       "keywords": "油猴 脚本猫 用户脚本 scripts greasyfork"
@@ -151,8 +223,13 @@
       "order": 100,
       "tagline": "SteamLive 公开 Steam 促销聚合站源码：零依赖 Node.js + SQLite 只读服务",
       "desc": "提供特惠排行、热卖打折、地区低价、锁区游戏、全区比价与汇率换算等聚合页面。后端仅使用 Node.js 内置模块与 SQLite 只读模型，前端零框架零构建链，并对外提供公开促销 API。",
-      "tags": ["Node.js", "SQLite", "促销聚合", "零依赖"],
-      "demoUrl": "https://hub.leansoftx.com/steamlive/",
+      "tags": [
+        "Node.js",
+        "SQLite",
+        "促销聚合",
+        "零依赖"
+      ],
+      "demoUrl": "https://steamvault.cn/",
       "demoLabel": "在线体验",
       "keywords": "steamlive 促销 特惠 史低 比价 低价 deals api"
     },
@@ -161,7 +238,12 @@
       "order": 110,
       "tagline": "嵌入 Steam 商店与社区的侧边栏 AI 对话智能体用户脚本",
       "desc": "把 Steam 实时数据、本机脚本缓存与通用大模型工具调用串联起来，支持 DeepSeek、智谱 GLM、Kimi、通义千问等多模型切换与图片视觉理解。支持通过本地 MCP 服务桥供外部 Agent 调用本脚本能力。",
-      "tags": ["AI Agent", "LLM", "MCP Bridge", "Userscript"],
+      "tags": [
+        "AI Agent",
+        "LLM",
+        "MCP Bridge",
+        "Userscript"
+      ],
       "demoUrl": "https://www.steamkit.cn/scripts/ai-agent",
       "demoLabel": "脚本详情",
       "keywords": "ai 智能体 大模型 对话 助手 llm"
@@ -171,7 +253,12 @@
       "order": 120,
       "tagline": "Steam 社区市场一站式交易助手：挂单汇总、价格检测与重上架",
       "desc": "在市场详情页、浏览页、库存页与交易报价页注入增强面板，提供按日期与价格的上架分组汇总、订单簿与历史价格红黄绿状态提示。买家/卖家总价清晰分离，让挂单改价先看懂真实到手价。",
-      "tags": ["Userscript", "市场交易", "JavaScript", "MIT"],
+      "tags": [
+        "Userscript",
+        "市场交易",
+        "JavaScript",
+        "MIT"
+      ],
       "demoUrl": "https://www.steamkit.cn/scripts/sme",
       "demoLabel": "脚本详情",
       "keywords": "市场 交易 挂单 market 出售"
@@ -181,7 +268,12 @@
       "order": 130,
       "tagline": "把徽章陈列柜变成交易仪表盘的 Steam 徽章分析增强",
       "desc": "在 Steam 徽章页直观呈现徽章合成价值、缺卡情况与散卡回本估算，帮助快速判断该合成还是该卖。自包含单脚本设计、零外部代码依赖，方便审阅与离线部署。",
-      "tags": ["Userscript", "徽章分析", "JavaScript", "MITNC-1.0"],
+      "tags": [
+        "Userscript",
+        "徽章分析",
+        "JavaScript",
+        "MITNC-1.0"
+      ],
       "keywords": "徽章 卡牌 闪卡 badge 合成"
     },
     "steam-social-nexus": {
@@ -189,7 +281,12 @@
       "order": 140,
       "tagline": "Steam 好友动态美化与 7 维社交分析仪表板",
       "desc": "集好友动态瀑布流浏览、7 维社交分析大盘、成就墙、好友排行与游戏比对于一体的社区用户脚本。把碎片化好友动态整理成可检索、可对比的社交关系视图。",
-      "tags": ["Userscript", "社交分析", "JavaScript", "MITNC-1.0"],
+      "tags": [
+        "Userscript",
+        "社交分析",
+        "JavaScript",
+        "MITNC-1.0"
+      ],
       "demoUrl": "https://www.steamkit.cn/scripts/saf",
       "demoLabel": "脚本详情",
       "keywords": "好友 动态 社交 social 社区"
@@ -199,7 +296,12 @@
       "order": 150,
       "tagline": "在 Steam 商店原生界面显示 PS Plus 会免档位状态",
       "desc": "以贴合 Steam 原生视觉的信息行与状态卡片展示 PS Plus 1/2/3 档入库与出库记录，顶部工具栏提供当期领取与临期出库速览。内置倒计时提醒与本地封面缓存，跨平台会员价值一目了然。",
-      "tags": ["Userscript", "PS Plus", "跨平台订阅", "MIT"],
+      "tags": [
+        "Userscript",
+        "PS Plus",
+        "跨平台订阅",
+        "MIT"
+      ],
       "demoUrl": "https://steamkit.cn/scripts/psplus-overlay",
       "demoLabel": "脚本详情",
       "keywords": "psn ps plus 会免 playstation"
@@ -209,7 +311,12 @@
       "order": 160,
       "tagline": "慈善包站点一键刮 Key 与 Steam 批量激活用户脚本",
       "desc": "支持 Fanatical、Humble Bundle 与 DailyIndieGame 三大站点的订单 Key 扫描、按包/平台分组汇总与批量复制。内置 Humble 全屏游戏库工作台与 Steam 批量激活流程，大幅减少重复点击。",
-      "tags": ["Userscript", "Humble Bundle", "Fanatical", "MIT"],
+      "tags": [
+        "Userscript",
+        "Humble Bundle",
+        "Fanatical",
+        "MIT"
+      ],
       "demoUrl": "https://steamkit.cn/scripts/keyscan-dumper",
       "demoLabel": "脚本详情",
       "keywords": "key 激活 慈善包 humble keyscan"
@@ -219,7 +326,12 @@
       "order": 170,
       "tagline": "Steam 整理助手：按厂商批量忽略与愿望单 / 关注批量清理",
       "desc": "自动识别游戏页或列表页的发行商/开发商进行批量忽略，并跳过已拥有与已在愿望单的游戏；支持愿望单、鉴赏家与群组的混合链接批量清理。执行前二次确认、完成后回读校验并支持一键撤销。",
-      "tags": ["Userscript", "愿望单清理", "Steam 整理", "MIT"],
+      "tags": [
+        "Userscript",
+        "愿望单清理",
+        "Steam 整理",
+        "MIT"
+      ],
       "demoUrl": "https://steamkit.cn/scripts/steam-tidy",
       "demoLabel": "脚本详情",
       "keywords": "整理 忽略 愿望单 清理 tidy"
@@ -229,7 +341,12 @@
       "order": 180,
       "tagline": "用户脚本共享库与数据分发仓（@require / @resource）",
       "desc": "为脚本合集提供通过 CDN 分发的共享 JS 库、数据索引与 AI 提示词模板，涵盖绝版清单、游戏库中文名索引、挂刀比价、HLTB 与 Epic 免费数据。脚本作者通过 jsDelivr 引用即可即插即用。",
-      "tags": ["CDN", "jsDelivr", "数据分发", "共享库"],
+      "tags": [
+        "CDN",
+        "jsDelivr",
+        "数据分发",
+        "共享库"
+      ],
       "keywords": "namespace 依赖 数据 共享库 require"
     },
     "steam-python-tools": {
@@ -237,7 +354,12 @@
       "order": 190,
       "tagline": "面向日常 Steam 使用的实用 Python 命令行工具箱",
       "desc": "涵盖 ITAD 价格分析、SteamDB 本地 HTML 表格转 CSV、云存储冗余清理、SteamGridDB 封面下载、下架/禁售列表抓取与游戏库时长统计。纯命令行、零硬编码密钥，其核心解析能力正逐步汇入统一 SDK。",
-      "tags": ["Python", "CLI", "ITAD", "SteamGridDB"],
+      "tags": [
+        "Python",
+        "CLI",
+        "ITAD",
+        "SteamGridDB"
+      ],
       "command": "python -m pip install -e .",
       "keywords": "python 脚本 工具 爬虫 价格分析 steamdb"
     },
@@ -246,7 +368,12 @@
       "order": 200,
       "tagline": "离线优先的 Steam / Xbox / Switch 单文件网页小工具合集",
       "desc": "绝大多数工具为双击即开的单文件 HTML，无需起服务、无需联网，数据内嵌在本地快照中。包含徽章图鉴、全球成就统计、绝版游戏查询与补丁目录索引，并支持深浅双主题切换。",
-      "tags": ["HTML", "离线优先", "单文件工具", "数据快照"],
+      "tags": [
+        "HTML",
+        "离线优先",
+        "单文件工具",
+        "数据快照"
+      ],
       "keywords": "网页 小工具 离线 图鉴 成就统计 工具箱"
     },
     "steam-game-hub": {
@@ -254,7 +381,13 @@
       "order": 210,
       "tagline": "Tauri 2 + React 19 本地优先的 Steam 游戏库与消费分析桌面应用",
       "desc": "把游戏库管理、消费记录解析、史低价格追踪、年度生涯报告、社交对比、卡牌挂卡与成就中心收进一个桌面应用。所有个人数据默认保存在本机，具备 CI 测试与跨平台构建流程。",
-      "tags": ["Tauri 2", "React 19", "TypeScript", "桌面应用", "MIT"],
+      "tags": [
+        "Tauri 2",
+        "React 19",
+        "TypeScript",
+        "桌面应用",
+        "MIT"
+      ],
       "keywords": "桌面 客户端 desktop tauri 游戏库 消费"
     },
     "steam-insight": {
@@ -262,7 +395,13 @@
       "order": 220,
       "tagline": "补全 Steam 会话级游玩历史的跨平台时长跟踪客户端（Go + NSGo）",
       "desc": "Steam 只保存累计时长总数，steam-insight 在本机补出每次游玩的会话明细与时段分布，并用官方累计时长做锚点对账。使用 Go + NSGo 原生视图构建 Windows / macOS / Linux 客户端，不嵌 Electron、数据只存本机。",
-      "tags": ["Go", "NSGo", "跨平台", "本地优先", "MIT"],
+      "tags": [
+        "Go",
+        "NSGo",
+        "跨平台",
+        "本地优先",
+        "MIT"
+      ],
       "keywords": "时长 游玩 统计 跟踪 桌面 insight"
     },
     "steamfolio": {
@@ -270,7 +409,13 @@
       "order": 230,
       "tagline": "Rust + GPUI 打造的大库多维自动分类桌面应用与 MCP Server",
       "desc": "面向海量 Steam 游戏库的 GPU 加速原生桌面应用，融合本地 appinfo 解析与规则目录实现多维自动分类与增量追踪。同时内置 MCP Server，支持 macOS (Apple Silicon) 与 Windows 平台。",
-      "tags": ["Rust", "GPUI", "MCP Server", "桌面整理", "MITNC-1.0"],
+      "tags": [
+        "Rust",
+        "GPUI",
+        "MCP Server",
+        "桌面整理",
+        "MITNC-1.0"
+      ],
       "keywords": "rust gpui 游戏库 分类 mcp 桌面"
     },
     "gamevault-millennium-plugins": {
@@ -278,7 +423,12 @@
       "order": 240,
       "tagline": "GameVault 游戏珍藏馆 Millennium 桌面插件（Lua + 前端内联构建）",
       "desc": "在 Steam 客户端内提供游戏封面收藏与数据分析能力，数据只保存在插件本地 data 目录，不登录、不上传。仓库自带前后端 Lua/JS 内联构建、MD5 校验与 Node/Lua 回归测试脚本。",
-      "tags": ["Millennium", "Lua", "JavaScript", "MIT"],
+      "tags": [
+        "Millennium",
+        "Lua",
+        "JavaScript",
+        "MIT"
+      ],
       "demoUrl": "https://gamevault.steamvault.cn/",
       "demoLabel": "项目主页",
       "keywords": "gamevault millennium 桌面插件 珍藏馆"
@@ -288,7 +438,13 @@
       "order": 250,
       "tagline": "GameVault Deck —— 面向 Steam Deck 游戏模式的 Decky Loader 插件",
       "desc": "为 Steam Deck 提供游戏海报墙与详情浏览的轻量移植，包含 Python 后端与 TypeScript/React 前端。附带零网络离线单元测试、跨端分类夹契约向量与一键打包发布脚本。",
-      "tags": ["Decky Loader", "Steam Deck", "Python", "TypeScript", "MIT"],
+      "tags": [
+        "Decky Loader",
+        "Steam Deck",
+        "Python",
+        "TypeScript",
+        "MIT"
+      ],
       "demoUrl": "https://gamevault.steamvault.cn/",
       "demoLabel": "项目主页",
       "keywords": "decky steamdeck steam deck 掌机 插件"
@@ -298,7 +454,13 @@
       "order": 260,
       "tagline": "一套 Go 代码构建 Windows / macOS / Android 的 GameVault 原生客户端",
       "desc": "基于 NSGo 与 nsgo-ui 原生视图绘制的桌面/手机客户端，逻辑、状态与布局共享同一份 Go 代码，各平台使用原生控件渲染。数据通过 GameVault gv-core 只读 localapi 获取，不登录、不上传。",
-      "tags": ["Go", "NSGo", "Android", "跨平台", "MIT"],
+      "tags": [
+        "Go",
+        "NSGo",
+        "Android",
+        "跨平台",
+        "MIT"
+      ],
       "keywords": "gamevault go 手机 安卓 android 客户端"
     },
     ".github": {
@@ -306,7 +468,11 @@
       "order": 270,
       "tagline": "steamplus-kit GitHub 组织主页与社区健康文件仓",
       "desc": "托管组织 Profile README、ROADMAP 产品路线图与跨仓库通用社区规范文件。想了解 SteamPlus 从单点扩展走向统一数据底座、MCP 与 CLI 矩阵的整体演进方向，从这里开始阅读。",
-      "tags": ["社区", "ROADMAP", "组织主页"],
+      "tags": [
+        "社区",
+        "ROADMAP",
+        "组织主页"
+      ],
       "demoUrl": "https://github.com/steamplus-kit/.github/blob/main/ROADMAP.md",
       "demoLabel": "查看路线图",
       "keywords": "roadmap 路线图 profile 社区"
@@ -316,7 +482,12 @@
       "order": 280,
       "tagline": "SteamPlus 官方网站（steamplus.cn）纯静态源码仓",
       "desc": "包含星核破晓开场动画与行星环绕首页、帮助中心、问题反馈生成器与开源产品生态索引页。零构建依赖的纯 HTML/CSS/JavaScript 实现，可直接部署到任意静态 Web 服务器。",
-      "tags": ["HTML", "CSS", "纯静态", "官网"],
+      "tags": [
+        "HTML",
+        "CSS",
+        "纯静态",
+        "官网"
+      ],
       "demoUrl": "https://steamplus.cn/",
       "demoLabel": "访问官网",
       "keywords": "官网 网站 静态 site 主页"
