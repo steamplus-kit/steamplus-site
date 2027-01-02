@@ -1,0 +1,6 @@
+Earth texture maps (Blue Marble day surface, city lights at night, cloud coverage):
+- Original NASA Blue Marble / Earth at Night public-domain imagery from NASA Visible Earth / NASA Earth Observatory.
+- Redistributed via the three.js examples textures directory (MIT licensed distribution):
+  https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets
+  Source files: earth_atmos_2048.jpg, earth_lights_2048.png, earth_clouds_1024.png
+- Downscaled to 1024x512 and converted to WebP / JPEG locally for steamplus.cn offline use; no external runtime requests.

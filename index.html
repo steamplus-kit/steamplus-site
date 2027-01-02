@@ -394,7 +394,7 @@ body:not(.ui-ready) .footer-zone { pointer-events: none; }
   width: var(--core-d); height: var(--core-d);
   transform: translate(-50%, -50%);
   border-radius: 50%; border: 1px solid rgba(140, 220, 255, 0.24);
-  background: radial-gradient(circle, rgba(5, 15, 30, .52) 0%, rgba(7, 21, 40, .24) 52%, rgba(7, 21, 40, 0) 70%);
+  background: radial-gradient(circle, rgba(4, 12, 28, .56) 0%, rgba(5, 18, 40, .26) 50%, rgba(7, 21, 40, 0) 74%);
   box-shadow: 0 0 34px rgba(56, 189, 248, .22), inset 0 0 24px rgba(102, 192, 244, .12);
   cursor: pointer; display: grid; place-items: center; opacity: 0;
   transition: border-color .3s ease, box-shadow .3s ease;
@@ -414,7 +414,7 @@ body:not(.ui-ready) .footer-zone { pointer-events: none; }
 }
 .core-plus, .brand-plus { filter: drop-shadow(0 0 10px rgba(246,196,83,.62)) drop-shadow(0 2px 5px rgba(0,0,0,.45)); }
 .core-plus { transform-box: fill-box; transform-origin: center; }
-.core-emblem { position: relative; z-index: 2; width: 58%; height: 58%; overflow: visible; filter: drop-shadow(0 4px 14px rgba(2,10,24,.6)) drop-shadow(0 0 16px rgba(102,192,244,.32)); }
+.core-emblem { position: relative; z-index: 2; width: 58%; height: 58%; overflow: visible; filter: drop-shadow(0 4px 10px rgba(0,8,24,.92)) drop-shadow(0 0 4px rgba(4,18,42,.85)) drop-shadow(0 0 18px rgba(102,192,244,.42)); }
 
 .hud-card {
   position: absolute; z-index: 18;
@@ -713,7 +713,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       <div class="core-stage" id="coreStage">
         <svg class="svg-deco-ring rev" data-t="6.8" viewBox="0 0 600 600" fill="none" aria-hidden="true">
           <g class="orbit-slow">
-            <circle cx="300" cy="300" r="293" stroke="rgba(102,192,244,.13)" stroke-width="1" stroke-dasharray="2 12"/>
+            <circle cx="300" cy="300" r="293" stroke="rgba(102,192,244,.2)" stroke-width="1" stroke-dasharray="2 12"/>
             <path d="M300 7 A293 293 0 0 1 548 146" stroke="rgba(94,234,212,.4)" stroke-width="1.5" stroke-linecap="round"/>
           </g>
         </svg>
@@ -1026,6 +1026,135 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   }
   const corePlanetSprite = buildCorePlanetSprite();
 
+  /* ================= 虚拟地球核心（Blue Marble 白昼 + 城市夜景 + 云层，球面 LUT 投影 + 大气瑞利边缘散射） =================
+   * 贴图本地离线加载（assets/earth/），加载失败或未完成时无缝沿用上方蓝青主星兜底精灵。
+   * 性能：几何/光照查找表初始化一次；每帧只按整数经度位移查表与移位混合（整数运算），位移未变时直接跳过重绘。
+   */
+  const EARTH_TEX_W = 1024, EARTH_TEX_H = 512, EARTH_S = 512, EARTH_R = 210;
+  const earthCanvas = makeCanvas(EARTH_S, EARTH_S);
+  const earthCtx = earthCanvas.getContext('2d');
+  const earthImgData = earthCtx.createImageData(EARTH_S, EARTH_S);
+  let earthReady = false;
+  let earthLastLon = -99999, earthLastCloud = -99999;
+  const eN = EARTH_S * EARTH_S;
+  const eRowOff = new Int32Array(eN);
+  const eUBase = new Uint16Array(eN);
+  const eMulQ = new Uint16Array(eN);
+  const eNmQ = new Uint16Array(eN);
+  const eRimR = new Uint8Array(eN), eRimG = new Uint8Array(eN), eRimB = new Uint8Array(eN);
+  let eDay = null, eNightExR = null, eNightExG = null, eNightExB = null, eCloud = null;
+
+  (function precomputeEarthLut() {
+    const out = earthImgData.data;
+    const Lx = -0.5187, Ly = 0.4789, Lz = 0.7083; // 左上前方主光源方向单位向量
+    for (let py = 0, i = 0; py < EARTH_S; py++) {
+      for (let px = 0; px < EARTH_S; px++, i++) {
+        const dx = px + 0.5 - EARTH_S / 2, dy = py + 0.5 - EARTH_S / 2;
+        const dist = Math.hypot(dx, dy);
+        const o = i * 4;
+        if (dist >= EARTH_R + 0.6) {
+          eRowOff[i] = -1;
+          out[o + 3] = 0;
+          continue;
+        }
+        const nx = dx / EARTH_R, ny = -dy / EARTH_R;
+        const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+        const ty = Math.min(EARTH_TEX_H - 1, Math.max(0, Math.round(((Math.PI / 2 - Math.asin(clamp(ny, -1, 1))) / Math.PI) * (EARTH_TEX_H - 1))));
+        eRowOff[i] = ty * EARTH_TEX_W;
+        // u 映射偏移 +32768 保证减去位移后为正，位与 1023 即完成环绕
+        eUBase[i] = Math.round((Math.atan2(nx, Math.max(0.001, nz)) / TAU) * EARTH_TEX_W) + 32768;
+        const dot = nx * Lx + ny * Ly + nz * Lz;
+        const dayMul = 0.16 + 0.94 * Math.pow(Math.max(0, dot), 0.82);
+        eMulQ[i] = Math.round(dayMul * 256);
+        const nightMix = clamp((0.18 - dot) / 0.25, 0, 1) * 1.48;
+        eNmQ[i] = Math.round(nightMix * 256);
+        // 大气瑞利散射：边缘蓝色散射环，向阳侧更亮、背光侧淡蓝
+        const limb = Math.pow(1 - nz, 2.5);
+        const boost = 0.42 + 0.78 * clamp(dot + 0.28, 0, 1);
+        eRimR[i] = Math.min(255, Math.round(limb * 34 * boost));
+        eRimG[i] = Math.min(255, Math.round(limb * 128 * boost));
+        eRimB[i] = Math.min(255, Math.round(limb * 235 * boost));
+        // 边缘 1px 抗锯齿 alpha（初始化写一次，之后循环不再触碰 alpha）
+        out[o + 3] = Math.round(clamp((EARTH_R + 0.3 - dist) / 1.5, 0, 1) * 255);
+      }
+    }
+  })();
+
+  function renderEarthPixels(ambientT) {
+    const lonPx = ((Math.floor((ambientT * 11.5) % EARTH_TEX_W) % EARTH_TEX_W) + EARTH_TEX_W) % EARTH_TEX_W;
+    const cloudPx = ((Math.floor((ambientT * 16.0) % EARTH_TEX_W) % EARTH_TEX_W) + EARTH_TEX_W) % EARTH_TEX_W;
+    if (lonPx === earthLastLon && cloudPx === earthLastCloud) return;
+    const d = eDay, nR = eNightExR, nG = eNightExG, nB = eNightExB, cl = eCloud, out = earthImgData.data;
+    for (let i = 0; i < eN; i++) {
+      const ro = eRowOff[i];
+      if (ro < 0) continue;
+      const tx = (eUBase[i] - lonPx) & (EARTH_TEX_W - 1);
+      const p4 = (ro + tx) * 4;
+      const mq = eMulQ[i], nq = eNmQ[i];
+      let r = (d[p4] * mq) >> 8;
+      let g = (d[p4 + 1] * mq) >> 8;
+      let b = (d[p4 + 2] * mq) >> 8;
+      if (nq > 0) {
+        r += (nR[ro + tx] * nq) >> 8;
+        g += (nG[ro + tx] * nq) >> 8;
+        b += (nB[ro + tx] * nq) >> 8;
+      }
+      const cx = (eUBase[i] - cloudPx) & (EARTH_TEX_W - 1);
+      const cq = cl[ro + cx];
+      if (cq > 4) {
+        // 云层亮度随日照变化，避免背光面白云过亮失真
+        const clR = ((246 * mq) >> 8), clG = ((250 * mq) >> 8), clB = ((255 * mq) >> 8);
+        r += (clR - r) * cq / 255;
+        g += (clG - g) * cq / 255;
+        b += (clB - b) * cq / 255;
+      }
+      r += eRimR[i]; g += eRimG[i]; b += eRimB[i];
+      const o = i * 4;
+      out[o] = r > 255 ? 255 : r;
+      out[o + 1] = g > 255 ? 255 : g;
+      out[o + 2] = b > 255 ? 255 : b;
+    }
+    earthCtx.putImageData(earthImgData, 0, 0);
+    earthLastLon = lonPx; earthLastCloud = cloudPx;
+  }
+
+  (function loadEarthMaps() {
+    const loadImg = (src) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+    Promise.all([
+      loadImg('assets/earth/earth-day.webp'),
+      loadImg('assets/earth/earth-night.webp'),
+      loadImg('assets/earth/earth-clouds.jpg')
+    ]).then(([dImg, nImg, cImg]) => {
+      if (!dImg || !nImg || !cImg) return; // 贴图缺失时保留内置主星兜底，不报错
+      const grab = (img) => {
+        const cv = makeCanvas(EARTH_TEX_W, EARTH_TEX_H), g = cv.getContext('2d');
+        g.drawImage(img, 0, 0, EARTH_TEX_W, EARTH_TEX_H);
+        return g.getImageData(0, 0, EARTH_TEX_W, EARTH_TEX_H).data;
+      };
+      try {
+        eDay = grab(dImg);
+        const nd = grab(nImg), cd = grab(cImg);
+        const total = EARTH_TEX_W * EARTH_TEX_H;
+        eNightExR = new Uint8Array(total); eNightExG = new Uint8Array(total); eNightExB = new Uint8Array(total);
+        eCloud = new Uint8Array(total);
+        for (let k = 0, p = 0; k < total; k++, p += 4) {
+          // 只提取城市灯光超亮部分，避免夜景底图把海洋染紫
+          eNightExR[k] = Math.max(0, nd[p] - 24);
+          eNightExG[k] = Math.max(0, nd[p + 1] - 28);
+          eNightExB[k] = Math.max(0, nd[p + 2] - 40);
+          eCloud[k] = cd[p];
+        }
+        earthReady = true;
+        dirty = true;
+      } catch (e) { /* 读取异常保持兜底 */ }
+    });
+  })();
+
   /* ================= 六大功能行星与轨道参数 ================= */
   // 与 v1 模块口径一致；每颗行星拥有独立球体配色、纹理类型、半径与可选光环
   // 同心等距共面轨道：统一倾角与扁率，6 条椭圆严格嵌套永不相交，由内向外等距展开
@@ -1121,39 +1250,85 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     g.fillStyle = vg; g.fillRect(S / 2 - 0.7, 0, 1.4, S);
     return c;
   })();
-  // 深空星云薄雾层（静态离屏烘焙，按视差轻微漂移）
-  const nebulaCanvas = makeCanvas(960, 640);
+  // 深空星云与银河尘埃带（静态离屏烘焙 + 远景星尘，按视差轻微漂移，零每帧光栅开销）
+  const nebulaCanvas = makeCanvas(1400, 900);
   (() => {
     const g = nebulaCanvas.getContext('2d');
-    const blobs = [
-      [250, 210, 260, 'rgba(56,120,220,0.13)'],
-      [650, 380, 290, 'rgba(139,92,246,0.11)'],
-      [470, 170, 210, 'rgba(20,184,166,0.08)'],
-      [780, 140, 190, 'rgba(102,192,244,0.10)'],
-      [150, 490, 200, 'rgba(94,234,212,0.06)']
+    let seed = 20270102;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    // 大面积深空蓝紫冷雾底色
+    const washes = [
+      [360, 280, 460, 'rgba(28,86,190,0.24)'],
+      [980, 560, 480, 'rgba(104,62,204,0.20)'],
+      [700, 220, 380, 'rgba(14,165,180,0.13)'],
+      [1180, 200, 360, 'rgba(66,150,245,0.18)'],
+      [220, 700, 340, 'rgba(56,189,248,0.12)'],
+      [780, 640, 340, 'rgba(139,92,246,0.15)']
     ];
-    for (const [bx, by, br, col] of blobs) {
+    for (const [bx, by, br, col] of washes) {
       const rg = g.createRadialGradient(bx, by, 0, bx, by, br);
       rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(4,9,19,0)');
-      g.fillStyle = rg; g.fillRect(0, 0, 960, 640);
+      g.fillStyle = rg; g.fillRect(0, 0, 1400, 900);
+    }
+    // 斜向银河光带（多层拉长柔雾团叠加）
+    g.save();
+    g.translate(700, 450); g.rotate(-0.40);
+    for (let i = 0; i < 110; i++) {
+      const px = (rnd() - 0.5) * 1760;
+      const py = (rnd() - 0.5) * 230;
+      const rad = 90 + rnd() * 170;
+      const tone = i % 4;
+      const col = tone === 0 ? 'rgba(96,185,255,' : tone === 1 ? 'rgba(139,92,246,' : tone === 2 ? 'rgba(94,234,212,' : 'rgba(190,220,255,';
+      const a = 0.035 + rnd() * 0.045;
+      g.save();
+      g.translate(px, py); g.scale(1.8, 0.62);
+      const rg = g.createRadialGradient(0, 0, 0, 0, 0, rad);
+      rg.addColorStop(0, col + a.toFixed(3) + ')');
+      rg.addColorStop(0.5, col + (a * 0.45).toFixed(3) + ')');
+      rg.addColorStop(1, col + '0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, rad, 0, TAU); g.fill();
+      g.restore();
+    }
+    // 银河暗尘埃带（切出深邃星际尘暗沟，强化纵深）
+    for (let i = 0; i < 42; i++) {
+      const px = (rnd() - 0.5) * 1600, py = (rnd() - 0.5) * 54;
+      const rad = 70 + rnd() * 95;
+      g.save();
+      g.translate(px, py); g.scale(2.4, 0.45);
+      const rg = g.createRadialGradient(0, 0, 0, 0, 0, rad);
+      rg.addColorStop(0, 'rgba(3,8,20,0.20)'); rg.addColorStop(1, 'rgba(3,8,20,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, rad, 0, TAU); g.fill();
+      g.restore();
+    }
+    g.restore();
+    // 远景星尘（烘焙进星云层，近 3000 颗微星营造无限纵深，运行时 0 成本）
+    for (let i = 0; i < 2800; i++) {
+      const sx = rnd() * 1400, sy = rnd() * 900;
+      const sr = 0.35 + Math.pow(rnd(), 2.2) * 0.85;
+      const sa = 0.16 + rnd() * 0.50;
+      const tint = rnd();
+      g.fillStyle = tint > 0.88 ? `rgba(255,226,172,${sa.toFixed(2)})`
+        : tint > 0.70 ? `rgba(165,235,255,${sa.toFixed(2)})`
+        : `rgba(225,240,255,${sa.toFixed(2)})`;
+      g.beginPath(); g.arc(sx, sy, sr, 0, TAU); g.fill();
     }
   })();
 
   function buildStars() {
     stars = [];
-    const n = Math.min(560, Math.max(180, Math.floor(W * H / 3300)));
+    const n = Math.min(760, Math.max(280, Math.floor(W * H / 2550)));
     for (let i = 0; i < n; i++) {
       const r = Math.random();
-      const pal = r > 0.90 ? 3 : r > 0.80 ? 2 : r > 0.68 ? 1 : (r > 0.62 ? 4 : 0);
-      const bright = Math.random() < 0.085;
+      const pal = r > 0.90 ? 3 : r > 0.80 ? 2 : r > 0.66 ? 1 : (r > 0.58 ? 4 : 0);
+      const bright = Math.random() < 0.105;
       stars.push({
         x: Math.random() * W, y: Math.random() * H,
-        z: 0.22 + Math.pow(Math.random(), 1.5) * 0.78,
-        r: bright ? 1.35 + Math.random() * 0.85 : 0.45 + Math.random() * 1.05,
+        z: 0.30 + Math.pow(Math.random(), 1.35) * 0.70,
+        r: bright ? 1.4 + Math.random() * 0.95 : 0.55 + Math.random() * 1.08,
         tw: Math.random() * TAU,
-        spd: 0.55 + Math.random() * 2.3,
-        amp: 0.30 + Math.random() * 0.38,
-        base: 0.26 + Math.random() * 0.24,
+        spd: 0.5 + Math.random() * 1.9,
+        amp: 0.34 + Math.random() * 0.34,
+        base: 0.36 + Math.random() * 0.28,
         bright, pal
       });
     }
@@ -1290,14 +1465,14 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
   /* ================= 场景绘制函数 ================= */
   function drawSpaceBase(c, ambientT, parX, parY, starBoost = 1) {
     const bg = c.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#040913');
-    bg.addColorStop(0.55, '#091426');
-    bg.addColorStop(1, '#050c17');
+    bg.addColorStop(0, '#040b1d');
+    bg.addColorStop(0.52, '#0a1b3a');
+    bg.addColorStop(1, '#060e22');
     c.fillStyle = bg;
     c.fillRect(0, 0, W, H);
 
     c.save();
-    c.globalAlpha = 0.85 * starBoost;
+    c.globalAlpha = 0.96 * starBoost;
     c.drawImage(nebulaCanvas, parX * 14 - 30, parY * 10 - 20, W + 60, H + 40);
     c.restore();
 
@@ -1979,14 +2154,40 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       const pyNow = nightK >= 0.999 ? ccy : sunY;
       ctx.save();
       ctx.globalAlpha = alpha;
-      const hgR = prNow * (2.5 + pulseBoost);
-      const hg = ctx.createRadialGradient(pxNow, pyNow, prNow * 0.65, pxNow, pyNow, hgR);
-      hg.addColorStop(0, `rgba(102,192,244,${(0.23 + pulseBoost * 0.6).toFixed(3)})`);
-      hg.addColorStop(0.45, 'rgba(139,92,246,0.09)');
-      hg.addColorStop(1, 'rgba(102,192,244,0)');
+      // 外层宇宙日冕（深空蓝 → 电光青 → 星紫 多层渐晕）
+      const hgR = prNow * (2.75 + pulseBoost);
+      const hg = ctx.createRadialGradient(pxNow, pyNow, prNow * 0.72, pxNow, pyNow, hgR);
+      hg.addColorStop(0, `rgba(78,196,255,${(0.30 + pulseBoost * 0.6).toFixed(3)})`);
+      hg.addColorStop(0.28, `rgba(42,140,245,${(0.17 + pulseBoost * 0.25).toFixed(3)})`);
+      hg.addColorStop(0.58, 'rgba(124,92,246,0.07)');
+      hg.addColorStop(1, 'rgba(59,130,246,0)');
       ctx.fillStyle = hg;
       ctx.beginPath(); ctx.arc(pxNow, pyNow, hgR, 0, TAU); ctx.fill();
-      drawSpritePlanet(ctx, { canvas: corePlanetSprite, rRatio: 210 / 512 }, pxNow, pyNow, prNow);
+
+      // 近缘大气辉光壳
+      const cgR = prNow * 1.36;
+      const cg = ctx.createRadialGradient(pxNow, pyNow, prNow * 0.96, pxNow, pyNow, cgR);
+      cg.addColorStop(0, `rgba(118,226,255,${(0.52 + pulseBoost * 0.4).toFixed(3)})`);
+      cg.addColorStop(0.45, 'rgba(56,189,248,0.17)');
+      cg.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.arc(pxNow, pyNow, cgR, 0, TAU); ctx.fill();
+
+      if (earthReady) {
+        renderEarthPixels(ambientT);
+        drawSpritePlanet(ctx, { canvas: earthCanvas, rRatio: 210 / 512 }, pxNow, pyNow, prNow);
+      } else {
+        drawSpritePlanet(ctx, { canvas: corePlanetSprite, rRatio: 210 / 512 }, pxNow, pyNow, prNow);
+      }
+
+      // 大气边缘光晕：整圈细亮蓝环 + 向阳侧高光弧
+      ctx.strokeStyle = 'rgba(132,232,255,0.52)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(pxNow, pyNow, prNow - 0.7, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = `rgba(222,250,255,${(0.88 + pulseBoost * 0.1).toFixed(3)})`;
+      ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(pxNow, pyNow, prNow + 0.3, Math.PI * 1.03, Math.PI * 1.60); ctx.stroke();
+      ctx.lineCap = 'butt';
       ctx.restore();
     }
 
@@ -1995,7 +2196,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
     const orbCy = nightK >= 0.999 ? ccy : sunY;
     if (orbA > 0.005) {
       modules.forEach((mod, idx) => {
-        if (!mod._rgb) mod._rgb = hexToRgb(mod.col);
+        if (!mod._rgb) { mod._rgb = hexToRgb(mod.col); mod._orbRgb = mixRGB(mod._rgb, [145, 220, 255], 0.18); }
         mod.a = mod.phase + ambientT * mod.speed;
         const R = lerp(orbMinA, orbMaxA, idx / (modules.length - 1));
         mod._orbR = R;
@@ -2008,14 +2209,14 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
         const depthN = (depth + 1) / 2;
         mod._screen = { x, y, depth, depthN, r: mod.pr * (0.78 + depthN * 0.40) };
         const highlighted = idx === selectedIdx || idx === hoverIdx;
-        mod._orbitAlpha = orbA * (highlighted ? 0.56 : 0.15 + depthN * 0.09);
+        mod._orbitAlpha = orbA * (highlighted ? 0.82 : 0.24 + depthN * 0.10);
         mod._hi = highlighted;
       });
 
-      const rgbStr = (mod, a) => `rgba(${mod._rgb[0]},${mod._rgb[1]},${mod._rgb[2]},${clamp(a).toFixed(3)})`;
+      const rgbStr = (mod, a) => { const c = mod._orbRgb || mod._rgb; return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a).toFixed(3)})`; };
       // 行星后方发光拖尾（沿椭圆参数角按运动方向反推一段弧）
       const drawOrbitTrail = (mod) => {
-        if (!mod._hi) return;
+        const trailGain = mod._hi ? 0.95 : 0.28;
         const span = 0.72;
         const dir = mod.speed >= 0 ? 1 : -1;
         ctx.save();
@@ -2027,7 +2228,7 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
             const k0 = seg / 18, k1 = (seg + 1) / 18;
             const a0 = mod.a - dir * span * (1 - k0);
             const a1 = mod.a - dir * span * (1 - k1);
-            ctx.strokeStyle = rgbStr(mod, al * k1 * orbA);
+            ctx.strokeStyle = rgbStr(mod, al * k1 * orbA * trailGain);
             ctx.lineWidth = lw * (0.5 + k1 * 0.5);
             ellipseArcPath(ctx, orbCx, orbCy, mod, R0, a0, a1);
             ctx.stroke();
@@ -2036,10 +2237,14 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
         ctx.restore();
       };
 
-      // 4a. 后半环轨道线（行星专属色，低透明远侧感）+ 后景行星
+      // 4a. 后半环轨道线（远侧暗而细，退入深空）+ 后景行星
       for (const mod of modules) {
-        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.72);
-        ctx.lineWidth = mod._hi ? 1.6 : 1;
+        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.14);
+        ctx.lineWidth = 2.8;
+        ellipseArcPath(ctx, orbCx, orbCy, mod, R0, Math.PI, TAU);
+        ctx.stroke();
+        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.48);
+        ctx.lineWidth = mod._hi ? 1.4 : 1.0;
         ellipseArcPath(ctx, orbCx, orbCy, mod, R0, Math.PI, TAU);
         ctx.stroke();
         drawOrbitTrail(mod);
@@ -2071,13 +2276,41 @@ body.calm .btn-secondary, body.calm .btn-secondary::after { animation-play-state
       };
       backList.forEach(drawPlanetBody);
 
-      // 4b. 前半环轨道线（行星专属色，近侧更亮；在主星前方跨越）
+      // 4b. 前半环轨道线（近侧清亮细线带极轻辉光；在主星前方跨越）
       for (const mod of modules) {
+        ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha * 0.18);
+        ctx.lineWidth = 3.2;
+        ellipseArcPath(ctx, orbCx, orbCy, mod, R0, 0, Math.PI);
+        ctx.stroke();
         ctx.strokeStyle = rgbStr(mod, mod._orbitAlpha);
-        ctx.lineWidth = mod._hi ? 1.8 : 1;
+        ctx.lineWidth = mod._hi ? 1.7 : 1.12;
         ellipseArcPath(ctx, orbCx, orbCy, mod, R0, 0, Math.PI);
         ctx.stroke();
         drawOrbitTrail(mod);
+      }
+
+      // 精密刻度外环（星盘刻度感，单 beginPath 批量画一次，成本极低）
+      {
+        const outerMod = modules[modules.length - 1];
+        if (outerMod && outerMod._orbR) {
+          ctx.strokeStyle = `rgba(125,211,252,${(0.13 * orbA).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          const R = outerMod._orbR * 1.028, rot = outerMod.rot, ratio = outerMod.ratio;
+          const cs = Math.cos(rot), sn = Math.sin(rot);
+          const phaseTick = ambientT * 0.016;
+          for (let k = 0; k < 72; k++) {
+            const a = (k / 72) * TAU + phaseTick;
+            const ca = Math.cos(a), sa = Math.sin(a) * ratio;
+            const x1 = orbCx + ca * R * cs - sa * R * sn;
+            const y1 = orbCy + ca * R * sn + sa * R * cs;
+            const len = k % 6 === 0 ? 8 : 4;
+            const x2 = orbCx + ca * (R + len) * cs - sa * (R + len) * sn;
+            const y2 = orbCy + ca * (R + len) * sn + sa * (R + len) * cs;
+            ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+          }
+          ctx.stroke();
+        }
       }
 
       // 4c. 前景行星 + 交互特效
