@@ -9,7 +9,7 @@ index.html                         首页（保留开场 Logo 拼合→破晓→
 help/index.html                    帮助中心（安装教程、自动更新说明、功能开关、风险与隐私、FAQ）
 feedback/index.html                反馈页面（本地生成 Markdown 并打开 GitHub Issues，或复制模板）
 products/index.html                开源产品生态索引页（静态渲染全部公开仓库卡片，自带 SEO / noscript / 锚点）
-vision/index.html                  开发者生态愿景页（对标 ASDM 差距分析、MCP/Skills 矩阵、交互式 AI 安装指令与路线图演示）
+vision/index.html                  开发者生态愿景页（对标公开生态机制、MCP/Skills 矩阵、交互式 AI 安装指令与路线图演示，含防穿透吸顶导航）
 assets/vision.css                  生态愿景页专属样式（基于 assets/site.css 品牌色板）
 assets/vision.js                   生态愿景页终端步骤切换、AI 安装指令生成、Skills 批次筛选与滚动定位脚本
 products/template.html             生态索引页 HTML 模板（含顶栏、Hero、分层架构图、筛选工具栏、路线图与页脚）
